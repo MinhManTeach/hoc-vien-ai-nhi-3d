@@ -212,9 +212,9 @@ export function App() {
         <div className="modal-backdrop">
           <div className="welcome-card">
             <img
-              src="/assets/welcome-banner.jpg"
-              alt="Trụ sở Ban Chỉ huy Quân sự xã Thạnh An"
-              className="welcome-banner-img"
+              src="/assets/bibi-mascot.jpg"
+              alt="Bạn nhỏ Tít"
+              className="welcome-bibi-img"
             />
             <div className="welcome-badge">CHƯƠNG TRÌNH GIÁO DỤC AI · LỚP 1</div>
             <h1>Chào mừng đến với Học Viện AI Nhí 3D!</h1>
