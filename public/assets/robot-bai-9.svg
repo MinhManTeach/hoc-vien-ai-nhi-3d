@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="g9body" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="70%" stop-color="#10b981"/><stop offset="100%" stop-color="#059669"/></radialGradient>
+    <radialGradient id="g9head" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="75%" stop-color="#ecfdf5"/><stop offset="100%" stop-color="#a7f3d0"/></radialGradient>
+  </defs>
+  <line x1="256" y1="88" x2="256" y2="54" stroke="#059669" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="256" cy="46" r="16" fill="#fbbf24" stroke="#fff" stroke-width="4"/>
+  <rect x="116" y="136" width="26" height="58" rx="13" fill="#10b981"/>
+  <rect x="370" y="136" width="26" height="58" rx="13" fill="#10b981"/>
+  <rect x="136" y="86" width="240" height="156" rx="64" fill="url(#g9head)" stroke="#10b981" stroke-width="6"/>
+  <rect x="164" y="114" width="184" height="96" rx="34" fill="#0f172a"/>
+  <circle cx="216" cy="156" r="20" fill="#34d399"/><circle cx="222" cy="150" r="7" fill="#fff"/>
+  <circle cx="296" cy="156" r="20" fill="#34d399"/><circle cx="302" cy="150" r="7" fill="#fff"/>
+  <path d="M 234 184 Q 256 202 278 184" fill="none" stroke="#34d399" stroke-width="7" stroke-linecap="round"/>
+  <rect x="164" y="252" width="184" height="148" rx="54" fill="url(#g9body)" stroke="#fff" stroke-width="6"/>
+  <!-- Open Storybook held in front -->
+  <path d="M 150 296 Q 202 274 256 296 Q 310 274 362 296 L 352 384 Q 306 364 256 384 Q 206 364 160 384 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="256" y1="296" x2="256" y2="384" stroke="#f59e0b" stroke-width="5"/>
+  <line x1="178" y1="322" x2="236" y2="316" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+  <line x1="180" y1="344" x2="234" y2="338" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+  <line x1="276" y1="316" x2="334" y2="322" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+  <line x1="278" y1="338" x2="332" y2="344" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+  <rect x="184" y="396" width="56" height="44" rx="22" fill="#059669" stroke="#fff" stroke-width="5"/>
+  <rect x="272" y="396" width="56" height="44" rx="22" fill="#059669" stroke="#fff" stroke-width="5"/>
+</svg>

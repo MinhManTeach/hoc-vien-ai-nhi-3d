@@ -1,0 +1,447 @@
+import * as THREE from 'three';
+import { LESSON_STATIONS, THEME_ZONES } from '../data/grade1Curriculum';
+import { createLessonStationVisual, type StationVisualHandle } from './stationModels';
+import { loadCutoutTexture, makePlazaTileTexture, makeSignTexture } from './textures';
+
+export interface AABB {
+  minX: number;
+  maxX: number;
+  minZ: number;
+  maxZ: number;
+}
+
+export interface AcademyWorld {
+  stationHandles: Map<string, StationVisualHandle>;
+  hitBoxes: THREE.Object3D[];
+  colliders: AABB[];
+  bibiGroup: THREE.Group;
+  clouds: THREE.Group[];
+}
+
+function addCuteTree(
+  scene: THREE.Scene,
+  treeTex: THREE.Texture,
+  x: number,
+  z: number,
+  scale = 1
+) {
+  const tree = new THREE.Group();
+  tree.position.set(x, 0, z);
+
+  // Soft ground shadow disc
+  const shadow = new THREE.Mesh(
+    new THREE.CircleGeometry(1.5 * scale, 20),
+    new THREE.MeshBasicMaterial({ color: 0x15803d, transparent: true, opacity: 0.22 })
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = 0.025;
+  tree.add(shadow);
+
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: treeTex, transparent: true, alphaTest: 0.1 })
+  );
+  const h = 4.6 * scale;
+  sprite.scale.set(h * 0.92, h, 1);
+  sprite.position.y = h / 2 - 0.12;
+  tree.add(sprite);
+
+  scene.add(tree);
+}
+
+function addCuteBush(
+  scene: THREE.Scene,
+  bushTex: THREE.Texture,
+  x: number,
+  z: number,
+  scale = 1
+) {
+  const bush = new THREE.Group();
+  bush.position.set(x, 0, z);
+
+  const shadow = new THREE.Mesh(
+    new THREE.CircleGeometry(0.85 * scale, 16),
+    new THREE.MeshBasicMaterial({ color: 0x15803d, transparent: true, opacity: 0.2 })
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = 0.025;
+  bush.add(shadow);
+
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: bushTex, transparent: true, alphaTest: 0.1 })
+  );
+  const h = 1.65 * scale;
+  sprite.scale.set(h * 1.15, h, 1);
+  sprite.position.y = h / 2 - 0.06;
+  bush.add(sprite);
+
+  scene.add(bush);
+}
+
+function addSteppingStones(
+  scene: THREE.Scene,
+  from: [number, number],
+  to: [number, number],
+  count: number,
+  colors: number[]
+) {
+  for (let i = 0; i <= count; i++) {
+    const t = i / count;
+    const x = from[0] + (to[0] - from[0]) * t + (i % 2 === 0 ? 0.35 : -0.35);
+    const z = from[1] + (to[1] - from[1]) * t;
+    const stone = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.65, 0.72, 0.06, 16),
+      new THREE.MeshStandardMaterial({
+        color: colors[i % colors.length],
+        roughness: 0.75
+      })
+    );
+    stone.position.set(x, 0.03, z);
+    stone.receiveShadow = true;
+    scene.add(stone);
+  }
+}
+
+function addPicketFenceLine(
+  scene: THREE.Scene,
+  start: [number, number],
+  end: [number, number],
+  posts: number
+) {
+  const fenceGroup = new THREE.Group();
+  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
+  const dx = end[0] - start[0];
+  const dz = end[1] - start[1];
+  const len = Math.hypot(dx, dz);
+  const angle = Math.atan2(dx, dz);
+
+  for (let i = 0; i <= posts; i++) {
+    const t = i / posts;
+    const px = start[0] + dx * t;
+    const pz = start[1] + dz * t;
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.95, 0.18), whiteMat);
+    post.position.set(px, 0.475, pz);
+    post.castShadow = true;
+    fenceGroup.add(post);
+
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.2, 4), whiteMat);
+    cap.position.set(px, 1.05, pz);
+    cap.rotation.y = Math.PI / 4;
+    fenceGroup.add(cap);
+  }
+
+  const rail1 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, len), whiteMat);
+  rail1.position.set((start[0] + end[0]) / 2, 0.72, (start[1] + end[1]) / 2);
+  rail1.rotation.y = angle;
+  fenceGroup.add(rail1);
+
+  const rail2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, len), whiteMat);
+  rail2.position.set((start[0] + end[0]) / 2, 0.35, (start[1] + end[1]) / 2);
+  rail2.rotation.y = angle;
+  fenceGroup.add(rail2);
+
+  scene.add(fenceGroup);
+}
+
+function addArchway(
+  scene: THREE.Scene,
+  x: number,
+  z: number,
+  rotY: number,
+  title: string,
+  subtitle: string,
+  colorHex: string
+) {
+  const arch = new THREE.Group();
+  arch.position.set(x, 0, z);
+  arch.rotation.y = rotY;
+
+  const colorNum = parseInt(colorHex.replace('#', ''), 16);
+  const pillarMat = new THREE.MeshStandardMaterial({ color: colorNum, roughness: 0.4 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.3 });
+
+  // Rounded friendly pillars with golden sphere caps
+  const leftPillar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 4.1, 18), pillarMat);
+  leftPillar.position.set(-2.7, 2.05, 0);
+  leftPillar.castShadow = true;
+  arch.add(leftPillar);
+
+  const leftCap = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 14), goldMat);
+  leftCap.position.set(-2.7, 4.25, 0);
+  arch.add(leftCap);
+
+  const rightPillar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 4.1, 18), pillarMat);
+  rightPillar.position.set(2.7, 2.05, 0);
+  rightPillar.castShadow = true;
+  arch.add(rightPillar);
+
+  const rightCap = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 14), goldMat);
+  rightCap.position.set(2.7, 4.25, 0);
+  arch.add(rightCap);
+
+  const beam = new THREE.Mesh(
+    new THREE.BoxGeometry(6.0, 1.55, 0.36),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 })
+  );
+  beam.position.set(0, 4.45, 0);
+  beam.castShadow = true;
+  arch.add(beam);
+
+  const signTex = makeSignTexture(title, subtitle, '#ffffff', colorHex, '#0f172a');
+  const signMat = new THREE.MeshBasicMaterial({ map: signTex });
+  const signFront = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.38), signMat);
+  signFront.position.set(0, 4.45, 0.19);
+  arch.add(signFront);
+
+  const signBack = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.38), signMat);
+  signBack.position.set(0, 4.45, -0.19);
+  signBack.rotation.y = Math.PI;
+  arch.add(signBack);
+
+  scene.add(arch);
+}
+
+function buildBibiMascot(bibiTex: THREE.Texture): THREE.Group {
+  const bibi = new THREE.Group();
+  bibi.position.set(0, 0, 1.5);
+
+  // Bright star pedestal
+  const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.15, 1.3, 0.26, 28),
+    new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.3 })
+  );
+  base.position.y = 0.13;
+  base.receiveShadow = true;
+  bibi.add(base);
+
+  const innerPad = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.95, 0.95, 0.06, 28),
+    new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.25 })
+  );
+  innerPad.position.y = 0.27;
+  bibi.add(innerPad);
+
+  // Illustrated Pixar-style BiBi Mascot Sprite
+  const bibiSprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: bibiTex, transparent: true, alphaTest: 0.1 })
+  );
+  bibiSprite.scale.set(2.35, 2.35, 1);
+  bibiSprite.position.set(0, 1.42, 0);
+  bibi.add(bibiSprite);
+
+  // Floating welcome sign above Tít
+  const tex = makeSignTexture(
+    'XIN CHÀO! MÌNH LÀ TÍT 🤖',
+    'Chạm vào các bục 3D để học 12 Bài AI Lớp 1 nhé!',
+    '#fefce8',
+    '#eab308',
+    '#0f172a'
+  );
+  const signSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+  signSprite.position.set(0, 3.15, 0);
+  signSprite.scale.set(3.8, 1.35, 1);
+  bibi.add(signSprite);
+
+  return bibi;
+}
+
+export function buildAcademyWorld(
+  scene: THREE.Scene,
+  completedIds: Set<string>
+): AcademyWorld {
+  const colliders: AABB[] = [];
+  const clouds: THREE.Group[] = [];
+
+  const bibiTex = loadCutoutTexture('/assets/bibi-mascot.jpg');
+  const treeTex = loadCutoutTexture('/assets/cute-tree.jpg');
+  const bushTex = loadCutoutTexture('/assets/cute-bush.jpg');
+
+  // Sunny pastel sky background
+  scene.background = new THREE.Color(0x93c5fd);
+  scene.fog = new THREE.Fog(0xdbeafe, 48, 98);
+
+  // Bright cheerful lighting
+  const hemiLight = new THREE.HemisphereLight(0xffffff, 0x86efac, 1.2);
+  scene.add(hemiLight);
+
+  const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.3);
+  sunLight.position.set(22, 36, 18);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(2048, 2048);
+  sunLight.shadow.camera.near = 5;
+  sunLight.shadow.camera.far = 95;
+  const d = 40;
+  sunLight.shadow.camera.left = -d;
+  sunLight.shadow.camera.right = d;
+  sunLight.shadow.camera.top = d;
+  sunLight.shadow.camera.bottom = -d;
+  scene.add(sunLight);
+
+  // Soft cheerful meadow grass
+  const grass = new THREE.Mesh(
+    new THREE.PlaneGeometry(115, 115),
+    new THREE.MeshStandardMaterial({ color: 0x74d680, roughness: 0.92 })
+  );
+  grass.rotation.x = -Math.PI / 2;
+  grass.receiveShadow = true;
+  scene.add(grass);
+
+  // Central Plaza & Pathways
+  const tileTex = makePlazaTileTexture('#fffbeb', '#fde68a');
+  const plaza = new THREE.Mesh(
+    new THREE.CircleGeometry(10.5, 48),
+    new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.78 })
+  );
+  plaza.rotation.x = -Math.PI / 2;
+  plaza.position.set(0, 0.012, 3.5);
+  plaza.receiveShadow = true;
+  scene.add(plaza);
+
+  // Stepping-stone colorful paths connecting Plaza to the 3 Zones
+  const stoneColors = [0xfef08a, 0xfecdd3, 0xbae6fd, 0xbbf7d0];
+  addSteppingStones(scene, [0, -2], [0, -20], 9, stoneColors);
+  addSteppingStones(scene, [-3, -5.5], [-13, -6], 6, stoneColors);
+  addSteppingStones(scene, [3, -5.5], [13, -6], 6, stoneColors);
+
+  // 3 Theme Zone Colored Pads + Archways
+  for (const zone of THEME_ZONES) {
+    const pad = new THREE.Mesh(
+      new THREE.CircleGeometry(11.8, 48),
+      new THREE.MeshStandardMaterial({ color: zone.floorColor, roughness: 0.85 })
+    );
+    pad.rotation.x = -Math.PI / 2;
+    pad.position.set(zone.center[0], 0.018, zone.center[2]);
+    pad.receiveShadow = true;
+    scene.add(pad);
+  }
+
+  // Entrance & Zone Archways
+  addArchway(
+    scene,
+    0,
+    12.0,
+    0,
+    'HỌC VIỆN AI NHÍ 3D',
+    'Chương trình Lớp 1 · Bộ GD&ĐT (QĐ 2422)',
+    '#0284c7'
+  );
+  addArchway(
+    scene,
+    -9.5,
+    -5.5,
+    Math.PI / 2,
+    'KHU 1: NHÌN & NGHE',
+    'Bài 1 – 5 · Mắt Ca-mê-ra & Tai Mi-crô',
+    '#0284c7'
+  );
+  addArchway(
+    scene,
+    0,
+    -20.5,
+    0,
+    'KHU 2: TRÒ CHUYỆN',
+    'Bài 6 – 9 · Từ khoá & Kịch bản',
+    '#059669'
+  );
+  addArchway(
+    scene,
+    9.5,
+    -5.5,
+    -Math.PI / 2,
+    'KHU 3: AN TOÀN & CẢM XÚC',
+    'Bài 10 – 12 · Dùng AI đúng cách',
+    '#d97706'
+  );
+
+  // Illustrated Mascot BiBi
+  const bibiGroup = buildBibiMascot(bibiTex);
+  scene.add(bibiGroup);
+
+  // Fluffy 3D Clouds
+  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
+  const cloudCoords: [number, number, number][] = [
+    [-20, 18, -10],
+    [18, 20, -18],
+    [0, 22, -36],
+    [-12, 19, 10],
+    [22, 17, 6]
+  ];
+  for (const [cx, cy, cz] of cloudCoords) {
+    const cg = new THREE.Group();
+    cg.position.set(cx, cy, cz);
+    const s1 = new THREE.Mesh(new THREE.SphereGeometry(2.2, 12, 10), cloudMat);
+    const s2 = new THREE.Mesh(new THREE.SphereGeometry(1.7, 12, 10), cloudMat);
+    s2.position.set(1.8, -0.3, 0);
+    const s3 = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 10), cloudMat);
+    s3.position.set(-1.7, -0.4, 0.2);
+    cg.add(s1, s2, s3);
+    scene.add(cg);
+    clouds.push(cg);
+  }
+
+  // Cute Illustrated Cartoon Trees around campus
+  const treeCoords: [number, number, number][] = [
+    [-8.5, 12.2, 1.15],
+    [8.5, 12.2, 1.1],
+    [-12, 6, 1.05],
+    [12, 6, 1.05],
+    [-28, -4, 1.25],
+    [-29, -15, 1.15],
+    [-26, -25, 1.1],
+    [-14, -32, 1.2],
+    [14, -32, 1.2],
+    [26, -25, 1.1],
+    [29, -15, 1.15],
+    [28, -4, 1.25],
+    [-10, -38, 1.2],
+    [10, -38, 1.2]
+  ];
+  for (const [tx, tz, ts] of treeCoords) {
+    addCuteTree(scene, treeTex, tx, tz, ts);
+  }
+
+  // Cute Flowering Bushes beside archways & plazas
+  const bushCoords: [number, number, number][] = [
+    [-4.2, 11.8, 1.0],
+    [4.2, 11.8, 1.0],
+    [-4.5, 2.5, 0.85],
+    [4.5, 2.5, 0.85],
+    [-9.5, -1.8, 0.9],
+    [-9.5, -9.2, 0.9],
+    [9.5, -1.8, 0.9],
+    [9.5, -9.2, 0.9],
+    [-4.0, -20.5, 0.95],
+    [4.0, -20.5, 0.95]
+  ];
+  for (const [bx, bz, bs] of bushCoords) {
+    addCuteBush(scene, bushTex, bx, bz, bs);
+  }
+
+  // Cute White Picket Fences around perimeter
+  addPicketFenceLine(scene, [-30, 15.5], [-4.5, 15.5], 12);
+  addPicketFenceLine(scene, [4.5, 15.5], [30, 15.5], 12);
+  addPicketFenceLine(scene, [-30, -39], [30, -39], 24);
+  addPicketFenceLine(scene, [-30, -39], [-30, 15.5], 22);
+  addPicketFenceLine(scene, [30, -39], [30, 15.5], 22);
+
+  // Outer campus bounds are clamped smoothly in AcademyCanvas so the player
+  // can never walk outside the fence or get stuck on a perimeter collider.
+
+  // Build all 12 Grade 1 Lesson Stations
+  const stationHandles = new Map<string, StationVisualHandle>();
+  const hitBoxes: THREE.Object3D[] = [];
+
+  for (const station of LESSON_STATIONS) {
+    const handle = createLessonStationVisual(station, completedIds.has(station.id));
+    scene.add(handle.root);
+    stationHandles.set(station.id, handle);
+    hitBoxes.push(handle.hitBox);
+  }
+
+  return {
+    stationHandles,
+    hitBoxes,
+    colliders,
+    bibiGroup,
+    clouds
+  };
+}
