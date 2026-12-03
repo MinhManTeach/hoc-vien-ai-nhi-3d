@@ -1,29 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Award, Download, RotateCcw, Share2, Volume2, X } from 'lucide-react';
-import {
-  GRADE1_EXAM_QUESTIONS,
-  LESSON_STATIONS,
-  type LessonStation
-} from '../data/grade1Curriculum';
+import type { GradeConfig, LessonStation } from '../data/curriculumTypes';
 import { speakVietnamese, stopSpeaking } from '../utils/tts';
 
 interface ExamCertificateModalProps {
+  gradeConfig: GradeConfig;
   completedIds: Set<string>;
   onJumpToStation: (station: LessonStation) => void;
   onClose: () => void;
 }
 
 export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
+  gradeConfig,
   completedIds,
   onJumpToStation,
   onClose
 }) => {
-  const allDone = completedIds.size >= LESSON_STATIONS.length;
+  const allDone = completedIds.size >= gradeConfig.stations.length;
+  const examQuestions = gradeConfig.examQuestions;
 
   const [step, setStep] = useState<'form' | 'quiz' | 'result'>('form');
   const [studentName, setStudentName] = useState('');
   const [birthDate, setBirthDate] = useState('');
-  const [classSchool, setClassSchool] = useState('Lớp 1 - Trường Tiểu học ');
+  const [classSchool, setClassSchool] = useState(`${gradeConfig.label} - Trường Tiểu học `);
   const [formError, setFormError] = useState('');
 
   const [qIndex, setQIndex] = useState(0);
@@ -35,9 +34,9 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
     return () => stopSpeaking();
   }, []);
 
-  const currentQ = GRADE1_EXAM_QUESTIONS[qIndex];
+  const currentQ = examQuestions[qIndex];
 
-  const correctCount = GRADE1_EXAM_QUESTIONS.filter(
+  const correctCount = examQuestions.filter(
     (q) => answers[q.id] === q.correctIndex
   ).length;
   const passed = correctCount >= 8;
@@ -90,7 +89,7 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
     // Top Header
     ctx.fillStyle = '#0284c7';
     ctx.font = '800 32px "Be Vietnam Pro", "Nunito", "Segoe UI", sans-serif';
-    ctx.fillText('HỌC VIỆN AI NHÍ 3D · CHƯƠNG TRÌNH LỚP 1', canvas.width / 2, 165);
+    ctx.fillText(`HỌC VIỆN AI NHÍ 3D · CHƯƠNG TRÌNH ${gradeConfig.label.toUpperCase()}`, canvas.width / 2, 165);
 
     ctx.fillStyle = '#64748b';
     ctx.font = '600 24px "Be Vietnam Pro", "Nunito", "Segoe UI", sans-serif';
@@ -103,7 +102,7 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
 
     ctx.fillStyle = '#0f172a';
     ctx.font = '800 38px "Be Vietnam Pro", "Nunito", "Segoe UI", sans-serif';
-    ctx.fillText('HỌC SINH TIÊN PHONG AI – LỚP 1', canvas.width / 2, 375);
+    ctx.fillText(gradeConfig.certTitle, canvas.width / 2, 375);
 
     // Divider line
     ctx.strokeStyle = '#bae6fd';
@@ -138,7 +137,7 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
     ctx.fillStyle = '#1e293b';
     ctx.font = '600 30px "Segoe UI", system-ui, sans-serif';
     ctx.fillText(
-      'Đã khám phá xuất sắc 12/12 trạm bài học Trí tuệ Nhân tạo Lớp 1',
+      gradeConfig.certSubtitle,
       canvas.width / 2,
       720
     );
@@ -193,7 +192,7 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Chung-nhan-AI-Lop1-${studentName.trim().replace(/\s+/g, '-') || 'HocSinh'}.png`;
+      a.download = `Chung-nhan-AI-Lop${gradeConfig.grade}-${studentName.trim().replace(/\s+/g, '-') || 'HocSinh'}.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -206,11 +205,11 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
     if (!canvas || !navigator.share) return;
     canvas.toBlob(async (blob) => {
       if (!blob) return;
-      const file = new File([blob], 'chung-nhan-ai-lop1.png', { type: 'image/png' });
+      const file = new File([blob], `chung-nhan-ai-lop${gradeConfig.grade}.png`, { type: 'image/png' });
       try {
         await navigator.share({
-          title: 'Giấy Chứng Nhận Học Sinh Tiên Phong AI - Lớp 1',
-          text: `${studentName} đã hoàn thành Học Viện AI Nhí 3D Lớp 1!`,
+          title: `Giấy Chứng Nhận ${gradeConfig.label}`,
+          text: `${studentName} đã hoàn thành Học Viện AI Nhí 3D ${gradeConfig.label}!`,
           files: [file]
         });
       } catch {
@@ -224,7 +223,7 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
       <div className="kid-modal cert-modal">
         <div className="kid-modal-header" style={{ background: '#f59e0b' }}>
           <div>
-            <span className="kid-badge">TỐT NGHIỆP LỚP 1</span>
+            <span className="kid-badge">TỐT NGHIỆP {gradeConfig.label.toUpperCase()}</span>
             <h2>🏆 Thử Thách & Giấy Chứng Nhận AI Nhí</h2>
           </div>
           <button type="button" className="icon-close-btn" onClick={onClose} aria-label="Đóng">
@@ -241,7 +240,7 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
                 Hãy hoàn thành đủ <strong>12 trạm bài học</strong> trong Học Viện 3D để mở khóa Bài thi tốt nghiệp và nhận Giấy Chứng Nhận nhé!
               </p>
               <div className="remaining-chips">
-                {LESSON_STATIONS.filter((st) => !completedIds.has(st.id)).map((st) => (
+                {gradeConfig.stations.filter((st) => !completedIds.has(st.id)).map((st) => (
                   <button
                     key={st.id}
                     type="button"
@@ -261,7 +260,7 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
               <div className="form-intro">
                 <span>🎓</span>
                 <p>
-                  Tuyệt vời! Em đã hoàn thành cả <strong>12/12 bài học AI Lớp 1</strong>! Hãy điền thông tin để ghi lên Giấy Chứng Nhận rồi làm bài thi 10 câu cùng Tít nhé!
+                  Tuyệt vời! Em đã hoàn thành cả <strong>12/12 bài học AI {gradeConfig.label}</strong>! Hãy điền thông tin để ghi lên Giấy Chứng Nhận rồi làm bài thi 10 câu cùng Tít nhé!
                 </p>
               </div>
 
@@ -308,7 +307,7 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
             <div className="quiz-pane">
               <div className="quiz-progress">
                 <span>
-                  Câu {qIndex + 1} / {GRADE1_EXAM_QUESTIONS.length}
+                  Câu {qIndex + 1} / {examQuestions.length}
                 </span>
                 <button
                   type="button"
@@ -351,7 +350,7 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
                   ← Câu trước
                 </button>
 
-                {qIndex < GRADE1_EXAM_QUESTIONS.length - 1 ? (
+                {qIndex < examQuestions.length - 1 ? (
                   <button
                     type="button"
                     className="primary-kid-btn"
@@ -364,7 +363,7 @@ export const ExamCertificateModal: React.FC<ExamCertificateModalProps> = ({
                   <button
                     type="button"
                     className="success-kid-btn"
-                    disabled={Object.keys(answers).length < GRADE1_EXAM_QUESTIONS.length}
+                    disabled={Object.keys(answers).length < examQuestions.length}
                     onClick={handleFinishQuiz}
                   >
                     Nộp bài & Xem kết quả 🏆

@@ -1,100 +1,23 @@
-export type ThemeId = 'theme1' | 'theme2' | 'theme3';
+export type {
+  ThemeId,
+  StationModelKind,
+  ThemeZone,
+  SortActivity,
+  PairMatchActivity,
+  MultiChoiceActivity,
+  LessonActivity,
+  LessonStation,
+  ExamQuestion,
+  GradeConfig,
+  GradeLevel
+} from './curriculumTypes';
 
-export type StationModelKind =
-  | 'home-school-appliances'
-  | 'smart-vacuum-lamp'
-  | 'camera-gate'
-  | 'smart-speaker'
-  | 'waiter-robot'
-  | 'keyword-console'
-  | 'speech-booth'
-  | 'smart-kitchen'
-  | 'buddy-robot-script'
-  | 'safety-shield'
-  | 'emotion-display'
-  | 'study-companion';
-
-export interface ThemeZone {
-  id: ThemeId;
-  code: string;
-  title: string;
-  shortTitle: string;
-  colorHex: string;
-  accentHex: string;
-  floorColor: number;
-  wallColor: number;
-  center: [number, number, number];
-  description: string;
-}
-
-export interface SortActivity {
-  type: 'sort-two';
-  instruction: string;
-  bucketA: { label: string; emoji: string; color: string };
-  bucketB: { label: string; emoji: string; color: string };
-  items: {
-    id: string;
-    label: string;
-    emoji: string;
-    correctBucket: 'A' | 'B';
-    feedback: string;
-  }[];
-}
-
-export interface PairMatchActivity {
-  type: 'pair-match';
-  instruction: string;
-  pairs: {
-    id: string;
-    leftLabel: string;
-    leftEmoji: string;
-    rightLabel: string;
-    rightEmoji: string;
-  }[];
-}
-
-export interface MultiChoiceActivity {
-  type: 'choice';
-  instruction: string;
-  multiSelect?: boolean;
-  options: {
-    id: string;
-    label: string;
-    emoji: string;
-    isCorrect: boolean;
-    feedback: string;
-  }[];
-}
-
-export type LessonActivity = SortActivity | PairMatchActivity | MultiChoiceActivity;
-
-export interface LessonStation {
-  id: string;
-  lessonNumber: number;
-  themeId: ThemeId;
-  title: string;
-  shortTitle: string;
-  emoji: string;
-  robotName: string;
-  robotImage: string;
-  modelKind: StationModelKind;
-  position: [number, number, number];
-  rotationY: number;
-  summary: string;
-  ttsScript: string;
-  keyPoints: { emoji: string; text: string }[];
-  bibiTip: string;
-  activity: LessonActivity;
-}
-
-export interface ExamQuestion {
-  id: string;
-  question: string;
-  emoji: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
-}
+import type {
+  ThemeZone,
+  LessonStation,
+  ExamQuestion,
+  GradeConfig
+} from './curriculumTypes';
 
 export const THEME_ZONES: ThemeZone[] = [
   {
@@ -672,3 +595,15 @@ export const GRADE1_EXAM_QUESTIONS: ExamQuestion[] = [
     explanation: 'Con người sáng tạo và làm chủ máy thông minh để cuộc sống tốt đẹp hơn!'
   }
 ];
+
+export const GRADE_1_CONFIG: GradeConfig = {
+  grade: 1,
+  label: 'Lớp 1',
+  subtitle: 'Làm quen với máy thông minh, Mắt Ca-mê-ra, Tai Mi-crô & An toàn AI',
+  certTitle: 'HỌC SINH TIÊN PHONG AI – LỚP 1',
+  certSubtitle: 'Đã khám phá xuất sắc 12/12 trạm bài học Trí tuệ Nhân tạo Lớp 1',
+  storageKey: 'hoc_vien_ai_lop1_completed_v1',
+  zones: THEME_ZONES,
+  stations: LESSON_STATIONS,
+  examQuestions: GRADE1_EXAM_QUESTIONS
+};

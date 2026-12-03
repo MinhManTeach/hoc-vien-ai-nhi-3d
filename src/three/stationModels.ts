@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { type LessonStation, THEME_ZONES } from '../data/grade1Curriculum';
+import type { LessonStation, ThemeZone } from '../data/curriculumTypes';
 import { loadCutoutTexture, makeLessonBadgeTexture } from './textures';
 
 export interface StationVisualHandle {
@@ -41,9 +41,10 @@ function addCylinder(
 
 export function createLessonStationVisual(
   station: LessonStation,
-  initiallyCompleted: boolean
+  initiallyCompleted: boolean,
+  zones: ThemeZone[]
 ): StationVisualHandle {
-  const theme = THEME_ZONES.find((t) => t.id === station.themeId)!;
+  const theme = zones.find((t) => t.id === station.themeId) ?? zones[0];
   const accentNum = parseInt(theme.colorHex.replace('#', ''), 16);
 
   const root = new THREE.Group();

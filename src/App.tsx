@@ -1,22 +1,22 @@
 import { useCallback, useState } from 'react';
 import { Award, Compass, HelpCircle, Map as MapIcon, Sparkles } from 'lucide-react';
-import {
-  LESSON_STATIONS,
-  type LessonStation,
-  THEME_ZONES,
-  type ThemeZone
-} from './data/grade1Curriculum';
+import type { GradeConfig, GradeLevel, LessonStation, ThemeZone } from './data/curriculumTypes';
+import { GRADE_1_CONFIG } from './data/grade1Curriculum';
+import { GRADE_2_CONFIG } from './data/grade2Curriculum';
 import { AcademyCanvas } from './components/AcademyCanvas';
 import { LessonModal } from './components/LessonModal';
 import { ExamCertificateModal } from './components/ExamCertificateModal';
 import { Minimap } from './components/Minimap';
 import './App.css';
 
-const STORAGE_KEY = 'hoc_vien_ai_lop1_completed_v1';
+const GRADE_CONFIGS: Record<GradeLevel, GradeConfig> = {
+  1: GRADE_1_CONFIG,
+  2: GRADE_2_CONFIG
+};
 
-function loadCompleted(): Set<string> {
+function loadCompleted(storageKey: string): Set<string> {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey);
     if (!raw) return new Set();
     const arr = JSON.parse(raw);
     return Array.isArray(arr) ? new Set(arr) : new Set();
@@ -26,10 +26,16 @@ function loadCompleted(): Set<string> {
 }
 
 export function App() {
+  const [activeGrade, setActiveGrade] = useState<GradeLevel>(1);
+  const gradeConfig = GRADE_CONFIGS[activeGrade];
+
   const [showWelcome, setShowWelcome] = useState(true);
   const [showGuide, setShowGuide] = useState(false);
   const [showLessonList, setShowLessonList] = useState(false);
-  const [completedIds, setCompletedIds] = useState<Set<string>>(() => loadCompleted());
+  const [completedByGrade, setCompletedByGrade] = useState<Record<GradeLevel, Set<string>>>(() => ({
+    1: loadCompleted(GRADE_1_CONFIG.storageKey),
+    2: loadCompleted(GRADE_2_CONFIG.storageKey)
+  }));
   const [activeStation, setActiveStation] = useState<LessonStation | null>(null);
   const [showExamModal, setShowExamModal] = useState(false);
 
@@ -41,20 +47,32 @@ export function App() {
     seq: number;
   } | null>(null);
 
+  const completedIds = completedByGrade[activeGrade];
+
+  const handleSelectGrade = (grade: GradeLevel) => {
+    if (grade === activeGrade) return;
+    setActiveGrade(grade);
+    setActiveStation(null);
+    setShowExamModal(false);
+    setShowLessonList(false);
+    setPlayerPos({ x: 0, z: 8.5, yaw: 0 });
+    setTeleportTarget(null);
+  };
+
   const handlePlayerMove = useCallback((x: number, z: number, yaw: number) => {
     setPlayerPos({ x, z, yaw });
   }, []);
 
   const handleCompleteStation = (stationId: string) => {
-    setCompletedIds((prev) => {
-      const next = new Set(prev);
-      next.add(stationId);
+    setCompletedByGrade((prev) => {
+      const nextSet = new Set(prev[activeGrade]);
+      nextSet.add(stationId);
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...next]));
+        localStorage.setItem(gradeConfig.storageKey, JSON.stringify([...nextSet]));
       } catch {
         // ignore storage quota errors
       }
-      return next;
+      return { ...prev, [activeGrade]: nextSet };
     });
   };
 
@@ -93,6 +111,8 @@ export function App() {
   return (
     <div className="app-shell">
       <AcademyCanvas
+        key={activeGrade}
+        gradeConfig={gradeConfig}
         completedIds={completedIds}
         activeModalOpen={modalOpen}
         teleportTarget={teleportTarget}
@@ -106,12 +126,24 @@ export function App() {
           <span className="brand-emoji">🤖</span>
           <div>
             <div className="brand-title">HỌC VIỆN AI NHÍ 3D</div>
-            <div className="brand-sub">Lớp 1 · Bộ GD&ĐT (QĐ 2422)</div>
+            <div className="brand-sub">{gradeConfig.label} · Bộ GD&ĐT (QĐ 2422)</div>
+          </div>
+          <div className="grade-switch-group" role="group" aria-label="Chọn khối lớp">
+            {([1, 2] as GradeLevel[]).map((g) => (
+              <button
+                key={g}
+                type="button"
+                className={`grade-chip-btn ${activeGrade === g ? 'active' : ''}`}
+                onClick={() => handleSelectGrade(g)}
+              >
+                Lớp {g}
+              </button>
+            ))}
           </div>
         </div>
 
         <nav className="zone-pills" aria-label="Chuyển nhanh khu vực">
-          {THEME_ZONES.map((zone) => (
+          {gradeConfig.zones.map((zone) => (
             <button
               key={zone.id}
               type="button"
@@ -130,17 +162,17 @@ export function App() {
             type="button"
             className="progress-pill-btn"
             onClick={() => setShowLessonList((v) => !v)}
-            title="Xem danh sách 12 bài học"
+            title={`Xem danh sách 12 bài học ${gradeConfig.label}`}
           >
             <MapIcon size={17} />
             <span>
-              ⭐ {completedIds.size}/{LESSON_STATIONS.length} Bài
+              ⭐ {completedIds.size}/{gradeConfig.stations.length} Bài
             </span>
           </button>
 
           <button
             type="button"
-            className={`exam-pill-btn ${completedIds.size >= LESSON_STATIONS.length ? 'ready' : ''}`}
+            className={`exam-pill-btn ${completedIds.size >= gradeConfig.stations.length ? 'ready' : ''}`}
             onClick={() => setShowExamModal(true)}
           >
             <Award size={18} />
@@ -162,13 +194,13 @@ export function App() {
       {showLessonList && !modalOpen && (
         <aside className="lesson-drawer">
           <div className="drawer-header">
-            <strong>📚 Danh sách 12 Bài Lớp 1</strong>
+            <strong>📚 Danh sách 12 Bài {gradeConfig.label}</strong>
             <button type="button" onClick={() => setShowLessonList(false)}>
               ✕
             </button>
           </div>
           <div className="drawer-list">
-            {LESSON_STATIONS.map((st) => {
+            {gradeConfig.stations.map((st) => {
               const done = completedIds.has(st.id);
               return (
                 <button
@@ -196,6 +228,8 @@ export function App() {
       {!modalOpen && (
         <div className="hud-bottom-left">
           <Minimap
+            zones={gradeConfig.zones}
+            stations={gradeConfig.stations}
             playerX={playerPos.x}
             playerZ={playerPos.z}
             playerYaw={playerPos.yaw}
@@ -216,14 +250,35 @@ export function App() {
               alt="Bạn nhỏ Tít"
               className="welcome-bibi-img"
             />
-            <div className="welcome-badge">CHƯƠNG TRÌNH GIÁO DỤC AI · LỚP 1</div>
+            <div className="welcome-badge">
+              CHƯƠNG TRÌNH GIÁO DỤC AI TIỂU HỌC · QĐ 2422/QĐ-BGDĐT
+            </div>
             <h1>Chào mừng đến với Học Viện AI Nhí 3D!</h1>
             <p className="welcome-lead">
-              Cùng người bạn <strong>Tít</strong> đi dạo quanh khu học viện 3D rực rỡ sắc màu, khám phá <strong>12 bài học Trí tuệ Nhân tạo</strong> siêu vui và nhận <strong>Giấy Chứng Nhận Học Sinh Tiên Phong AI</strong>!
+              Cùng người bạn <strong>Tít</strong> đi dạo quanh khu học viện 3D rực rỡ sắc màu, khám phá <strong>12 bài học Trí tuệ Nhân tạo</strong> siêu vui và nhận <strong>Giấy Chứng Nhận</strong>!
             </p>
 
+            {/* Grade Picker */}
+            <div className="welcome-grade-picker" role="group" aria-label="Chọn khối lớp">
+              {([1, 2] as GradeLevel[]).map((g) => {
+                const cfg = GRADE_CONFIGS[g];
+                const isSelected = activeGrade === g;
+                return (
+                  <button
+                    key={g}
+                    type="button"
+                    className={`welcome-grade-card ${isSelected ? 'selected' : ''}`}
+                    onClick={() => handleSelectGrade(g)}
+                  >
+                    <div className="grade-card-title">🎓 {cfg.label}</div>
+                    <div className="grade-card-sub">{cfg.subtitle}</div>
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="welcome-zones-grid">
-              {THEME_ZONES.map((z) => (
+              {gradeConfig.zones.map((z) => (
                 <div
                   key={z.id}
                   className="welcome-zone-item"
@@ -241,7 +296,7 @@ export function App() {
               onClick={() => setShowWelcome(false)}
             >
               <Sparkles size={22} />
-              <span>Bắt đầu khám phá Lớp 1 ngay!</span>
+              <span>Bắt đầu khám phá {gradeConfig.label} ngay!</span>
             </button>
           </div>
         </div>
@@ -254,13 +309,16 @@ export function App() {
             <h2>🎮 Hướng dẫn điều khiển dễ dàng</h2>
             <ul className="guide-list">
               <li>
+                <strong>Chọn khối lớp:</strong> Em có thể chuyển đổi nhanh giữa <strong>Lớp 1</strong> và <strong>Lớp 2</strong> ngay trên thanh góc trái phía trên.
+              </li>
+              <li>
                 <strong>Trên máy tính:</strong> Dùng phím <code>W A S D</code> hoặc các phím mũi tên để đi bộ; giữ chuột kéo để xoay góc nhìn; nhấp vào bất kỳ <strong>bục bài học 3D</strong> nào để mở bài.
               </li>
               <li>
                 <strong>Trên điện thoại / máy tính bảng:</strong> Chạm cụm nút mũi tên góc dưới phải để đi; vuốt màn hình để nhìn xung quanh; chạm thẳng vào bục bài học để mở bài.
               </li>
               <li>
-                <strong>Nghe đọc bài:</strong> Trong mỗi bài học đều có nút <strong>🔊 Nghe BiBi đọc bài</strong> hỗ trợ các em Lớp 1!
+                <strong>Nghe đọc bài:</strong> Trong mỗi bài học đều có nút <strong>🔊 Nghe Tít đọc bài</strong> hỗ trợ các em nghe hiểu dễ dàng!
               </li>
               <li>
                 <strong>Hoàn thành 12/12 bài:</strong> Bấm nút <strong>🏆 Thi & Chứng nhận</strong> ở góc trên để làm 10 câu đố vui và tải Giấy Chứng Nhận PNG!
@@ -281,6 +339,7 @@ export function App() {
       {activeStation && (
         <LessonModal
           station={activeStation}
+          zones={gradeConfig.zones}
           isCompleted={completedIds.has(activeStation.id)}
           onComplete={handleCompleteStation}
           onClose={() => setActiveStation(null)}
@@ -290,6 +349,7 @@ export function App() {
       {/* Final Exam & Certificate Modal */}
       {showExamModal && (
         <ExamCertificateModal
+          gradeConfig={gradeConfig}
           completedIds={completedIds}
           onJumpToStation={jumpToStation}
           onClose={() => setShowExamModal(false)}

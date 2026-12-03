@@ -1,7 +1,9 @@
 import React from 'react';
-import { LESSON_STATIONS, THEME_ZONES } from '../data/grade1Curriculum';
+import type { LessonStation, ThemeZone } from '../data/curriculumTypes';
 
 interface MinimapProps {
+  zones: ThemeZone[];
+  stations: LessonStation[];
   playerX: number;
   playerZ: number;
   playerYaw: number;
@@ -9,6 +11,8 @@ interface MinimapProps {
 }
 
 export const Minimap: React.FC<MinimapProps> = ({
+  zones,
+  stations,
   playerX,
   playerZ,
   playerYaw,
@@ -28,7 +32,7 @@ export const Minimap: React.FC<MinimapProps> = ({
         <rect x="0" y="0" width="148" height="130" rx="12" fill="#f0fdf4" stroke="#cbd5e1" strokeWidth="2" />
 
         {/* 3 Zone circles */}
-        {THEME_ZONES.map((z) => (
+        {zones.map((z) => (
           <circle
             key={z.id}
             cx={toSvgX(z.center[0])}
@@ -42,7 +46,7 @@ export const Minimap: React.FC<MinimapProps> = ({
         ))}
 
         {/* 12 Station dots */}
-        {LESSON_STATIONS.map((st) => {
+        {stations.map((st) => {
           const done = completedIds.has(st.id);
           return (
             <circle

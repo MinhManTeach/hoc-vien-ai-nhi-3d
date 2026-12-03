@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { LESSON_STATIONS, THEME_ZONES } from '../data/grade1Curriculum';
+import type { GradeConfig } from '../data/curriculumTypes';
 import { createLessonStationVisual, type StationVisualHandle } from './stationModels';
 import { loadCutoutTexture, makePlazaTileTexture, makeSignTexture } from './textures';
 
@@ -200,7 +200,7 @@ function addArchway(
   scene.add(arch);
 }
 
-function buildBibiMascot(bibiTex: THREE.Texture): THREE.Group {
+function buildBibiMascot(bibiTex: THREE.Texture, gradeLabel: string): THREE.Group {
   const bibi = new THREE.Group();
   bibi.position.set(0, 0, 1.5);
 
@@ -220,7 +220,7 @@ function buildBibiMascot(bibiTex: THREE.Texture): THREE.Group {
   innerPad.position.y = 0.27;
   bibi.add(innerPad);
 
-  // Illustrated Pixar-style BiBi Mascot Sprite
+  // Illustrated Pixar-style Mascot Sprite
   const bibiSprite = new THREE.Sprite(
     new THREE.SpriteMaterial({ map: bibiTex, transparent: true, alphaTest: 0.1 })
   );
@@ -231,7 +231,7 @@ function buildBibiMascot(bibiTex: THREE.Texture): THREE.Group {
   // Floating welcome sign above Tít
   const tex = makeSignTexture(
     'XIN CHÀO! MÌNH LÀ TÍT 🤖',
-    'Chạm vào các bục 3D để học 12 Bài AI Lớp 1 nhé!',
+    `Chạm vào các bục 3D để học 12 Bài AI ${gradeLabel} nhé!`,
     '#fefce8',
     '#eab308',
     '#0f172a'
@@ -246,7 +246,8 @@ function buildBibiMascot(bibiTex: THREE.Texture): THREE.Group {
 
 export function buildAcademyWorld(
   scene: THREE.Scene,
-  completedIds: Set<string>
+  completedIds: Set<string>,
+  gradeConfig: GradeConfig
 ): AcademyWorld {
   const colliders: AABB[] = [];
   const clouds: THREE.Group[] = [];
@@ -303,7 +304,7 @@ export function buildAcademyWorld(
   addSteppingStones(scene, [3, -5.5], [13, -6], 6, stoneColors);
 
   // 3 Theme Zone Colored Pads + Archways
-  for (const zone of THEME_ZONES) {
+  for (const zone of gradeConfig.zones) {
     const pad = new THREE.Mesh(
       new THREE.CircleGeometry(11.8, 48),
       new THREE.MeshStandardMaterial({ color: zone.floorColor, roughness: 0.85 })
@@ -321,7 +322,7 @@ export function buildAcademyWorld(
     12.0,
     0,
     'HỌC VIỆN AI NHÍ 3D',
-    'Chương trình Lớp 1 · Bộ GD&ĐT (QĐ 2422)',
+    `Chương trình ${gradeConfig.label} · Bộ GD&ĐT (QĐ 2422)`,
     '#0284c7'
   );
   addArchway(
@@ -329,31 +330,31 @@ export function buildAcademyWorld(
     -9.5,
     -5.5,
     Math.PI / 2,
-    'KHU 1: NHÌN & NGHE',
-    'Bài 1 – 5 · Mắt Ca-mê-ra & Tai Mi-crô',
-    '#0284c7'
+    gradeConfig.zones[0].shortTitle.toUpperCase(),
+    gradeConfig.zones[0].title,
+    gradeConfig.zones[0].colorHex
   );
   addArchway(
     scene,
     0,
     -20.5,
     0,
-    'KHU 2: TRÒ CHUYỆN',
-    'Bài 6 – 9 · Từ khoá & Kịch bản',
-    '#059669'
+    gradeConfig.zones[1].shortTitle.toUpperCase(),
+    gradeConfig.zones[1].title,
+    gradeConfig.zones[1].colorHex
   );
   addArchway(
     scene,
     9.5,
     -5.5,
     -Math.PI / 2,
-    'KHU 3: AN TOÀN & CẢM XÚC',
-    'Bài 10 – 12 · Dùng AI đúng cách',
-    '#d97706'
+    gradeConfig.zones[2].shortTitle.toUpperCase(),
+    gradeConfig.zones[2].title,
+    gradeConfig.zones[2].colorHex
   );
 
-  // Illustrated Mascot BiBi
-  const bibiGroup = buildBibiMascot(bibiTex);
+  // Illustrated Mascot Tít
+  const bibiGroup = buildBibiMascot(bibiTex, gradeConfig.label);
   scene.add(bibiGroup);
 
   // Fluffy 3D Clouds
@@ -426,12 +427,16 @@ export function buildAcademyWorld(
   // Outer campus bounds are clamped smoothly in AcademyCanvas so the player
   // can never walk outside the fence or get stuck on a perimeter collider.
 
-  // Build all 12 Grade 1 Lesson Stations
+  // Build all 12 Lesson Stations for active grade
   const stationHandles = new Map<string, StationVisualHandle>();
   const hitBoxes: THREE.Object3D[] = [];
 
-  for (const station of LESSON_STATIONS) {
-    const handle = createLessonStationVisual(station, completedIds.has(station.id));
+  for (const station of gradeConfig.stations) {
+    const handle = createLessonStationVisual(
+      station,
+      completedIds.has(station.id),
+      gradeConfig.zones
+    );
     scene.add(handle.root);
     stationHandles.set(station.id, handle);
     hitBoxes.push(handle.hitBox);

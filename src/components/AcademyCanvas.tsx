@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { LESSON_STATIONS, type LessonStation } from '../data/grade1Curriculum';
+import type { GradeConfig, LessonStation } from '../data/curriculumTypes';
 import { buildAcademyWorld, type AcademyWorld } from '../three/buildAcademy';
 
 interface AcademyCanvasProps {
+  gradeConfig: GradeConfig;
   completedIds: Set<string>;
   activeModalOpen: boolean;
   teleportTarget: { x: number; z: number; yaw: number; seq: number } | null;
@@ -12,6 +13,7 @@ interface AcademyCanvasProps {
 }
 
 export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
+  gradeConfig,
   completedIds,
   activeModalOpen,
   teleportTarget,
@@ -98,7 +100,7 @@ export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
-    const world = buildAcademyWorld(scene, completedIds);
+    const world = buildAcademyWorld(scene, completedIds, gradeConfig);
     worldRef.current = world;
 
     const raycaster = new THREE.Raycaster();
@@ -145,7 +147,7 @@ export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
         const hits = raycaster.intersectObjects(world.hitBoxes, false);
         if (hits.length > 0 && hits[0].distance < 26) {
           const stId = hits[0].object.userData.stationId as string;
-          const found = LESSON_STATIONS.find((s) => s.id === stId) || null;
+          const found = gradeConfig.stations.find((s) => s.id === stId) || null;
           setHoveredStation(found);
           renderer.domElement.style.cursor = found ? 'pointer' : 'grab';
         } else {
@@ -167,7 +169,7 @@ export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
         const hits = raycaster.intersectObjects(world.hitBoxes, false);
         if (hits.length > 0 && hits[0].distance < 28) {
           const stId = hits[0].object.userData.stationId as string;
-          const found = LESSON_STATIONS.find((s) => s.id === stId);
+          const found = gradeConfig.stations.find((s) => s.id === stId);
           if (found) {
             onSelectRef.current(found);
             return;
@@ -198,7 +200,7 @@ export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
         // Open nearest station if close
         let best: LessonStation | null = null;
         let bestDist = 4.5;
-        for (const st of LESSON_STATIONS) {
+        for (const st of gradeConfig.stations) {
           const d = Math.hypot(st.position[0] - playerRef.current.x, st.position[2] - playerRef.current.z);
           if (d < bestDist) {
             bestDist = d;
@@ -320,7 +322,7 @@ export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
 
           let closest: LessonStation | null = null;
           let bestDist = 4.2;
-          for (const st of LESSON_STATIONS) {
+          for (const st of gradeConfig.stations) {
             const d = Math.hypot(st.position[0] - p.x, st.position[2] - p.z);
             if (d < bestDist) {
               bestDist = d;

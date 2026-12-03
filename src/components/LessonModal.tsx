@@ -1,16 +1,17 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Volume2, VolumeX, CheckCircle2, Sparkles, X, ArrowRight } from 'lucide-react';
-import {
-  type LessonStation,
-  type SortActivity,
-  type PairMatchActivity,
-  type MultiChoiceActivity,
-  THEME_ZONES
-} from '../data/grade1Curriculum';
+import type {
+  LessonStation,
+  SortActivity,
+  PairMatchActivity,
+  MultiChoiceActivity,
+  ThemeZone
+} from '../data/curriculumTypes';
 import { speakVietnamese, stopSpeaking } from '../utils/tts';
 
 interface LessonModalProps {
   station: LessonStation;
+  zones: ThemeZone[];
   isCompleted: boolean;
   onComplete: (stationId: string) => void;
   onClose: () => void;
@@ -18,11 +19,12 @@ interface LessonModalProps {
 
 export const LessonModal: React.FC<LessonModalProps> = ({
   station,
+  zones,
   isCompleted,
   onComplete,
   onClose
 }) => {
-  const theme = THEME_ZONES.find((t) => t.id === station.themeId)!;
+  const theme = zones.find((t) => t.id === station.themeId) ?? zones[0];
   const [tab, setTab] = useState<'learn' | 'play'>('learn');
   const [speaking, setSpeaking] = useState(false);
   const [activitySolved, setActivitySolved] = useState(isCompleted);
