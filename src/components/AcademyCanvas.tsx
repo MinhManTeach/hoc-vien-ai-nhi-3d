@@ -271,6 +271,23 @@ export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
           0.38 + Math.sin(now * 0.0028 + handle.station.lessonNumber) * 0.06;
       }
 
+      // Waving Vietnam National Flag in the breeze
+      const flagPos = world.flagMesh.geometry.attributes.position;
+      const basePos = world.flagBasePos;
+      const tFlag = now * 0.001;
+      for (let i = 0; i < flagPos.count; i++) {
+        const bx = basePos[i * 3];
+        const by = basePos[i * 3 + 1];
+        const u = bx / 3.2; // 0 at flagpole, 1 at flying tip
+        const wave =
+          Math.sin(u * 4.8 - tFlag * 4.4) * 0.22 * u +
+          Math.sin(u * 2.4 - tFlag * 2.8 + by * 1.4) * 0.08 * u;
+        flagPos.setZ(i, wave);
+        flagPos.setY(i, by + Math.sin(u * 3.2 - tFlag * 3.4) * 0.05 * u);
+      }
+      flagPos.needsUpdate = true;
+      world.flagMesh.geometry.computeVertexNormals();
+
       if (!modalOpenRef.current) {
         const p = playerRef.current;
         const speed = 7.8 * dt;

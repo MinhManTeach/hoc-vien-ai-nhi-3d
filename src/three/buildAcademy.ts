@@ -5,7 +5,8 @@ import {
   loadCutoutTexture,
   makeMeadowGrassTexture,
   makePlazaTileTexture,
-  makeSignTexture
+  makeSignTexture,
+  makeVietnamFlagTexture
 } from './textures';
 
 export interface AABB {
@@ -21,6 +22,8 @@ export interface AcademyWorld {
   colliders: AABB[];
   bibiGroup: THREE.Group;
   clouds: THREE.Group[];
+  flagMesh: THREE.Mesh;
+  flagBasePos: Float32Array;
 }
 
 function addCuteTree(
@@ -302,6 +305,67 @@ function buildBibiMascot(bibiTex: THREE.Texture, gradeLabel: string): THREE.Grou
   return bibi;
 }
 
+function buildVietnamFlagpole(scene: THREE.Scene): {
+  flagMesh: THREE.Mesh;
+  flagBasePos: Float32Array;
+} {
+  const group = new THREE.Group();
+  group.position.set(0, 0, -2.5);
+
+  const stoneMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0xda251d, roughness: 0.4 });
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xfbbf24,
+    roughness: 0.25,
+    metalness: 0.35
+  });
+  const poleMat = new THREE.MeshStandardMaterial({
+    color: 0xe2e8f0,
+    roughness: 0.25,
+    metalness: 0.5
+  });
+
+  // 2-tier ceremonial pedestal
+  const tier1 = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.65, 0.32, 28), stoneMat);
+  tier1.position.y = 0.16;
+  tier1.receiveShadow = true;
+  group.add(tier1);
+
+  const tier2 = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.15, 0.28, 28), trimMat);
+  tier2.position.y = 0.46;
+  tier2.receiveShadow = true;
+  group.add(tier2);
+
+  // Tall flagpole + golden finial
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 8.2, 16), poleMat);
+  pole.position.y = 4.55;
+  pole.castShadow = true;
+  group.add(pole);
+
+  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 14), goldMat);
+  finial.position.y = 8.72;
+  group.add(finial);
+
+  // Waving Vietnam National Flag (left edge pinned to pole)
+  const flagGeo = new THREE.PlaneGeometry(3.2, 2.1, 24, 14);
+  flagGeo.translate(1.6, 0, 0);
+  const flagBasePos = new Float32Array(flagGeo.attributes.position.array as Float32Array);
+
+  const flagTex = makeVietnamFlagTexture();
+  const flagMat = new THREE.MeshStandardMaterial({
+    map: flagTex,
+    side: THREE.DoubleSide,
+    roughness: 0.65
+  });
+  const flagMesh = new THREE.Mesh(flagGeo, flagMat);
+  flagMesh.position.set(0.06, 7.35, 0);
+  flagMesh.castShadow = true;
+  group.add(flagMesh);
+
+  scene.add(group);
+  return { flagMesh, flagBasePos };
+}
+
 export function buildAcademyWorld(
   scene: THREE.Scene,
   completedIds: Set<string>,
@@ -432,9 +496,10 @@ export function buildAcademyWorld(
     gradeConfig.zones[2].colorHex
   );
 
-  // Illustrated Mascot Tít
+  // Illustrated Mascot Tít & Central Vietnam Flagpole
   const bibiGroup = buildBibiMascot(bibiTex, gradeConfig.label);
   scene.add(bibiGroup);
+  const { flagMesh, flagBasePos } = buildVietnamFlagpole(scene);
 
   // Fluffy 3D Clouds
   const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
@@ -538,6 +603,8 @@ export function buildAcademyWorld(
     hitBoxes,
     colliders,
     bibiGroup,
-    clouds
+    clouds,
+    flagMesh,
+    flagBasePos
   };
 }

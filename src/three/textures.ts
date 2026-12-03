@@ -137,6 +137,40 @@ export function makeMeadowGrassTexture(): THREE.CanvasTexture {
   return tex;
 }
 
+export function makeVietnamFlagTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 768;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#da251d';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Mathematically crisp 5-pointed golden star
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+  const outerR = 148;
+  const innerR = outerR * Math.sin(Math.PI / 10) / Math.sin((7 * Math.PI) / 10);
+
+  ctx.fillStyle = '#ffde00';
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+    const r = i % 2 === 0 ? outerR : innerR;
+    const x = cx + Math.cos(angle) * r;
+    const y = cy + Math.sin(angle) * r;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
 export function makeLessonBadgeTexture(
   lessonNumber: number,
   shortTitle: string,
