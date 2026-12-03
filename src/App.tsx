@@ -7,6 +7,7 @@ import { AcademyCanvas } from './components/AcademyCanvas';
 import { LessonModal } from './components/LessonModal';
 import { ExamCertificateModal } from './components/ExamCertificateModal';
 import { Minimap } from './components/Minimap';
+import { playPop } from './utils/sfx';
 import './App.css';
 
 const GRADE_CONFIGS: Record<GradeLevel, GradeConfig> = {
@@ -264,19 +265,18 @@ export function App() {
       {/* Welcome Screen */}
       {showWelcome && (
         <div className="modal-backdrop">
-          <div className="welcome-card">
-            <img
-              src="/assets/bibi-mascot.jpg"
-              alt="Bạn nhỏ Tít"
-              className="welcome-bibi-img"
-            />
-            <div className="welcome-badge">
-              CHƯƠNG TRÌNH GIÁO DỤC AI TIỂU HỌC · QĐ 2422/QĐ-BGDĐT
+          <div className="welcome-card storybook-welcome">
+            <div className="welcome-hero-row">
+              <img
+                src="/assets/bibi-mascot.jpg"
+                alt="Bạn nhỏ Tít"
+                className="welcome-bibi-img"
+              />
+              <div className="welcome-speech-bubble">
+                Chào bạn nhỏ! Cùng <strong>Tít</strong> dạo chơi khu học viện 3D, gặp 12 bạn Rô-bốt đáng yêu và nhận Giấy Chứng Nhận nhé!
+              </div>
             </div>
-            <h1>Chào mừng đến với Học Viện AI Nhí 3D!</h1>
-            <p className="welcome-lead">
-              Cùng người bạn <strong>Tít</strong> đi dạo quanh khu học viện 3D rực rỡ sắc màu, khám phá <strong>12 bài học Trí tuệ Nhân tạo</strong> siêu vui và nhận <strong>Giấy Chứng Nhận</strong>!
-            </p>
+            <h1>Học Viện AI Nhí 3D</h1>
 
             {/* Grade Picker */}
             <div className="welcome-grade-picker" role="group" aria-label="Chọn khối lớp">
@@ -288,7 +288,10 @@ export function App() {
                     key={g}
                     type="button"
                     className={`welcome-grade-card ${isSelected ? 'selected' : ''}`}
-                    onClick={() => handleSelectGrade(g)}
+                    onClick={() => {
+                      playPop();
+                      handleSelectGrade(g);
+                    }}
                   >
                     <div className="grade-card-title">🎓 {cfg.label}</div>
                     <div className="grade-card-sub">{cfg.subtitle}</div>
@@ -302,7 +305,10 @@ export function App() {
                 <div
                   key={z.id}
                   className="welcome-zone-item"
-                  style={{ borderTop: `4px solid ${z.colorHex}` }}
+                  style={{
+                    borderTop: `4px solid ${z.colorHex}`,
+                    backgroundColor: `${z.accentHex}18`
+                  }}
                 >
                   <strong style={{ color: z.colorHex }}>{z.shortTitle}</strong>
                   <p>{z.description}</p>
@@ -313,7 +319,10 @@ export function App() {
             <button
               type="button"
               className="success-kid-btn welcome-start-btn"
-              onClick={() => setShowWelcome(false)}
+              onClick={() => {
+                playPop();
+                setShowWelcome(false);
+              }}
             >
               <Sparkles size={22} />
               <span>Bắt đầu khám phá {gradeConfig.label} ngay!</span>

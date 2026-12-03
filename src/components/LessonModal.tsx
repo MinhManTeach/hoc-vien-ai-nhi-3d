@@ -8,6 +8,7 @@ import type {
   ThemeZone
 } from '../data/curriculumTypes';
 import { speakVietnamese, stopSpeaking } from '../utils/tts';
+import { playCorrect, playFanfare, playPop, playWrong } from '../utils/sfx';
 
 interface LessonModalProps {
   station: LessonStation;
@@ -90,8 +91,12 @@ export const LessonModal: React.FC<LessonModalProps> = ({
       setFeedbackMsg(`🌟 ${item.feedback}`);
       if (Object.keys(next).length === activity.items.length) {
         setActivitySolved(true);
+        playFanfare();
+      } else {
+        playCorrect();
       }
     } else {
+      playWrong();
       setFeedbackMsg(`🤔 Chưa đúng rồi! Bạn thử nghĩ xem "${item.label}" thuộc nhóm nào nhé!`);
     }
   };
@@ -109,8 +114,12 @@ export const LessonModal: React.FC<LessonModalProps> = ({
       setFeedbackMsg('🎉 Tuyệt vời! Ghép cặp chuẩn xác!');
       if (next.size === activity.pairs.length) {
         setActivitySolved(true);
+        playFanfare();
+      } else {
+        playCorrect();
       }
     } else {
+      playWrong();
       setFeedbackMsg('😅 Chưa khớp rồi, thử chọn thẻ khác bên phải nhé!');
     }
   };
@@ -122,6 +131,9 @@ export const LessonModal: React.FC<LessonModalProps> = ({
       setFeedbackMsg(opt.isCorrect ? `🌟 ${opt.feedback}` : `🤔 ${opt.feedback}`);
       if (opt.isCorrect) {
         setActivitySolved(true);
+        playFanfare();
+      } else {
+        playWrong();
       }
       return;
     }
@@ -129,8 +141,11 @@ export const LessonModal: React.FC<LessonModalProps> = ({
     const next = new Set(selectedChoices);
     if (next.has(optionId)) {
       next.delete(optionId);
+      playPop();
     } else {
       next.add(optionId);
+      if (opt.isCorrect) playCorrect();
+      else playWrong();
     }
     setSelectedChoices(next);
     setFeedbackMsg(opt.isCorrect ? `🌟 ${opt.feedback}` : `⚠️ ${opt.feedback}`);
@@ -140,6 +155,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
     const anyWrongPicked = activity.options.some((o) => !o.isCorrect && next.has(o.id));
     if (allCorrectPicked && !anyWrongPicked) {
       setActivitySolved(true);
+      playFanfare();
     }
   };
 
@@ -147,11 +163,18 @@ export const LessonModal: React.FC<LessonModalProps> = ({
     <div className="modal-backdrop" role="dialog" aria-modal="true">
       <div className="kid-modal">
         <div className="kid-modal-header" style={{ background: theme.colorHex }}>
-          <div>
-            <span className="kid-badge">{theme.code}</span>
-            <h2>
-              {station.emoji} {station.title}
-            </h2>
+          <div className="modal-header-hero">
+            <img
+              src={station.robotImage}
+              alt={station.robotName}
+              className="modal-header-robot"
+            />
+            <div>
+              <span className="kid-badge">{theme.code} • {station.robotName}</span>
+              <h2>
+                {station.emoji} {station.title}
+              </h2>
+            </div>
           </div>
           <button type="button" className="icon-close-btn" onClick={onClose} aria-label="Đóng">
             <X size={22} />

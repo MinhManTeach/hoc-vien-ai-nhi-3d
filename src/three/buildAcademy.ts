@@ -77,6 +77,43 @@ function addCuteBush(
   scene.add(bush);
 }
 
+function addFlowerPatch(scene: THREE.Scene, x: number, z: number) {
+  const patch = new THREE.Group();
+  patch.position.set(x, 0, z);
+  const colors = [0xf43f5e, 0xfbbf24, 0x38bdf8, 0xf472b6];
+  const stemMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.7 });
+
+  for (let i = 0; i < 4; i++) {
+    const angle = (i / 4) * Math.PI * 2;
+    const fx = Math.cos(angle) * 0.35;
+    const fz = Math.sin(angle) * 0.35;
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.25, 6), stemMat);
+    stem.position.set(fx, 0.125, fz);
+    patch.add(stem);
+
+    const bloom = new THREE.Mesh(
+      new THREE.SphereGeometry(0.11, 10, 8),
+      new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.5 })
+    );
+    bloom.position.set(fx, 0.27, fz);
+    patch.add(bloom);
+  }
+  scene.add(patch);
+}
+
+function addEntranceBunting(scene: THREE.Scene) {
+  const flagColors = [0xf43f5e, 0xfbbf24, 0x38bdf8, 0x22c55e, 0xa855f7];
+  for (let i = -3; i <= 3; i++) {
+    const flag = new THREE.Mesh(
+      new THREE.ConeGeometry(0.24, 0.48, 3),
+      new THREE.MeshStandardMaterial({ color: flagColors[(i + 3) % flagColors.length], roughness: 0.45 })
+    );
+    flag.rotation.x = Math.PI;
+    flag.position.set(i * 0.72, 3.45 - Math.abs(i) * 0.05, 12.0);
+    scene.add(flag);
+  }
+}
+
 function addSteppingStones(
   scene: THREE.Scene,
   from: [number, number],
@@ -415,6 +452,17 @@ export function buildAcademyWorld(
   ];
   for (const [bx, bz, bs] of bushCoords) {
     addCuteBush(scene, bushTex, bx, bz, bs);
+  }
+
+  // Cheerful Bunting Flags & Meadow Flower Patches
+  addEntranceBunting(scene);
+  const flowerCoords: [number, number][] = [
+    [-6, 8], [6, 8], [-7.5, 0], [7.5, 0],
+    [-14, -12], [-18, -15], [14, -12], [18, -15],
+    [-4, -24], [4, -24]
+  ];
+  for (const [fx, fz] of flowerCoords) {
+    addFlowerPatch(scene, fx, fz);
   }
 
   // Cute White Picket Fences around perimeter
