@@ -1,7 +1,12 @@
 import * as THREE from 'three';
 import type { GradeConfig } from '../data/curriculumTypes';
 import { createLessonStationVisual, type StationVisualHandle } from './stationModels';
-import { loadCutoutTexture, makePlazaTileTexture, makeSignTexture } from './textures';
+import {
+  loadCutoutTexture,
+  makeMeadowGrassTexture,
+  makePlazaTileTexture,
+  makeSignTexture
+} from './textures';
 
 export interface AABB {
   minX: number;
@@ -193,44 +198,60 @@ function addArchway(
   arch.rotation.y = rotY;
 
   const colorNum = parseInt(colorHex.replace('#', ''), 16);
-  const pillarMat = new THREE.MeshStandardMaterial({ color: colorNum, roughness: 0.4 });
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.3 });
+  const pillarMat = new THREE.MeshStandardMaterial({ color: colorNum, roughness: 0.35 });
+  const baseMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.5 });
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xfbbf24,
+    roughness: 0.25,
+    emissive: 0xf59e0b,
+    emissiveIntensity: 0.15
+  });
 
-  // Rounded friendly pillars with golden sphere caps
-  const leftPillar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 4.1, 18), pillarMat);
-  leftPillar.position.set(-2.7, 2.05, 0);
-  leftPillar.castShadow = true;
-  arch.add(leftPillar);
+  // Two-tone candy-park pillars with stone bases, golden collars & glowing orb toppers
+  for (const px of [-2.75, 2.75]) {
+    const stoneBase = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.52, 0.45, 18), baseMat);
+    stoneBase.position.set(px, 0.225, 0);
+    stoneBase.receiveShadow = true;
+    arch.add(stoneBase);
 
-  const leftCap = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 14), goldMat);
-  leftCap.position.set(-2.7, 4.25, 0);
-  arch.add(leftCap);
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 3.85, 18), pillarMat);
+    pillar.position.set(px, 2.35, 0);
+    pillar.castShadow = true;
+    arch.add(pillar);
 
-  const rightPillar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 4.1, 18), pillarMat);
-  rightPillar.position.set(2.7, 2.05, 0);
-  rightPillar.castShadow = true;
-  arch.add(rightPillar);
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.07, 10, 20), goldMat);
+    collar.rotation.x = Math.PI / 2;
+    collar.position.set(px, 4.18, 0);
+    arch.add(collar);
 
-  const rightCap = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 14), goldMat);
-  rightCap.position.set(2.7, 4.25, 0);
-  arch.add(rightCap);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.44, 18, 14), goldMat);
+    cap.position.set(px, 4.5, 0);
+    arch.add(cap);
+  }
 
-  const beam = new THREE.Mesh(
-    new THREE.BoxGeometry(6.0, 1.55, 0.36),
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 })
-  );
-  beam.position.set(0, 4.45, 0);
-  beam.castShadow = true;
-  arch.add(beam);
+  // Colorful bunting pennants hanging under the archway
+  const flagColors = [0xf43f5e, 0xfbbf24, 0x38bdf8, 0x22c55e, 0xa855f7];
+  for (let i = -3; i <= 3; i++) {
+    const flag = new THREE.Mesh(
+      new THREE.ConeGeometry(0.22, 0.44, 3),
+      new THREE.MeshStandardMaterial({
+        color: flagColors[(i + 3) % flagColors.length],
+        roughness: 0.4
+      })
+    );
+    flag.rotation.x = Math.PI;
+    flag.position.set(i * 0.68, 3.48 - Math.abs(i) * 0.04, 0);
+    arch.add(flag);
+  }
 
-  const signTex = makeSignTexture(title, subtitle, '#ffffff', colorHex, '#0f172a');
-  const signMat = new THREE.MeshBasicMaterial({ map: signTex });
-  const signFront = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.38), signMat);
-  signFront.position.set(0, 4.45, 0.19);
+  const signTex = makeSignTexture(title, subtitle, '#fffdf5', colorHex, '#0f172a');
+  const signMat = new THREE.MeshBasicMaterial({ map: signTex, transparent: true });
+  const signFront = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 1.65), signMat);
+  signFront.position.set(0, 4.55, 0.14);
   arch.add(signFront);
 
-  const signBack = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.38), signMat);
-  signBack.position.set(0, 4.45, -0.19);
+  const signBack = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 1.65), signMat);
+  signBack.position.set(0, 4.55, -0.14);
   signBack.rotation.y = Math.PI;
   arch.add(signBack);
 
@@ -291,6 +312,7 @@ export function buildAcademyWorld(
 
   const bibiTex = loadCutoutTexture('/assets/bibi-mascot.jpg');
   const treeTex = loadCutoutTexture('/assets/cute-tree.jpg');
+  const blossomTreeTex = loadCutoutTexture('/assets/cute-tree-blossom.jpg');
   const bushTex = loadCutoutTexture('/assets/cute-bush.jpg');
 
   // Sunny pastel sky background
@@ -314,16 +336,17 @@ export function buildAcademyWorld(
   sunLight.shadow.camera.bottom = -d;
   scene.add(sunLight);
 
-  // Soft cheerful meadow grass
+  // Soft cheerful textured meadow grass
+  const grassTex = makeMeadowGrassTexture();
   const grass = new THREE.Mesh(
     new THREE.PlaneGeometry(115, 115),
-    new THREE.MeshStandardMaterial({ color: 0x74d680, roughness: 0.92 })
+    new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.92 })
   );
   grass.rotation.x = -Math.PI / 2;
   grass.receiveShadow = true;
   scene.add(grass);
 
-  // Central Plaza & Pathways
+  // Central Plaza & Golden Border Ring
   const tileTex = makePlazaTileTexture('#fffbeb', '#fde68a');
   const plaza = new THREE.Mesh(
     new THREE.CircleGeometry(10.5, 48),
@@ -334,13 +357,21 @@ export function buildAcademyWorld(
   plaza.receiveShadow = true;
   scene.add(plaza);
 
+  const plazaRim = new THREE.Mesh(
+    new THREE.RingGeometry(10.2, 10.75, 48),
+    new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide })
+  );
+  plazaRim.rotation.x = -Math.PI / 2;
+  plazaRim.position.set(0, 0.016, 3.5);
+  scene.add(plazaRim);
+
   // Stepping-stone colorful paths connecting Plaza to the 3 Zones
   const stoneColors = [0xfef08a, 0xfecdd3, 0xbae6fd, 0xbbf7d0];
   addSteppingStones(scene, [0, -2], [0, -20], 9, stoneColors);
   addSteppingStones(scene, [-3, -5.5], [-13, -6], 6, stoneColors);
   addSteppingStones(scene, [3, -5.5], [13, -6], 6, stoneColors);
 
-  // 3 Theme Zone Colored Pads + Archways
+  // 3 Theme Zone Colored Pads + Border Rings
   for (const zone of gradeConfig.zones) {
     const pad = new THREE.Mesh(
       new THREE.CircleGeometry(11.8, 48),
@@ -350,6 +381,17 @@ export function buildAcademyWorld(
     pad.position.set(zone.center[0], 0.018, zone.center[2]);
     pad.receiveShadow = true;
     scene.add(pad);
+
+    const rim = new THREE.Mesh(
+      new THREE.RingGeometry(11.45, 11.95, 48),
+      new THREE.MeshBasicMaterial({
+        color: parseInt(zone.colorHex.replace('#', ''), 16),
+        side: THREE.DoubleSide
+      })
+    );
+    rim.rotation.x = -Math.PI / 2;
+    rim.position.set(zone.center[0], 0.022, zone.center[2]);
+    scene.add(rim);
   }
 
   // Entrance & Zone Archways
@@ -433,8 +475,9 @@ export function buildAcademyWorld(
     [-10, -38, 1.2],
     [10, -38, 1.2]
   ];
-  for (const [tx, tz, ts] of treeCoords) {
-    addCuteTree(scene, treeTex, tx, tz, ts);
+  for (let i = 0; i < treeCoords.length; i++) {
+    const [tx, tz, ts] = treeCoords[i];
+    addCuteTree(scene, i % 3 === 1 ? blossomTreeTex : treeTex, tx, tz, ts);
   }
 
   // Cute Flowering Bushes beside archways & plazas

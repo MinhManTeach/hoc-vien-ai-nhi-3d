@@ -13,26 +13,38 @@ export function makeSignTexture(
   const ctx = canvas.getContext('2d')!;
 
   const draw = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Rounded storybook signboard with warm cream fill & colored header strip
     ctx.fillStyle = bgColor;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    roundRect(ctx, 10, 10, canvas.width - 20, canvas.height - 20, 44);
+    ctx.fill();
 
+    ctx.lineWidth = 18;
     ctx.strokeStyle = borderColor;
-    ctx.lineWidth = 22;
-    ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+    roundRect(ctx, 10, 10, canvas.width - 20, canvas.height - 20, 44);
+    ctx.stroke();
 
+    // Top colored ribbon header
     ctx.fillStyle = borderColor;
-    ctx.fillRect(42, 42, canvas.width - 84, 10);
+    roundRect(ctx, 36, 30, canvas.width - 72, 124, 24);
+    ctx.fill();
 
-    ctx.fillStyle = textColor;
+    // Cute corner stars
+    ctx.fillStyle = '#fde047';
+    ctx.font = '700 34px "Be Vietnam Pro", "Nunito", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    ctx.fillText('★', 74, 92);
+    ctx.fillText('★', canvas.width - 74, 92);
 
-    ctx.font = '800 54px "Be Vietnam Pro", "Nunito", "Segoe UI", sans-serif';
-    ctx.fillText(title, canvas.width / 2, 152, canvas.width - 110);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 50px "Be Vietnam Pro", "Nunito", "Segoe UI", sans-serif';
+    ctx.fillText(title, canvas.width / 2, 94, canvas.width - 190);
 
-    ctx.fillStyle = borderColor;
-    ctx.font = '700 36px "Be Vietnam Pro", "Nunito", "Segoe UI", sans-serif';
-    ctx.fillText(subtitle, canvas.width / 2, 255, canvas.width - 110);
+    ctx.fillStyle = textColor;
+    ctx.font = '700 35px "Be Vietnam Pro", "Nunito", "Segoe UI", sans-serif';
+    ctx.fillText(subtitle, canvas.width / 2, 260, canvas.width - 100);
   };
 
   draw();
@@ -78,6 +90,49 @@ export function makePlazaTileTexture(
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(24, 24);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+export function makeMeadowGrassTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#74d680';
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Soft checkerboard meadow variation + tiny clover dots
+  ctx.fillStyle = '#68ca75';
+  for (let y = 0; y < 512; y += 128) {
+    for (let x = 0; x < 512; x += 128) {
+      if (((x + y) / 128) % 2 === 0) {
+        ctx.fillRect(x, y, 128, 128);
+      }
+    }
+  }
+
+  const tufts = [
+    [48, 64], [180, 96], [310, 52], [430, 110],
+    [95, 220], [240, 195], [380, 240], [470, 310],
+    [60, 390], [195, 355], [330, 410], [440, 460]
+  ];
+  for (let i = 0; i < tufts.length; i++) {
+    const [tx, ty] = tufts[i];
+    ctx.fillStyle = i % 3 === 0 ? '#a7f3d0' : '#4ade80';
+    ctx.beginPath();
+    ctx.arc(tx, ty, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(tx + 10, ty + 4, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(18, 18);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
