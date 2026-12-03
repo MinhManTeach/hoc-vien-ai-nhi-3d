@@ -374,10 +374,10 @@ export function buildAcademyWorld(
   const colliders: AABB[] = [];
   const clouds: THREE.Group[] = [];
 
-  const bibiTex = loadCutoutTexture('/assets/bibi-mascot.jpg');
-  const treeTex = loadCutoutTexture('/assets/cute-tree.jpg');
-  const blossomTreeTex = loadCutoutTexture('/assets/cute-tree-blossom.jpg');
-  const bushTex = loadCutoutTexture('/assets/cute-bush.jpg');
+  const bibiTex = loadCutoutTexture('assets/bibi-mascot.jpg');
+  const treeTex = loadCutoutTexture('assets/cute-tree.jpg');
+  const blossomTreeTex = loadCutoutTexture('assets/cute-tree-blossom.jpg');
+  const bushTex = loadCutoutTexture('assets/cute-bush.jpg');
 
   // Sunny pastel sky background
   scene.background = new THREE.Color(0x93c5fd);

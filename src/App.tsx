@@ -268,7 +268,7 @@ export function App() {
           <div className="welcome-card storybook-welcome">
             <div className="welcome-hero-row">
               <img
-                src="/assets/bibi-mascot.jpg"
+                src="assets/bibi-mascot.jpg"
                 alt="Bạn nhỏ Tít"
                 className="welcome-bibi-img"
               />
