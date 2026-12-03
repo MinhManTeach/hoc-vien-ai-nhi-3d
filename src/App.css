@@ -1055,3 +1055,133 @@ html,
     grid-template-columns: 1fr;
   }
 }
+
+/* === UI/UX Pro Max Polish: Tactile Kids Game Feel, Glass HUD & Accessibility === */
+h1, h2, h3, .brand-title, .grade-card-title {
+  font-family: 'Fredoka', 'Nunito', 'Be Vietnam Pro', sans-serif;
+}
+
+.brand-pill,
+.zone-pill-btn,
+.progress-pill-btn,
+.exam-pill-btn,
+.help-circle-btn,
+.minimap-box {
+  backdrop-filter: blur(10px);
+}
+
+.help-circle-btn {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+
+.grade-chip-btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.welcome-card,
+.kid-modal {
+  animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+@keyframes modalPopIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.primary-kid-btn,
+.success-kid-btn,
+.secondary-kid-btn {
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+  min-height: 46px;
+}
+
+.primary-kid-btn {
+  box-shadow: 0 5px 0 #0369a1, 0 10px 20px rgba(2, 132, 199, 0.22);
+}
+
+.primary-kid-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.primary-kid-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0369a1;
+}
+
+.success-kid-btn {
+  box-shadow: 0 5px 0 #15803d, 0 10px 22px rgba(22, 163, 74, 0.28);
+}
+
+.success-kid-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.success-kid-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #15803d;
+}
+
+.secondary-kid-btn {
+  box-shadow: 0 4px 0 #cbd5e1;
+}
+
+.secondary-kid-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #cbd5e1;
+}
+
+.choice-card,
+.pair-card,
+.sort-chip,
+.welcome-grade-card,
+.drawer-item {
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  min-height: 46px;
+}
+
+.choice-card:hover,
+.pair-card:hover:not(:disabled),
+.sort-chip:hover,
+.welcome-grade-card:hover,
+.drawer-item:hover {
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+  box-shadow: 0 6px 14px rgba(2, 132, 199, 0.12);
+}
+
+.drawer-progress-track {
+  width: 170px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 5px;
+  border: 1px solid #bae6fd;
+}
+
+.drawer-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

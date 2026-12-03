@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Award, Compass, HelpCircle, Map as MapIcon, Sparkles } from 'lucide-react';
 import type { GradeConfig, GradeLevel, LessonStation, ThemeZone } from './data/curriculumTypes';
 import { GRADE_1_CONFIG } from './data/grade1Curriculum';
@@ -108,6 +108,18 @@ export function App() {
 
   const modalOpen = showWelcome || showGuide || Boolean(activeStation) || showExamModal;
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (activeStation) setActiveStation(null);
+      else if (showExamModal) setShowExamModal(false);
+      else if (showGuide) setShowGuide(false);
+      else if (showLessonList) setShowLessonList(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeStation, showExamModal, showGuide, showLessonList]);
+
   return (
     <div className="app-shell">
       <AcademyCanvas
@@ -194,8 +206,16 @@ export function App() {
       {showLessonList && !modalOpen && (
         <aside className="lesson-drawer">
           <div className="drawer-header">
-            <strong>📚 Danh sách 12 Bài {gradeConfig.label}</strong>
-            <button type="button" onClick={() => setShowLessonList(false)}>
+            <div>
+              <strong>📚 Danh sách 12 Bài {gradeConfig.label}</strong>
+              <div className="drawer-progress-track" aria-hidden="true">
+                <div
+                  className="drawer-progress-fill"
+                  style={{ width: `${(completedIds.size / gradeConfig.stations.length) * 100}%` }}
+                />
+              </div>
+            </div>
+            <button type="button" onClick={() => setShowLessonList(false)} aria-label="Đóng danh sách">
               ✕
             </button>
           </div>
