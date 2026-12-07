@@ -1,4 +1,4 @@
-export type GradeLevel = 1 | 2;
+export type GradeLevel = 1 | 2 | 3 | 4 | 5;
 
 export type ThemeId = 'theme1' | 'theme2' | 'theme3';
 

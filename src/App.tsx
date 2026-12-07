@@ -3,6 +3,9 @@ import { Award, Compass, HelpCircle, Map as MapIcon, Sparkles } from 'lucide-rea
 import type { GradeConfig, GradeLevel, LessonStation, ThemeZone } from './data/curriculumTypes';
 import { GRADE_1_CONFIG } from './data/grade1Curriculum';
 import { GRADE_2_CONFIG } from './data/grade2Curriculum';
+import { GRADE_3_CONFIG } from './data/grade3Curriculum';
+import { GRADE_4_CONFIG } from './data/grade4Curriculum';
+import { GRADE_5_CONFIG } from './data/grade5Curriculum';
 import { AcademyCanvas } from './components/AcademyCanvas';
 import { LessonModal } from './components/LessonModal';
 import { ExamCertificateModal } from './components/ExamCertificateModal';
@@ -12,8 +15,13 @@ import './App.css';
 
 const GRADE_CONFIGS: Record<GradeLevel, GradeConfig> = {
   1: GRADE_1_CONFIG,
-  2: GRADE_2_CONFIG
+  2: GRADE_2_CONFIG,
+  3: GRADE_3_CONFIG,
+  4: GRADE_4_CONFIG,
+  5: GRADE_5_CONFIG
 };
+
+const ALL_GRADES: GradeLevel[] = [1, 2, 3, 4, 5];
 
 function loadCompleted(storageKey: string): Set<string> {
   try {
@@ -35,7 +43,10 @@ export function App() {
   const [showLessonList, setShowLessonList] = useState(false);
   const [completedByGrade, setCompletedByGrade] = useState<Record<GradeLevel, Set<string>>>(() => ({
     1: loadCompleted(GRADE_1_CONFIG.storageKey),
-    2: loadCompleted(GRADE_2_CONFIG.storageKey)
+    2: loadCompleted(GRADE_2_CONFIG.storageKey),
+    3: loadCompleted(GRADE_3_CONFIG.storageKey),
+    4: loadCompleted(GRADE_4_CONFIG.storageKey),
+    5: loadCompleted(GRADE_5_CONFIG.storageKey)
   }));
   const [activeStation, setActiveStation] = useState<LessonStation | null>(null);
   const [showExamModal, setShowExamModal] = useState(false);
@@ -142,7 +153,7 @@ export function App() {
             <div className="brand-sub">{gradeConfig.label} · Bộ GD&ĐT (QĐ 2422)</div>
           </div>
           <div className="grade-switch-group" role="group" aria-label="Chọn khối lớp">
-            {([1, 2] as GradeLevel[]).map((g) => (
+            {ALL_GRADES.map((g) => (
               <button
                 key={g}
                 type="button"
@@ -280,7 +291,7 @@ export function App() {
 
             {/* Grade Picker */}
             <div className="welcome-grade-picker" role="group" aria-label="Chọn khối lớp">
-              {([1, 2] as GradeLevel[]).map((g) => {
+              {ALL_GRADES.map((g) => {
                 const cfg = GRADE_CONFIGS[g];
                 const isSelected = activeGrade === g;
                 return (
