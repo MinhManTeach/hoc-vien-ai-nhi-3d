@@ -206,3 +206,21 @@ h1, h2, h3, .brand-title, .grade-card-title { font-family: 'Nunito', 'Be Vietnam
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+/* Bản đồ công viên: đường đi, khu học và vị trí thực. */
+.minimap-box { width: 202px; height: auto; padding: 10px; border: 1px solid white; border-radius: 20px; background: #ffffffed; }
+.minimap-heading { display: flex; align-items: center; gap: 6px; color: #35566e; font-size: 10px; font-weight: 800; margin-bottom: 6px; }
+.map-north { margin-left: auto; font-size: 9px; color: #8497a4; }
+.minimap-box .campus-map { display: block; width: 100%; height: auto; }
+.minimap-caption { display: flex; align-items: center; justify-content: space-between; color: #557182; font-size: 8px; margin: 6px 0 0; gap: 4px; }
+.minimap-caption > span:first-child { display: inline-flex; align-items: center; gap: 3px; }
+@media (max-width: 760px) {
+  .minimap-box { width: 132px; padding: 7px; border-radius: 16px; }
+  .minimap-heading { font-size: 8px; gap: 3px; margin-bottom: 3px; }
+  .minimap-heading svg { width: 12px; }
+  .minimap-caption { font-size: 6px; }
+}
+@media (max-height: 500px) and (min-width: 761px) {
+  .minimap-box { width: 145px; padding: 7px; }
+  .minimap-caption { display: none; }
+  .controls-mini-hint { display: none; }
+}

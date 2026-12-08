@@ -9,42 +9,17 @@ export function makeSignTexture(
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
-  canvas.height = 384;
+  canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
-
   const draw = () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Rounded storybook signboard with warm cream fill & colored header strip
-    ctx.fillStyle = bgColor;
-    roundRect(ctx, 10, 10, canvas.width - 20, canvas.height - 20, 44);
-    ctx.fill();
-
-    ctx.lineWidth = 18;
-    ctx.strokeStyle = borderColor;
-    roundRect(ctx, 10, 10, canvas.width - 20, canvas.height - 20, 44);
-    ctx.stroke();
-
-    // Top colored ribbon header
-    ctx.fillStyle = borderColor;
-    roundRect(ctx, 36, 30, canvas.width - 72, 124, 24);
-    ctx.fill();
-
-    // Cute corner stars
-    ctx.fillStyle = '#fde047';
-    ctx.font = '700 34px "Be Vietnam Pro", "Nunito", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('★', 74, 92);
-    ctx.fillText('★', canvas.width - 74, 92);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '800 50px "Be Vietnam Pro", "Nunito", "Segoe UI", sans-serif';
-    ctx.fillText(title, canvas.width / 2, 94, canvas.width - 190);
-
-    ctx.fillStyle = textColor;
-    ctx.font = '700 35px "Be Vietnam Pro", "Nunito", "Segoe UI", sans-serif';
-    ctx.fillText(subtitle, canvas.width / 2, 260, canvas.width - 100);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle=bgColor;roundRect(ctx,4,4,1016,248,32);ctx.fill();
+    ctx.fillStyle=borderColor;roundRect(ctx,34,44,10,168,5);ctx.fill();
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle=textColor;ctx.font='900 52px "Nunito", "Be Vietnam Pro", sans-serif';
+    ctx.fillText(title,530,92,900);
+    ctx.fillStyle='#526b7a';ctx.font='600 29px "Be Vietnam Pro", sans-serif';
+    ctx.fillText(subtitle,530,174,890);
   };
 
   draw();

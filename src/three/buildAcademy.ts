@@ -1,8 +1,9 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { createToyRobot, createToyTree, createFlowerBed, addToySky, compactToy, toyMaterial } from './toyAssets';
 import type { GradeConfig } from '../data/curriculumTypes';
 import { createLessonStationVisual, type StationVisualHandle } from './stationModels';
 import {
-  loadCutoutTexture,
   makeMeadowGrassTexture,
   makePlazaTileTexture,
   makeSignTexture,
@@ -26,100 +27,19 @@ export interface AcademyWorld {
   flagBasePos: Float32Array;
 }
 
-function addCuteTree(
-  scene: THREE.Scene,
-  treeTex: THREE.Texture,
-  x: number,
-  z: number,
-  scale = 1
-) {
-  const tree = new THREE.Group();
-  tree.position.set(x, 0, z);
-
-  // Soft ground shadow disc
-  const shadow = new THREE.Mesh(
-    new THREE.CircleGeometry(1.5 * scale, 20),
-    new THREE.MeshBasicMaterial({ color: 0x15803d, transparent: true, opacity: 0.22 })
-  );
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.025;
-  tree.add(shadow);
-
-  const sprite = new THREE.Sprite(
-    new THREE.SpriteMaterial({ map: treeTex, transparent: true, alphaTest: 0.1 })
-  );
-  const h = 4.6 * scale;
-  sprite.scale.set(h * 0.92, h, 1);
-  sprite.position.y = h / 2 - 0.12;
-  tree.add(sprite);
-
-  scene.add(tree);
+function addCuteTree(scene: THREE.Scene, blossom: boolean, x: number, z: number, scale = 1) {
+  const tree = createToyTree(blossom, scale);
+  tree.position.set(x, 0, z); scene.add(tree);
 }
 
-function addCuteBush(
-  scene: THREE.Scene,
-  bushTex: THREE.Texture,
-  x: number,
-  z: number,
-  scale = 1
-) {
-  const bush = new THREE.Group();
-  bush.position.set(x, 0, z);
-
-  const shadow = new THREE.Mesh(
-    new THREE.CircleGeometry(0.85 * scale, 16),
-    new THREE.MeshBasicMaterial({ color: 0x15803d, transparent: true, opacity: 0.2 })
-  );
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.025;
-  bush.add(shadow);
-
-  const sprite = new THREE.Sprite(
-    new THREE.SpriteMaterial({ map: bushTex, transparent: true, alphaTest: 0.1 })
-  );
-  const h = 1.65 * scale;
-  sprite.scale.set(h * 1.15, h, 1);
-  sprite.position.y = h / 2 - 0.06;
-  bush.add(sprite);
-
-  scene.add(bush);
+function addCuteBush(scene: THREE.Scene, x: number, z: number, scale = 1) {
+  const bed = createFlowerBed('#ec85a7', Math.round(Math.abs(x)));
+  bed.scale.setScalar(scale); bed.position.set(x, 0, z); scene.add(bed);
 }
 
 function addFlowerPatch(scene: THREE.Scene, x: number, z: number) {
-  const patch = new THREE.Group();
-  patch.position.set(x, 0, z);
-  const colors = [0xf43f5e, 0xfbbf24, 0x38bdf8, 0xf472b6];
-  const stemMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.7 });
-
-  for (let i = 0; i < 4; i++) {
-    const angle = (i / 4) * Math.PI * 2;
-    const fx = Math.cos(angle) * 0.35;
-    const fz = Math.sin(angle) * 0.35;
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.25, 6), stemMat);
-    stem.position.set(fx, 0.125, fz);
-    patch.add(stem);
-
-    const bloom = new THREE.Mesh(
-      new THREE.SphereGeometry(0.11, 10, 8),
-      new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.5 })
-    );
-    bloom.position.set(fx, 0.27, fz);
-    patch.add(bloom);
-  }
-  scene.add(patch);
-}
-
-function addEntranceBunting(scene: THREE.Scene) {
-  const flagColors = [0xf43f5e, 0xfbbf24, 0x38bdf8, 0x22c55e, 0xa855f7];
-  for (let i = -3; i <= 3; i++) {
-    const flag = new THREE.Mesh(
-      new THREE.ConeGeometry(0.24, 0.48, 3),
-      new THREE.MeshStandardMaterial({ color: flagColors[(i + 3) % flagColors.length], roughness: 0.45 })
-    );
-    flag.rotation.x = Math.PI;
-    flag.position.set(i * 0.72, 3.45 - Math.abs(i) * 0.05, 12.0);
-    scene.add(flag);
-  }
+  const bed = createFlowerBed(Math.abs(x) % 3 === 0 ? '#ec85a7' : '#f5c45d', Math.abs(z));
+  bed.scale.setScalar(.75); bed.position.set(x,0,z); scene.add(bed);
 }
 
 function addSteppingStones(
@@ -188,120 +108,45 @@ function addPicketFenceLine(
 }
 
 function addArchway(
-  scene: THREE.Scene,
-  x: number,
-  z: number,
-  rotY: number,
-  title: string,
-  subtitle: string,
-  colorHex: string
+  scene: THREE.Scene, x: number, z: number, rotY: number,
+  title: string, subtitle: string, colorHex: string
 ) {
-  const arch = new THREE.Group();
-  arch.position.set(x, 0, z);
-  arch.rotation.y = rotY;
-
-  const colorNum = parseInt(colorHex.replace('#', ''), 16);
-  const pillarMat = new THREE.MeshStandardMaterial({ color: colorNum, roughness: 0.35 });
-  const baseMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.5 });
-  const goldMat = new THREE.MeshStandardMaterial({
-    color: 0xfbbf24,
-    roughness: 0.25,
-    emissive: 0xf59e0b,
-    emissiveIntensity: 0.15
-  });
-
-  // Two-tone candy-park pillars with stone bases, golden collars & glowing orb toppers
-  for (const px of [-2.75, 2.75]) {
-    const stoneBase = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.52, 0.45, 18), baseMat);
-    stoneBase.position.set(px, 0.225, 0);
-    stoneBase.receiveShadow = true;
-    arch.add(stoneBase);
-
-    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 3.85, 18), pillarMat);
-    pillar.position.set(px, 2.35, 0);
-    pillar.castShadow = true;
-    arch.add(pillar);
-
-    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.07, 10, 20), goldMat);
-    collar.rotation.x = Math.PI / 2;
-    collar.position.set(px, 4.18, 0);
-    arch.add(collar);
-
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.44, 18, 14), goldMat);
-    cap.position.set(px, 4.5, 0);
-    arch.add(cap);
+  const arch = new THREE.Group(); arch.name = 'cong-khu-3d';
+  const shell = toyMaterial('#faf9f0', .65), accent = toyMaterial(colorHex, .4);
+  const stone = toyMaterial('#d6e3da', .85);
+  const add = (geo: THREE.BufferGeometry, mat: THREE.Material, px:number, py:number, pz:number) => {
+    const mesh = new THREE.Mesh(geo,mat);mesh.position.set(px,py,pz);arch.add(mesh);return mesh;
+  };
+  for(const side of [-1,1]) {
+    add(new RoundedBoxGeometry(.7,2.9,.7,2,.2),shell,side*2.7,1.5,0);
+    add(new RoundedBoxGeometry(.18,2.3,.1,2,.06),accent,side*2.7,1.65,.36);
+    add(new RoundedBoxGeometry(.96,.28,.96,2,.1),stone,side*2.7,.14,0);
   }
-
-  // Colorful bunting pennants hanging under the archway
-  const flagColors = [0xf43f5e, 0xfbbf24, 0x38bdf8, 0x22c55e, 0xa855f7];
-  for (let i = -3; i <= 3; i++) {
-    const flag = new THREE.Mesh(
-      new THREE.ConeGeometry(0.22, 0.44, 3),
-      new THREE.MeshStandardMaterial({
-        color: flagColors[(i + 3) % flagColors.length],
-        roughness: 0.4
-      })
-    );
-    flag.rotation.x = Math.PI;
-    flag.position.set(i * 0.68, 3.48 - Math.abs(i) * 0.04, 0);
-    arch.add(flag);
+  add(new THREE.TorusGeometry(2.7,.35,10,36,Math.PI),shell,0,2.9,0);
+  add(new THREE.TorusGeometry(2.7,.12,8,36,Math.PI),accent,0,2.9,.31);
+  add(new RoundedBoxGeometry(5.4,1.35,.36,2,.2),shell,0,4.6,0);
+  // Mảng màu ở đỉnh cổng thống nhất với nút chuyển khu và bản đồ.
+  add(new THREE.SphereGeometry(.35,16,10),accent,0,5.85,0);
+  compactToy(arch);
+  const signTex = makeSignTexture(title, subtitle, '#fafbf7', colorHex, '#163451');
+  const mat = new THREE.MeshBasicMaterial({map: signTex,transparent:true,toneMapped:false});
+  for(const side of [-1,1]) {
+    const sign=new THREE.Mesh(new THREE.PlaneGeometry(5.15,1.28),mat);
+    sign.position.set(0,4.6,side*.2);if(side<0)sign.rotation.y=Math.PI;arch.add(sign);
   }
-
-  const signTex = makeSignTexture(title, subtitle, '#fffdf5', colorHex, '#0f172a');
-  const signMat = new THREE.MeshBasicMaterial({ map: signTex, transparent: true, toneMapped: false });
-  const signFront = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 1.65), signMat);
-  signFront.position.set(0, 4.55, 0.14);
-  arch.add(signFront);
-
-  const signBack = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 1.65), signMat);
-  signBack.position.set(0, 4.55, -0.14);
-  signBack.rotation.y = Math.PI;
-  arch.add(signBack);
-
-  scene.add(arch);
+  arch.position.set(x,0,z);arch.rotation.y=rotY;scene.add(arch);
 }
 
-function buildBibiMascot(bibiTex: THREE.Texture, gradeLabel: string): THREE.Group {
-  const bibi = new THREE.Group();
-  bibi.position.set(0, 0, 1.5);
-
-  // Bright star pedestal
-  const base = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.15, 1.3, 0.26, 28),
-    new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.3 })
-  );
-  base.position.y = 0.13;
-  base.receiveShadow = true;
-  bibi.add(base);
-
-  const innerPad = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.95, 0.95, 0.06, 28),
-    new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.25 })
-  );
-  innerPad.position.y = 0.27;
-  bibi.add(innerPad);
-
-  // Illustrated Pixar-style Mascot Sprite
-  const bibiSprite = new THREE.Sprite(
-    new THREE.SpriteMaterial({ map: bibiTex, transparent: true, alphaTest: 0.1 })
-  );
-  bibiSprite.scale.set(2.35, 2.35, 1);
-  bibiSprite.position.set(0, 1.42, 0);
-  bibi.add(bibiSprite);
-
-  // Floating welcome sign above Tít
-  const tex = makeSignTexture(
-    'XIN CHÀO! MÌNH LÀ TÍT 🤖',
-    `Chạm vào các bục 3D để học 12 Bài AI ${gradeLabel} nhé!`,
-    '#fefce8',
-    '#eab308',
-    '#0f172a'
-  );
-  const signSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
-  signSprite.position.set(0, 3.15, 0);
-  signSprite.scale.set(3.8, 1.35, 1);
-  bibi.add(signSprite);
-
+function buildBibiMascot(gradeLabel: string): THREE.Group {
+  const bibi = new THREE.Group(); bibi.position.set(0,0,1.5);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(1.12,1.25,.25,32),toyMaterial('#f4f7ee',.65));
+  base.position.y=.125;base.receiveShadow=true;bibi.add(base);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(1.1,.055,8,32),toyMaterial('#65bbd2'));
+  rim.rotation.x=Math.PI/2;rim.position.y=.25;bibi.add(rim);
+  const robot=createToyRobot('#5cb6d4',0);robot.position.y=.26;robot.scale.setScalar(1.02);bibi.add(robot);
+  const tex=makeSignTexture('Mình là Tít!',`Cùng khám phá 12 bài AI ${gradeLabel}`,'#ffffff','#1173b9','#163451');
+  const sign=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,toneMapped:false}));
+  sign.position.set(0,3.4,0);sign.scale.set(3.3,.825,1);bibi.add(sign);
   return bibi;
 }
 
@@ -310,7 +155,7 @@ function buildVietnamFlagpole(scene: THREE.Scene): {
   flagBasePos: Float32Array;
 } {
   const group = new THREE.Group();
-  group.position.set(0, 0, -2.5);
+  group.position.set(-6.5, 0, 7);
 
   const stoneMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0xda251d, roughness: 0.4 });
@@ -374,14 +219,11 @@ export function buildAcademyWorld(
   const colliders: AABB[] = [];
   const clouds: THREE.Group[] = [];
 
-  const bibiTex = loadCutoutTexture('assets/bibi-mascot.jpg');
-  const treeTex = loadCutoutTexture('assets/cute-tree.jpg');
-  const blossomTreeTex = loadCutoutTexture('assets/cute-tree-blossom.jpg');
-  const bushTex = loadCutoutTexture('assets/cute-bush.jpg');
+  addToySky(scene);
 
   // Sunny pastel sky background
-  scene.background = new THREE.Color(0xc1e4f5);
-  scene.fog = new THREE.Fog(0xdceefa, 42, 100);
+  scene.background = new THREE.Color(0xe8f3ef);
+  scene.fog = new THREE.Fog(0xe8f3ef, 48, 120);
 
   // Bright cheerful lighting
   const hemiLight = new THREE.HemisphereLight(0xeaf5ff, 0xb2bfa3, 1.5);
@@ -475,7 +317,7 @@ export function buildAcademyWorld(
     -9.5,
     -5.5,
     Math.PI / 2,
-    gradeConfig.zones[0].shortTitle.toUpperCase(),
+    gradeConfig.zones[0].shortTitle,
     gradeConfig.zones[0].title,
     gradeConfig.zones[0].colorHex
   );
@@ -484,7 +326,7 @@ export function buildAcademyWorld(
     0,
     -20.5,
     0,
-    gradeConfig.zones[1].shortTitle.toUpperCase(),
+    gradeConfig.zones[1].shortTitle,
     gradeConfig.zones[1].title,
     gradeConfig.zones[1].colorHex
   );
@@ -493,24 +335,24 @@ export function buildAcademyWorld(
     9.5,
     -5.5,
     -Math.PI / 2,
-    gradeConfig.zones[2].shortTitle.toUpperCase(),
+    gradeConfig.zones[2].shortTitle,
     gradeConfig.zones[2].title,
     gradeConfig.zones[2].colorHex
   );
 
   // Illustrated Mascot Tít & Central Vietnam Flagpole
-  const bibiGroup = buildBibiMascot(bibiTex, gradeConfig.label);
+  const bibiGroup = buildBibiMascot(gradeConfig.label);
   scene.add(bibiGroup);
   const { flagMesh, flagBasePos } = buildVietnamFlagpole(scene);
 
   // Fluffy 3D Clouds
   const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
   const cloudCoords: [number, number, number][] = [
-    [-20, 18, -10],
-    [18, 20, -18],
-    [0, 22, -36],
-    [-12, 19, 10],
-    [22, 17, 6]
+    [-25, 12, -45],
+    [20, 15, -60],
+    [0, 10, -65],
+    [-30, 10, -20],
+    [30, 12, -28]
   ];
   for (const [cx, cy, cz] of cloudCoords) {
     const cg = new THREE.Group();
@@ -520,7 +362,9 @@ export function buildAcademyWorld(
     s2.position.set(1.8, -0.3, 0);
     const s3 = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 10), cloudMat);
     s3.position.set(-1.7, -0.4, 0.2);
+    s1.scale.set(1.6,.72,1);s2.scale.set(1.5,.7,1);s3.scale.set(1.4,.7,1);
     cg.add(s1, s2, s3);
+    compactToy(cg);
     scene.add(cg);
     clouds.push(cg);
   }
@@ -544,7 +388,7 @@ export function buildAcademyWorld(
   ];
   for (let i = 0; i < treeCoords.length; i++) {
     const [tx, tz, ts] = treeCoords[i];
-    addCuteTree(scene, i % 3 === 1 ? blossomTreeTex : treeTex, tx, tz, ts);
+    addCuteTree(scene, i % 3 === 1, tx, tz, ts);
   }
 
   // Cute Flowering Bushes beside archways & plazas
@@ -561,11 +405,10 @@ export function buildAcademyWorld(
     [4.0, -20.5, 0.95]
   ];
   for (const [bx, bz, bs] of bushCoords) {
-    addCuteBush(scene, bushTex, bx, bz, bs);
+    addCuteBush(scene, bx, bz, bs);
   }
 
   // Cheerful Bunting Flags & Meadow Flower Patches
-  addEntranceBunting(scene);
   const flowerCoords: [number, number][] = [
     [-6, 8], [6, 8], [-7.5, 0], [7.5, 0],
     [-14, -12], [-18, -15], [14, -12], [18, -15],

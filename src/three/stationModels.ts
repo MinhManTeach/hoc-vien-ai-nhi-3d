@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { LessonStation, ThemeZone } from '../data/curriculumTypes';
-import { loadCutoutTexture, makeLessonBadgeTexture } from './textures';
+import { makeLessonBadgeTexture } from './textures';
+import { createToyRobot } from './toyAssets';
 
 export interface StationVisualHandle {
   station: LessonStation;
@@ -78,13 +79,9 @@ export function createLessonStationVisual(
   footShadow.position.y = 0.01;
   modelGroup.add(footShadow);
 
-  const robotTex = loadCutoutTexture(station.robotImage);
-  const robotSprite = new THREE.Sprite(
-    new THREE.SpriteMaterial({ map: robotTex, transparent: true, alphaTest: 0.08 })
-  );
-  robotSprite.scale.set(2.25, 2.25, 1);
-  robotSprite.position.set(0, 1.08, 0);
-  modelGroup.add(robotSprite);
+  const robot = createToyRobot(theme.accentHex, station.lessonNumber);
+  robot.scale.setScalar(.84);
+  modelGroup.add(robot);
   root.add(modelGroup);
 
   // Floating Vietnamese badge sprite above station
@@ -94,10 +91,10 @@ export function createLessonStationVisual(
     theme.colorHex,
     initiallyCompleted
   );
-  const spriteMat = new THREE.SpriteMaterial({ map: badgeTex, transparent: true });
+  const spriteMat = new THREE.SpriteMaterial({ map: badgeTex, transparent: true, toneMapped: false });
   const badgeSprite = new THREE.Sprite(spriteMat);
-  badgeSprite.position.set(0, 2.85, 0);
-  badgeSprite.scale.set(2.8, 1.2, 1);
+  badgeSprite.position.set(0, 3.18, 0);
+  badgeSprite.scale.set(3.0, 1.1, 1);
   root.add(badgeSprite);
 
   // Invisible generous hitBox for easy clicking/tapping by Grade 1 kids
