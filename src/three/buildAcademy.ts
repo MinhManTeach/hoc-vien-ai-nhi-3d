@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { createZoneGateway } from './zoneGateways';
+import { createToyCloud } from './worldScenery';
 import { createToyRobot, createToyTree, createFlowerBed, addToySky, compactToy, toyMaterial } from './toyAssets';
 import type { GradeConfig } from '../data/curriculumTypes';
 import { createLessonStationVisual, type StationVisualHandle } from './stationModels';
@@ -104,6 +106,7 @@ function addPicketFenceLine(
   rail2.rotation.y = angle;
   fenceGroup.add(rail2);
 
+  compactToy(fenceGroup);
   scene.add(fenceGroup);
 }
 
@@ -223,7 +226,7 @@ export function buildAcademyWorld(
 
   // Sunny pastel sky background
   scene.background = new THREE.Color(0xe8f3ef);
-  scene.fog = new THREE.Fog(0xe8f3ef, 48, 120);
+  scene.fog = new THREE.Fog(0xddebe8, 65, 220);
 
   // Bright cheerful lighting
   const hemiLight = new THREE.HemisphereLight(0xeaf5ff, 0xb2bfa3, 1.5);
@@ -312,61 +315,26 @@ export function buildAcademyWorld(
     `Chương trình ${gradeConfig.label} · Bộ GD&ĐT (QĐ 2422)`,
     '#0284c7'
   );
-  addArchway(
-    scene,
-    -9.5,
-    -5.5,
-    Math.PI / 2,
-    gradeConfig.zones[0].shortTitle,
-    gradeConfig.zones[0].title,
-    gradeConfig.zones[0].colorHex
-  );
-  addArchway(
-    scene,
-    0,
-    -20.5,
-    0,
-    gradeConfig.zones[1].shortTitle,
-    gradeConfig.zones[1].title,
-    gradeConfig.zones[1].colorHex
-  );
-  addArchway(
-    scene,
-    9.5,
-    -5.5,
-    -Math.PI / 2,
-    gradeConfig.zones[2].shortTitle,
-    gradeConfig.zones[2].title,
-    gradeConfig.zones[2].colorHex
-  );
+  const gateways = [[-9.5,-5.5,Math.PI/2],[0,-20.5,0],[9.5,-5.5,-Math.PI/2]];
+  gradeConfig.zones.forEach((zone,i)=>{
+    const gate=createZoneGateway(zone,i);
+    gate.position.set(gateways[i][0],0,gateways[i][1]);
+    gate.rotation.y=gateways[i][2];scene.add(gate);
+  });
 
   // Illustrated Mascot Tít & Central Vietnam Flagpole
   const bibiGroup = buildBibiMascot(gradeConfig.label);
   scene.add(bibiGroup);
   const { flagMesh, flagBasePos } = buildVietnamFlagpole(scene);
 
-  // Fluffy 3D Clouds
-  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
-  const cloudCoords: [number, number, number][] = [
-    [-25, 12, -45],
-    [20, 15, -60],
-    [0, 10, -65],
-    [-30, 10, -20],
-    [30, 12, -28]
-  ];
-  for (const [cx, cy, cz] of cloudCoords) {
-    const cg = new THREE.Group();
-    cg.position.set(cx, cy, cz);
-    const s1 = new THREE.Mesh(new THREE.SphereGeometry(2.2, 12, 10), cloudMat);
-    const s2 = new THREE.Mesh(new THREE.SphereGeometry(1.7, 12, 10), cloudMat);
-    s2.position.set(1.8, -0.3, 0);
-    const s3 = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 10), cloudMat);
-    s3.position.set(-1.7, -0.4, 0.2);
-    s1.scale.set(1.6,.72,1);s2.scale.set(1.5,.7,1);s3.scale.set(1.4,.7,1);
-    cg.add(s1, s2, s3);
-    compactToy(cg);
-    scene.add(cg);
-    clouds.push(cg);
+  // Layered cloud banks. Merged per cloud; no extra textures or network assets.
+  for(let i=0;i<16;i++) {
+    const angle=i*Math.PI*2/16;
+    const radius=i%2?74:48;
+    const cloud=createToyCloud(i);
+    cloud.position.set(Math.cos(angle)*radius,14+(i%4)*3,Math.sin(angle)*radius-15);
+    cloud.scale.setScalar(i%2?1.6:1);
+    cloud.userData.originX=cloud.position.x;scene.add(cloud);clouds.push(cloud);
   }
 
   // Cute Illustrated Cartoon Trees around campus

@@ -263,10 +263,8 @@ export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
       world.bibiGroup.position.y = Math.sin(now * 0.003) * 0.08;
       world.bibiGroup.rotation.y = Math.sin(now * 0.0012) * 0.22;
       for (let i = 0; i < world.clouds.length; i++) {
-        world.clouds[i].position.x += dt * (0.35 + i * 0.08);
-        if (world.clouds[i].position.x > 38) {
-          world.clouds[i].position.x = -38;
-        }
+        const cloud=world.clouds[i];
+        cloud.position.x = Number(cloud.userData.originX) + Math.sin(now*.00005+i)*4;
       }
       for (const handle of world.stationHandles.values()) {
         handle.modelGroup.position.y =

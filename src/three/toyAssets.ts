@@ -146,7 +146,7 @@ export function addToySky(scene: THREE.Scene) {
   const geometry = new THREE.SphereGeometry(130,32,16);
   const positions = geometry.attributes.position;
   const colors = new Float32Array(positions.count*3);
-  const top = new THREE.Color('#83bfe4'), horizon = new THREE.Color('#e8f3ef');
+  const top = new THREE.Color('#78b8e0'), horizon = new THREE.Color('#e5f1f2');
   for(let i=0;i<positions.count;i++) {
     const t=THREE.MathUtils.clamp(positions.getY(i)/85,0,1);
     const c=horizon.clone().lerp(top,t);
@@ -157,10 +157,16 @@ export function addToySky(scene: THREE.Scene) {
   dome.name='bau-troi';dome.renderOrder=-1;scene.add(dome);
   const sun=new THREE.Mesh(new THREE.SphereGeometry(4,20,12),new THREE.MeshBasicMaterial({color:'#fff1bc',fog:false,toneMapped:false}));
   sun.position.set(-40,27,-78);scene.add(sun);
-  // Đồi phía sau hàng rào, không ảnh hưởng di chuyển.
-  const hillMat=toyMaterial('#a4c7ab',1);
-  for(let i=0;i<7;i++) {
-    const hill=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),hillMat);
-    hill.position.set(-65+i*22,-3,-65-(i%2)*10);hill.scale.set(17,9+i%3*2,12);scene.add(hill);
+  // Three atmospheric distance bands, wrapping the academy rather than one flat row.
+  for(let layer=0;layer<3;layer++){
+    const mat=toyMaterial(['#c6d9d5','#adc9bd','#90b7a1'][layer],1);
+    const hills=new THREE.Group();
+    for(let i=0;i<14;i++) {
+      const a=i*Math.PI*2/14, radius=105-layer*17;
+      const hill=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),mat);
+      hill.position.set(Math.cos(a)*radius,-5,Math.sin(a)*radius-12);
+      hill.scale.set(19,12+(i%3)*3-layer*2,15);hills.add(hill);
+    }
+    compactToy(hills);hills.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=false;o.receiveShadow=false;}});scene.add(hills);
   }
 }

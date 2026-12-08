@@ -1,0 +1,6 @@
+
+> h-c-vi-n-ai-nh--3d@0.0.0 lint
+> oxlint
+
+src/components/LessonModal.tsx:53:5: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+src/components/AcademyCanvas.tsx:105:44: warning react-hooks(exhaustive-deps): React Hook useEffect has missing dependencies: 'completedIds', 'gradeConfig', and 'gradeConfig.stations' help: Either include it or remove the dependency array.

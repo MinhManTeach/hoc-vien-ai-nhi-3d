@@ -1,0 +1,490 @@
+{
+  "base": "14647de5e9bf4804daeb49b13457938c7814a4ce",
+  "lessons": 60,
+  "uniquePortraits": 60,
+  "curriculumUnchangedExceptPortraitPaths": true,
+  "portraitBytes": 456576,
+  "newProceduralSourceBytes": 13980,
+  "robots": [
+    {
+      "grade": 1,
+      "id": "bai-1",
+      "title": "Máy móc quanh em",
+      "image": "assets/robots/bai-1.webp",
+      "bytes": 7544,
+      "sha256": "9950677b43fd0688d3956c1cde3dc8419f8cba227e88c4c5d779e5be3aef7790"
+    },
+    {
+      "grade": 1,
+      "id": "bai-2",
+      "title": "Máy thông minh",
+      "image": "assets/robots/bai-2.webp",
+      "bytes": 7630,
+      "sha256": "838a79d3f1e420f62c8c5bc093670d3bc86cebab8fd57f2e02feb7f11bf7b79b"
+    },
+    {
+      "grade": 1,
+      "id": "bai-3",
+      "title": "\"Mắt\" Ca-mê-ra",
+      "image": "assets/robots/bai-3.webp",
+      "bytes": 8218,
+      "sha256": "a9e0eca690417768aa3dfac771098083ab58021b6b1c66c1f31c87bfa1519fe5"
+    },
+    {
+      "grade": 1,
+      "id": "bai-4",
+      "title": "\"Tai\" Mi-crô",
+      "image": "assets/robots/bai-4.webp",
+      "bytes": 7686,
+      "sha256": "cb81d75bbc248bdfa43d8a25c050078387fb3b89da62c70971a701e11b6a4455"
+    },
+    {
+      "grade": 1,
+      "id": "bai-5",
+      "title": "Nhìn + Nghe",
+      "image": "assets/robots/bai-5.webp",
+      "bytes": 8718,
+      "sha256": "a6e95c8d39adc5441618657ba824dfd8218868f7f32de1943f5df2d811af0a40"
+    },
+    {
+      "grade": 1,
+      "id": "bai-6",
+      "title": "Từ khoá bí mật",
+      "image": "assets/robots/bai-6.webp",
+      "bytes": 7702,
+      "sha256": "5ee4ee5aec97f7d27f964a7d0b08d534fd23b628d577d53b285db184314d612a"
+    },
+    {
+      "grade": 1,
+      "id": "bai-7",
+      "title": "Nói rõ & Ngắn gọn",
+      "image": "assets/robots/bai-7.webp",
+      "bytes": 7924,
+      "sha256": "736a00277e31987467e8e736f70e3ed59a1e74a289c78cb2e933e04f49df4f88"
+    },
+    {
+      "grade": 1,
+      "id": "bai-8",
+      "title": "Trò chuyện lịch sự",
+      "image": "assets/robots/bai-8.webp",
+      "bytes": 6698,
+      "sha256": "72e8a57c6d9b42d486941a9e5c08dac782cf0fbb4cb0e713d1ef9843ee3d3989"
+    },
+    {
+      "grade": 1,
+      "id": "bai-9",
+      "title": "Kịch bản Hỏi – Đáp",
+      "image": "assets/robots/bai-9.webp",
+      "bytes": 7138,
+      "sha256": "5fcde2c401286f363d9667dc86c6a697dc2861563404090ded9bdcd8496c4373"
+    },
+    {
+      "grade": 1,
+      "id": "bai-10",
+      "title": "An toàn với AI",
+      "image": "assets/robots/bai-10.webp",
+      "bytes": 7276,
+      "sha256": "a3efe38ec5630f12bb58e03f33790094700d5a2a82750ad348eb89178ada900a"
+    },
+    {
+      "grade": 1,
+      "id": "bai-11",
+      "title": "Cảm xúc thật & Lập trình",
+      "image": "assets/robots/bai-11.webp",
+      "bytes": 6976,
+      "sha256": "2518ddd2dfe3936cd3d830d76029c17fd22be113a28b06d8b1c9d1fb61ca7863"
+    },
+    {
+      "grade": 1,
+      "id": "bai-12",
+      "title": "Người bạn hỗ trợ",
+      "image": "assets/robots/bai-12.webp",
+      "bytes": 6752,
+      "sha256": "b1fed99f8d32e8c5eccf5922954e1a0450632b59bb62a7f4b044677c46af76f6"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-1",
+      "title": "Máy học từ ví dụ",
+      "image": "assets/robots/g2-bai-1.webp",
+      "bytes": 7446,
+      "sha256": "33979a294fc5efa4b4ed498d7925df53bb1e03a46a0cf8f9481394fc1d4fcba1"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-2",
+      "title": "Nhận dạng hình",
+      "image": "assets/robots/g2-bai-2.webp",
+      "bytes": 7336,
+      "sha256": "0d8a4d7417603827779d5e78ea1c8b7249a9a680f6dbc9ff38c1277be2bf4cf5"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-3",
+      "title": "Cần nhiều ví dụ",
+      "image": "assets/robots/g2-bai-3.webp",
+      "bytes": 7762,
+      "sha256": "f8bfd5d215b6b5af233bcb5afbf738c1e66eca53977237f2dc9c065fbc0df937"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-4",
+      "title": "Chọn ảnh rõ nét",
+      "image": "assets/robots/g2-bai-4.webp",
+      "bytes": 8640,
+      "sha256": "b1c5c0490b5d5a6701c03e78682495bc01c9a88f77c8d8b152b2cdd3764bc2d7"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-5",
+      "title": "Tiêu chí phân loại",
+      "image": "assets/robots/g2-bai-5.webp",
+      "bytes": 7188,
+      "sha256": "28b1e93987ec906e58a226f1f9af19287835cc0d204cf84241d7cc8f3f66e14f"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-6",
+      "title": "Kiểm tra kết quả máy",
+      "image": "assets/robots/g2-bai-6.webp",
+      "bytes": 6966,
+      "sha256": "b1e18470ed47709628e1bc256bec1e2631792a9067253137f5c5ee92f3aa3c9e"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-7",
+      "title": "Sửa lỗi cho máy",
+      "image": "assets/robots/g2-bai-7.webp",
+      "bytes": 7686,
+      "sha256": "a27eeec91bfa1c575560f5f08a7712fa9e03dbaaba6ede8285cd6e5b7e87d8c0"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-8",
+      "title": "Phân loại động vật",
+      "image": "assets/robots/g2-bai-8.webp",
+      "bytes": 7910,
+      "sha256": "d8c406ac317e657cf202ca8c4e95b62185144c03b89b954e7a3cc524169172ce"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-9",
+      "title": "Thiết kế máy AI",
+      "image": "assets/robots/g2-bai-9.webp",
+      "bytes": 6824,
+      "sha256": "71f99dec9c561fb5d343807040a0824b1bb0f62a5b5aa5dd63cfaea11fc64fbd"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-10",
+      "title": "Quyền sở hữu",
+      "image": "assets/robots/g2-bai-10.webp",
+      "bytes": 6988,
+      "sha256": "6b27829a6031a70dcab901d0ca0220bdbd4f748c795a995bd1d11e4d39304256"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-11",
+      "title": "Tránh thiên vị AI",
+      "image": "assets/robots/g2-bai-11.webp",
+      "bytes": 7532,
+      "sha256": "fd2123f3872c9a605247ba8e68f00a6d5023a469b6c622f2196a0526f8b582f6"
+    },
+    {
+      "grade": 2,
+      "id": "g2-bai-12",
+      "title": "Dùng AI hợp lý",
+      "image": "assets/robots/g2-bai-12.webp",
+      "bytes": 8834,
+      "sha256": "e51aa7819852a432815e336c3913ad8e27b14e78a68613f9e4297f773ddb883f"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-1",
+      "title": "Dữ liệu quanh ta",
+      "image": "assets/robots/g3-bai-1.webp",
+      "bytes": 7544,
+      "sha256": "c481c917429b0e3f6e307c925881b3131f1a0fa11a945347aa5607174f9391e9"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-2",
+      "title": "Máy xử lý dữ liệu",
+      "image": "assets/robots/g3-bai-2.webp",
+      "bytes": 8112,
+      "sha256": "8eb616aac05d905e70af4c2f33c31d3726dbcd4fd8b968c3800ae2befb1243e2"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-3",
+      "title": "Dữ liệu & Dự đoán",
+      "image": "assets/robots/g3-bai-3.webp",
+      "bytes": 8148,
+      "sha256": "a4b54e975a9fdb208efa9cee9453f1c8b108c3ea4f87ce19361d6c5065547afd"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-4",
+      "title": "Biểu đồ 2 thuộc tính",
+      "image": "assets/robots/g3-bai-4.webp",
+      "bytes": 7000,
+      "sha256": "ca625250ba35801d947335b001753b587fb98052d1f8e07b2867de3161c529d9"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-5",
+      "title": "Đặc điểm & Quyết định",
+      "image": "assets/robots/g3-bai-5.webp",
+      "bytes": 7146,
+      "sha256": "575c51b2b9fc9cdc9191aaff3faddfe9df5dcb5d40cec05462f8b2048a1055ee"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-6",
+      "title": "Người vs Máy nhận dạng",
+      "image": "assets/robots/g3-bai-6.webp",
+      "bytes": 8222,
+      "sha256": "b93f16d6a19fd82e4b49be20c49a5bbec692840b6de595c23b1361ee07ca0bb4"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-7",
+      "title": "Vì sao máy đoán sai?",
+      "image": "assets/robots/g3-bai-7.webp",
+      "bytes": 7834,
+      "sha256": "dafc59d0c927fd46776e95beff37610a19d7dcc762a4c8c083a8dbf0aea1cfd8"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-8",
+      "title": "Nâng cấp dữ liệu",
+      "image": "assets/robots/g3-bai-8.webp",
+      "bytes": 7300,
+      "sha256": "5ea6242971c0f1a2c18848c0a6916698d3c923e933cf955424683eae7ff2abeb"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-9",
+      "title": "Quy tắc Nếu... Thì...",
+      "image": "assets/robots/g3-bai-9.webp",
+      "bytes": 7278,
+      "sha256": "9fb60965fb6347c531c8a17effc2704b408502ee3a37adc3bec10e2550c66cfa"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-10",
+      "title": "Suy luận chuẩn xác",
+      "image": "assets/robots/g3-bai-10.webp",
+      "bytes": 8516,
+      "sha256": "5dad54512f03ef3630bb0c81a9c936e21b5376160d1d12504e9dd6903a92b274"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-11",
+      "title": "Con người chịu trách nhiệm",
+      "image": "assets/robots/g3-bai-11.webp",
+      "bytes": 7140,
+      "sha256": "1e214bec8629d79dff9193334d4ebc131aecb39cc248b66157f471788db25a44"
+    },
+    {
+      "grade": 3,
+      "id": "g3-bai-12",
+      "title": "Hợp tác Người & Máy",
+      "image": "assets/robots/g3-bai-12.webp",
+      "bytes": 7556,
+      "sha256": "8664bb37e627e9f32425cb30e0ed373ed2bcfcd53ee566941fb2a52a389941af"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-1",
+      "title": "AI quanh ta",
+      "image": "assets/robots/g4-bai-1.webp",
+      "bytes": 8170,
+      "sha256": "d97e71f8ed0fdb8f5d5f18a138763c00ecc670ca1b67fb29daff8beff26a76bd"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-2",
+      "title": "Học tập cùng AI",
+      "image": "assets/robots/g4-bai-2.webp",
+      "bytes": 7266,
+      "sha256": "2d6df1f214546651946d7a4fc8c34f624eb0d2cb3841e24ae85637255af0df6b"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-3",
+      "title": "AI giúp cộng đồng",
+      "image": "assets/robots/g4-bai-3.webp",
+      "bytes": 6876,
+      "sha256": "494d88a7add9f08157fe189427c4daac6b008fe8826a97c3c0b952cb37c7827b"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-4",
+      "title": "Ước mơ cùng AI",
+      "image": "assets/robots/g4-bai-4.webp",
+      "bytes": 7544,
+      "sha256": "85f38c273efefd989afe61febc9a1e4bf62fac4c84bcdf7c8ef03dc28bcacb8a"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-5",
+      "title": "Một ngày cùng AI",
+      "image": "assets/robots/g4-bai-5.webp",
+      "bytes": 8076,
+      "sha256": "ff9de6bf5d3596c2507829b5848a8528cf570322ffe0cc9f9b4973d98654f777"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-6",
+      "title": "Bảo mật thông tin",
+      "image": "assets/robots/g4-bai-6.webp",
+      "bytes": 7004,
+      "sha256": "ba03b7558b5755c70f327ef0426bd77181999d4a7585e3a9dd2904084d720bae"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-7",
+      "title": "Trường học thông minh",
+      "image": "assets/robots/g4-bai-7.webp",
+      "bytes": 7142,
+      "sha256": "9b845514fcd4baa208fa28e467b1a42a09eff95320c33d706b43a5b3ffd07191"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-8",
+      "title": "Ý tưởng dự án AI",
+      "image": "assets/robots/g4-bai-8.webp",
+      "bytes": 7776,
+      "sha256": "de3d5bcab916ff39e0bf6ec445ca6112d47a72dcd12476db2eca40eac8294c95"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-9",
+      "title": "Mô hình vs Thiết bị thật",
+      "image": "assets/robots/g4-bai-9.webp",
+      "bytes": 7172,
+      "sha256": "5662ffe4723216b52f794c57db52b207415b8ca1f26534cdef4c73abfb2ea97a"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-10",
+      "title": "Đặt tên nhãn dữ liệu",
+      "image": "assets/robots/g4-bai-10.webp",
+      "bytes": 7602,
+      "sha256": "2fd5c1896d682c3e13a5bfec80dca04112eba1cbdcbbbb5049fb7013b9cd3180"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-11",
+      "title": "Chạy thử & Sửa lỗi",
+      "image": "assets/robots/g4-bai-11.webp",
+      "bytes": 7872,
+      "sha256": "a31fc4747f0dd30ddbb5dd50a4544e5a370dc53adc3cfe8ba138900c7b893828"
+    },
+    {
+      "grade": 4,
+      "id": "g4-bai-12",
+      "title": "Thuyết trình dự án AI",
+      "image": "assets/robots/g4-bai-12.webp",
+      "bytes": 7658,
+      "sha256": "8fd326db56dbdeca7c62f77d293bb31ebdfe20166670a07819392b99a1169a8e"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-1",
+      "title": "Lợi ích của AI",
+      "image": "assets/robots/g5-bai-1.webp",
+      "bytes": 6878,
+      "sha256": "c5206dd955ec78bf6de2611af892467abab8ee5d844572067fffc36aa77a0fe2"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-2",
+      "title": "Phát hiện tin giả AI",
+      "image": "assets/robots/g5-bai-2.webp",
+      "bytes": 8410,
+      "sha256": "6c27cb2c90efd701d05cf2f8716a70dd28cbafcd670ba5d87be462dfd536aa65"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-3",
+      "title": "Đạo đức & Trách nhiệm",
+      "image": "assets/robots/g5-bai-3.webp",
+      "bytes": 7118,
+      "sha256": "38717d19a7cafc79b389995b03da94c96ec1f089ccb4b48fa9da034b698b771d"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-4",
+      "title": "Tính công bằng AI",
+      "image": "assets/robots/g5-bai-4.webp",
+      "bytes": 7492,
+      "sha256": "c9d80adfb3bea8c7d66ca265e8f50058c5ec0f235ca4f25cb95df319fa258efc"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-5",
+      "title": "Lựa chọn AI thông thái",
+      "image": "assets/robots/g5-bai-5.webp",
+      "bytes": 8152,
+      "sha256": "990b14388c1d8bd7bbd58d048835b1852c03baa607480e3f23da2ca5789b6373"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-6",
+      "title": "Lập trình Nếu – Thì",
+      "image": "assets/robots/g5-bai-6.webp",
+      "bytes": 7794,
+      "sha256": "aec234f6851af26e6a397c3ed45c8c56dafca473c46fa3146624221ecb3c2669"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-7",
+      "title": "Chữ thành Giọng nói",
+      "image": "assets/robots/g5-bai-7.webp",
+      "bytes": 8356,
+      "sha256": "a3553570485d6314d8bb14d2b48e031d8aada16c38ca4ddcaf91bb0a844a8cdd"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-8",
+      "title": "Thu thập dữ liệu TM",
+      "image": "assets/robots/g5-bai-8.webp",
+      "bytes": 8266,
+      "sha256": "f3070cbbee309307508d29c7d6b08fd9951919e7e3df5dec2af9c27c42d213bc"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-9",
+      "title": "Huấn luyện & % Tin cậy",
+      "image": "assets/robots/g5-bai-9.webp",
+      "bytes": 8284,
+      "sha256": "e610ca1d3025d147ee2c45773a97f07e73cee56e9cf4036e7639000e1e763473"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-10",
+      "title": "Cải thiện độ chính xác",
+      "image": "assets/robots/g5-bai-10.webp",
+      "bytes": 7640,
+      "sha256": "e820f3d9c4073500cd1db5ae2bcb9bf9aa613633290f28d70b95686c16b4a858"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-11",
+      "title": "Xuất Link sang Scratch",
+      "image": "assets/robots/g5-bai-11.webp",
+      "bytes": 7572,
+      "sha256": "070ecba31c861a150608adb8b496029c3518fc74e80e36b9ae892818a94094c9"
+    },
+    {
+      "grade": 5,
+      "id": "g5-bai-12",
+      "title": "Tốt nghiệp AI Tiểu học",
+      "image": "assets/robots/g5-bai-12.webp",
+      "bytes": 7286,
+      "sha256": "dd1805b8fdece01907b050518a38f4a2de72ad506c4ac8b63e379e35c0a0f1ee"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { LessonStation, ThemeZone } from '../data/curriculumTypes';
 import { makeLessonBadgeTexture } from './textures';
-import { createToyRobot } from './toyAssets';
+import { createLessonRobot } from './lessonRobots';
 
 export interface StationVisualHandle {
   station: LessonStation;
@@ -79,8 +79,10 @@ export function createLessonStationVisual(
   footShadow.position.y = 0.01;
   modelGroup.add(footShadow);
 
-  const robot = createToyRobot(theme.accentHex, station.lessonNumber);
+  const robot = createLessonRobot(station);
   robot.scale.setScalar(.84);
+  // Face the existing jump-to-lesson approach, even when the pedestal is rotated.
+  robot.rotation.y = Math.atan2(station.position[0] > 0 ? -1.28 : 1.28, 3.2) - station.rotationY;
   modelGroup.add(robot);
   root.add(modelGroup);
 
