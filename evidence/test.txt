@@ -1,0 +1,31 @@
+
+> h-c-vi-n-ai-nh--3d@0.0.0 test:e2e
+> playwright test
+
+[WebServer] (node:94822) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:94857) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [Máy tính] › tests/giao-dien.spec.ts:3:1 › Chọn đủ 5 lớp, bắt đầu và điều hướng học viện không lỗi (15.6s)
+  ✓   2 [Máy tính] › tests/giao-dien.spec.ts:42:1 › Không tràn ngang, chữ và nút chọn lớp đủ vùng chạm (1.4s)
+(node:94876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [Máy tính bảng] › tests/giao-dien.spec.ts:3:1 › Chọn đủ 5 lớp, bắt đầu và điều hướng học viện không lỗi (12.8s)
+  ✓   4 [Máy tính bảng] › tests/giao-dien.spec.ts:42:1 › Không tràn ngang, chữ và nút chọn lớp đủ vùng chạm (1.7s)
+(node:94908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [Điện thoại] › tests/giao-dien.spec.ts:3:1 › Chọn đủ 5 lớp, bắt đầu và điều hướng học viện không lỗi (11.2s)
+  ✓   6 [Điện thoại] › tests/giao-dien.spec.ts:42:1 › Không tràn ngang, chữ và nút chọn lớp đủ vùng chạm (1.6s)
+(node:94924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [Điện thoại nhỏ] › tests/giao-dien.spec.ts:3:1 › Chọn đủ 5 lớp, bắt đầu và điều hướng học viện không lỗi (9.5s)
+  ✓   8 [Điện thoại nhỏ] › tests/giao-dien.spec.ts:42:1 › Không tràn ngang, chữ và nút chọn lớp đủ vùng chạm (1.5s)
+(node:94934) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [Điện thoại ngang] › tests/giao-dien.spec.ts:3:1 › Chọn đủ 5 lớp, bắt đầu và điều hướng học viện không lỗi (11.1s)
+  ✓  10 [Điện thoại ngang] › tests/giao-dien.spec.ts:42:1 › Không tràn ngang, chữ và nút chọn lớp đủ vùng chạm (1.7s)
+
+  10 passed (1.2m)

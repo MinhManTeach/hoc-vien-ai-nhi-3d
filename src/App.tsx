@@ -12,6 +12,7 @@ import { ExamCertificateModal } from './components/ExamCertificateModal';
 import { Minimap } from './components/Minimap';
 import { playPop } from './utils/sfx';
 import './App.css';
+import './academy-theme.css';
 
 const GRADE_CONFIGS: Record<GradeLevel, GradeConfig> = {
   1: GRADE_1_CONFIG,
@@ -158,6 +159,7 @@ export function App() {
                 key={g}
                 type="button"
                 className={`grade-chip-btn ${activeGrade === g ? 'active' : ''}`}
+                aria-pressed={activeGrade === g}
                 onClick={() => handleSelectGrade(g)}
               >
                 Lớp {g}
@@ -208,6 +210,7 @@ export function App() {
             className="help-circle-btn"
             onClick={() => setShowGuide(true)}
             title="Hướng dẫn điều khiển"
+            aria-label="Hướng dẫn điều khiển"
           >
             <HelpCircle size={20} />
           </button>
@@ -276,68 +279,80 @@ export function App() {
       {/* Welcome Screen */}
       {showWelcome && (
         <div className="modal-backdrop">
-          <div className="welcome-card storybook-welcome">
-            <div className="welcome-hero-row">
-              <img
-                src="assets/bibi-mascot.jpg"
-                alt="Bạn nhỏ Tít"
-                className="welcome-bibi-img"
-              />
-              <div className="welcome-speech-bubble">
-                Chào bạn nhỏ! Cùng <strong>Tít</strong> dạo chơi khu học viện 3D, gặp 12 bạn Rô-bốt đáng yêu và nhận Giấy Chứng Nhận nhé!
+          <div className="welcome-card storybook-welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+            <div className="welcome-intro">
+              <span className="academy-eyebrow">KHÁM PHÁ • HỌC HỎI • SÁNG TẠO</span>
+              <div className="welcome-hero-row">
+                <img
+                  src="assets/bibi-mascot.jpg"
+                  alt="Bạn nhỏ Tít"
+                  className="welcome-bibi-img"
+                />
+                <div className="welcome-speech-bubble">
+                  Chào bạn nhỏ! Cùng <strong>Tít</strong> dạo chơi khu học viện 3D, gặp 12 bạn Rô-bốt đáng yêu và nhận Giấy Chứng Nhận nhé!
+                </div>
               </div>
+              <h1 id="welcome-title">Học Viện<br /> AI Nhí <span>3D</span></h1>
+              <div className="welcome-adventure"><span>🤖 12 bạn Rô-bốt</span><span>🏆 Giấy chứng nhận</span></div>
             </div>
-            <h1>Học Viện AI Nhí 3D</h1>
+            <div className="welcome-body">
+              <div className="welcome-section-heading"><span className="step-number">01</span><h2>Chọn lớp của em</h2></div>
 
-            {/* Grade Picker */}
-            <div className="welcome-grade-picker" role="group" aria-label="Chọn khối lớp">
-              {ALL_GRADES.map((g) => {
-                const cfg = GRADE_CONFIGS[g];
-                const isSelected = activeGrade === g;
-                return (
-                  <button
-                    key={g}
-                    type="button"
-                    className={`welcome-grade-card ${isSelected ? 'selected' : ''}`}
-                    onClick={() => {
-                      playPop();
-                      handleSelectGrade(g);
+              {/* Grade Picker */}
+              <div className="welcome-grade-picker" role="group" aria-label="Chọn khối lớp">
+                {ALL_GRADES.map((g) => {
+                  const cfg = GRADE_CONFIGS[g];
+                  const isSelected = activeGrade === g;
+                  return (
+                    <button
+                      key={g}
+                      type="button"
+                      className={`welcome-grade-card ${isSelected ? 'selected' : ''}`}
+                      aria-pressed={isSelected}
+                      onClick={() => {
+                        playPop();
+                        handleSelectGrade(g);
+                      }}
+                    >
+                      <div className="grade-card-title"><span className="grade-number" aria-hidden="true">{g}</span>{cfg.label}<span className="grade-check" aria-hidden="true">{isSelected ? '✓' : '↗'}</span></div>
+                      <div className="grade-card-sub">{cfg.subtitle}</div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="welcome-section-heading"><span className="step-number">02</span><h2>Hành trình đang chờ em</h2></div>
+              <div className="welcome-zones-grid">
+                {gradeConfig.zones.map((z) => (
+                  <div
+                    key={z.id}
+                    className="welcome-zone-item"
+                    style={{
+                      borderTop: `4px solid ${z.colorHex}`,
+                      backgroundColor: `${z.accentHex}18`
                     }}
                   >
-                    <div className="grade-card-title">🎓 {cfg.label}</div>
-                    <div className="grade-card-sub">{cfg.subtitle}</div>
-                  </button>
-                );
-              })}
-            </div>
+                    <strong style={{ color: z.colorHex }}>{z.shortTitle}</strong>
+                    <p>{z.description}</p>
+                  </div>
+                ))}
+              </div>
 
-            <div className="welcome-zones-grid">
-              {gradeConfig.zones.map((z) => (
-                <div
-                  key={z.id}
-                  className="welcome-zone-item"
-                  style={{
-                    borderTop: `4px solid ${z.colorHex}`,
-                    backgroundColor: `${z.accentHex}18`
-                  }}
-                >
-                  <strong style={{ color: z.colorHex }}>{z.shortTitle}</strong>
-                  <p>{z.description}</p>
-                </div>
-              ))}
             </div>
-
-            <button
-              type="button"
-              className="success-kid-btn welcome-start-btn"
-              onClick={() => {
-                playPop();
-                setShowWelcome(false);
-              }}
-            >
-              <Sparkles size={22} />
-              <span>Bắt đầu khám phá {gradeConfig.label} ngay!</span>
-            </button>
+            <div className="welcome-footer">
+              <button
+                type="button"
+                className="success-kid-btn welcome-start-btn"
+                onClick={() => {
+                  playPop();
+                  setShowWelcome(false);
+                }}
+              >
+                <Sparkles size={22} />
+                <span>Bắt đầu khám phá {gradeConfig.label} ngay!</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
