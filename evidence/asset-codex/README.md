@@ -17,8 +17,8 @@ Bản gốc: `14647de5e9bf4804daeb49b13457938c7814a4ce`, nhánh đích `giao-die
 
 ## Kiểm chứng
 
-- `build.txt`: kết quả `npm run build`.
-- `e2e.txt`: kết quả `npm run test:e2e`, gồm 15 ca có sẵn ở 5 kích thước màn hình và một ca asset mới. Ca mới kiểm tra 60 file qua HTTP, SHA-256 khác nhau, 60 ánh xạ trong dữ liệu, rồi mở bài đầu/cuối mỗi lớp để kiểm tra ảnh trong giao diện. Không khẳng định đã thao tác thủ công toàn bộ 60 bài.
+- `build.txt`: `npm run build` **ĐẠT** trên bản chốt.
+- `e2e.txt`: `npm run test:e2e` **16/16 ĐẠT** trên bản chốt, gồm 15 ca có sẵn ở 5 kích thước màn hình và một ca asset mới. Ca mới kiểm tra 60 file qua HTTP, SHA-256 khác nhau, 60 ánh xạ trong dữ liệu, rồi mở bài đầu/cuối mỗi lớp để kiểm tra ảnh trong giao diện. Không khẳng định đã thao tác thủ công toàn bộ 60 bài.
 - `lint.txt`: kết quả `npm run lint`; hai cảnh báo React có sẵn tại LessonModal/AcademyCanvas, không có lỗi lint.
 - `asset-audit.json`: đối chiếu đủ 60 file và xác nhận toàn bộ dữ liệu chương trình giống commit gốc sau khi chuẩn hóa riêng đường dẫn ảnh. Chạy lại với `python3 scripts/audit-robot-assets.py` trong repo có commit gốc.
 - `portrait-manifest.json`: SHA-256, số byte và ID của từng ảnh.
