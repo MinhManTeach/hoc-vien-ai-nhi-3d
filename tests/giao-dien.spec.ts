@@ -52,3 +52,31 @@ test('Không tràn ngang, chữ và nút chọn lớp đủ vùng chạm', async
  await page.emulateMedia({ reducedMotion:'reduce' });
  await expect(page.locator('.storybook-welcome')).toHaveCSS('animation-name','none');
 });
+
+test('Chọn lớp bằng bàn phím, giữ tiêu điểm trong màn chào', async ({ page }) => {
+ await page.goto('/');
+ const cards = page.locator('.welcome-grade-card');
+ await expect(cards.nth(0)).toBeFocused();
+ await page.keyboard.press('Shift+Tab');
+ await expect(page.locator('.welcome-start-btn')).toBeFocused();
+ await page.keyboard.press('Tab');
+ await expect(cards.nth(0)).toBeFocused();
+ await page.keyboard.press('Tab');
+ await page.keyboard.press('Enter');
+ await expect(cards.nth(1)).toHaveAttribute('aria-pressed', 'true');
+ await expect(page.locator('.selected-grade-detail')).toContainText('Lớp 2');
+ await expect(page.locator('.welcome-start-btn')).toContainText('Lớp 2');
+ await page.locator('.welcome-start-btn').click();
+ for (const selector of ['.grade-chip-btn','.progress-pill-btn','.exam-pill-btn','.help-circle-btn','.zone-pill-btn']) {
+  const boxes = await page.locator(selector).evaluateAll(elements => elements.map(el => {
+   const r = el.getBoundingClientRect(); return { x:r.x, y:r.y, w:r.width, h:r.height };
+  }));
+  for (const b of boxes) {
+   expect(b.w,selector).toBeGreaterThanOrEqual(44);
+   expect(b.h,selector).toBeGreaterThanOrEqual(44);
+   expect(b.x,selector).toBeGreaterThanOrEqual(0);
+   expect(b.x+b.w,selector).toBeLessThanOrEqual(page.viewportSize()!.width+1);
+   expect(b.y+b.h,selector).toBeLessThanOrEqual(page.viewportSize()!.height+1);
+  }
+ }
+});

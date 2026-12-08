@@ -1,126 +1,174 @@
-/* Học viện khám phá: token dùng chung, giữ nguyên cảnh 3D và nội dung học. */
+/* Học viện robot đồ chơi. Giao diện dùng chung, không thay đổi nội dung bài học. */
 :root {
-  --academy-ink: #173e40;
-  --academy-teal: #087e79;
-  --academy-dark: #075c59;
-  --academy-paper: #fffcf5;
-  --academy-line: #d6e5df;
-  --academy-shadow: 0 18px 55px #163d4026;
+  --academy-ink: #163451;
+  --academy-blue: #1173b9;
+  --academy-dark: #0c5286;
+  --academy-paper: #fff;
+  --academy-line: #d8e6ee;
+  --academy-shadow: 0 24px 80px #10314d26;
   color-scheme: light;
-  font-family: 'Be Vietnam Pro', 'Nunito', system-ui, sans-serif;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
 }
 button { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, input:focus-visible { outline: 3px solid #c45124; outline-offset: 4px; }
+button:focus-visible, input:focus-visible { outline: 3px solid #7943c1; outline-offset: 4px; }
 .app-shell { width: 100%; height: 100dvh; }
-h1, h2, h3, .brand-title, .grade-card-title { font-family: 'Be Vietnam Pro', 'Nunito', system-ui, sans-serif; }
-.modal-backdrop { background: #103d426b; backdrop-filter: blur(7px); padding: 24px; }
+h1, h2, h3, .brand-title, .grade-card-title { font-family: 'Nunito', 'Be Vietnam Pro', sans-serif; }
+.modal-backdrop { background: #123e6673; backdrop-filter: blur(8px); padding: 24px; }
 .welcome-card, .kid-modal { border-radius: 28px; border: 1px solid #fff; box-shadow: var(--academy-shadow); max-height: calc(100dvh - 48px); }
-.storybook-welcome {
-  display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
-  max-width: 1080px; padding: 0; background: var(--academy-paper); overflow: hidden; text-align: left;
+.welcome-card.storybook-welcome {
+  width: 1080px; max-width: 100%; height: min(720px, calc(100dvh - 48px));
+  display: grid; grid-template-columns: 36% minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+  padding: 0; background: #fff; overflow: hidden; text-align: left; border: 6px solid #fff;
 }
 .welcome-intro {
-  grid-row: 1 / 3; padding: 34px 26px; display: flex; flex-direction: column;
-  background: radial-gradient(circle at 10% 10%, #f7df8b 0, transparent 35%), #e4f2e9;
-  border-right: 1px solid var(--academy-line); position: relative;
+  grid-row: 1 / 3; padding: 30px 28px 24px; display: flex; flex-direction: column; min-height: 0;
+  background: #eaf6ff; border-radius: 22px 0 0 22px; position: relative; overflow: hidden;
 }
-.academy-eyebrow { color: #365e57; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
-.welcome-hero-row { display: flex; flex-direction: column; gap: 20px; margin: 28px 0 18px; align-items: flex-start; }
-.welcome-hero-row .welcome-bibi-img { width: 148px; height: 148px; border: 6px solid #fff; box-shadow: 0 12px 0 #b5d6c7; border-radius: 40px; transform: rotate(-5deg); align-self: center; }
-.welcome-speech-bubble { background: #ffffffc9; border: 1px solid #fff; box-shadow: none; font-size: 13px; font-weight: 600; color: #365750; border-radius: 18px; padding: 16px; line-height: 1.8; }
-.storybook-welcome h1 { color: var(--academy-ink); font-size: 34px; line-height: 1.3; letter-spacing: -1.3px; margin: 0 0 22px; font-weight: 900; }
-.storybook-welcome h1 span { color: #bd5125; }
-.welcome-adventure { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; font-size: 11px; font-weight: 700; color: #365750; }
-.welcome-adventure span { background: #ffffff90; padding: 8px 10px; border-radius: 8px; }
-.welcome-body { padding: 28px 30px 8px; overflow-y: auto; scrollbar-width: thin; min-height: 0; }
-.welcome-section-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 15px; }
-.welcome-section-heading h2 { margin: 0; font-size: 17px; color: var(--academy-ink); letter-spacing: -.5px; }
-.step-number { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: #e7eee5; font-size: 11px; font-weight: 900; color: #426653; }
-.welcome-grade-picker { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 10px; margin-bottom: 25px; }
-.welcome-grade-card { grid-column: span 2; border: 1.5px solid #dce4da; background: white; padding: 14px; border-radius: 16px; box-shadow: 0 3px 0 #e7ece1; }
-.welcome-grade-card:nth-last-child(-n+2) { grid-column: span 3; }
-.welcome-grade-card.selected { background: #eef8f3; border-color: var(--academy-teal); box-shadow: 0 3px 0 var(--academy-teal); }
-.grade-card-title { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--academy-ink); margin-bottom: 10px; }
-.grade-number { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 30px; border-radius: 9px; background: #fff1d3; color: #90591e; font-size: 17px; }
-.selected .grade-number { background: var(--academy-teal); color: white; }
-.grade-check { margin-left: auto; font-size: 15px; color: var(--academy-teal); }
-.grade-card-sub { color: #4c625c; font-size: 11px; font-weight: 500; line-height: 1.65; }
-.welcome-zones-grid { gap: 10px; margin-bottom: 14px; }
-.welcome-zone-item { padding: 12px; border-radius: 12px; font-size: 11px; }
-.welcome-zone-item p { font-size: 11px; line-height: 1.7; }
-.welcome-footer { padding: 16px 30px 24px; border-top: 1px solid #e5e9df; background: var(--academy-paper); }
-.welcome-start-btn { display: flex; justify-content: center; width: 100%; border-radius: 15px; padding: 16px; font-size: 14px; }
-.success-kid-btn { background: var(--academy-teal); box-shadow: 0 4px 0 var(--academy-dark), 0 8px 20px #087e791c; }
+.welcome-brand { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #245477; }
+.welcome-brand svg { color: var(--academy-blue); }
+.storybook-welcome h1 { color: var(--academy-ink); font-size: clamp(30px, 3.3vw, 43px); line-height: 1.17; letter-spacing: -1.3px; margin: 28px 0 14px; font-weight: 900; }
+.storybook-welcome .welcome-lead { color: #466582; font-size: 14px; line-height: 1.8; font-weight: 500; margin: 0; }
+.mascot-stage { flex: 1; min-height: 180px; position: relative; display: grid; place-items: center; margin: 10px -10px; isolation: isolate; }
+.mascot-stage::before { content: ''; position: absolute; width: 210px; height: 210px; background: #cfeaff; border-radius: 50%; z-index: -2; }
+.mascot-stage::after { content: ''; position: absolute; width: 182px; height: 28px; border-radius: 50%; background: #acd8f0; bottom: 24px; z-index: -1; }
+.mascot-orbit { position: absolute; width: 260px; height: 160px; border: 1px dashed #7db6da; border-radius: 50%; transform: rotate(-28deg); z-index: -1; }
+.mascot-stage .welcome-bibi-img { width: 240px; height: 240px; max-height: 100%; object-fit: contain; background: transparent; border: 0; border-radius: 0; box-shadow: none; margin: 0; filter: drop-shadow(0 12px 12px #4385ae2e); }
+.mascot-spark { position: absolute; color: #d68c16; font-size: 30px; }
+.spark-one { top: 18%; right: 8%; transform: rotate(15deg); }
+.spark-two { bottom: 25%; left: 6%; color: #1675b6; font-size: 40px; }
+.mascot-hello { position: absolute; left: 8px; bottom: 8px; background: white; box-shadow: 0 5px 0 #d2e8f6; border-radius: 14px 14px 14px 3px; padding: 10px 14px; color: var(--academy-ink); font-size: 12px; font-weight: 700; transform: rotate(-4deg); }
+.welcome-adventure { display: flex; justify-content: space-between; gap: 8px; padding-top: 16px; border-top: 1px solid #c8e2f3; font-size: 10px; font-weight: 600; color: #355b78; }
+.welcome-adventure span { display: flex; align-items: center; gap: 5px; }
+.welcome-body { padding: 36px 30px 16px; overflow-y: auto; scrollbar-width: thin; min-height: 0; }
+.welcome-section-heading { margin: 0 0 20px; }
+.welcome-section-heading h2 { margin: 0 0 7px; font-size: 25px; color: var(--academy-ink); font-weight: 900; letter-spacing: -.6px; line-height: 1.3; }
+.welcome-section-heading p { margin: 0; font-size: 12px; line-height: 1.7; color: #566e82; }
+.welcome-grade-picker { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; margin: 0 0 18px; }
+.welcome-grade-card { min-width: 0; min-height: 100px; padding: 10px 5px; border: 1.5px solid #dce7ef; border-radius: 16px; background: #fff; box-shadow: 0 3px 0 #e6eef4; cursor: pointer; transition: border-color .18s, background-color .18s, transform .18s; }
+.welcome-grade-card:hover { border-color: #6caed9; transform: translateY(-2px); }
+.welcome-grade-card.selected { background: #edf7ff; border-color: var(--academy-blue); box-shadow: 0 3px 0 var(--academy-blue); }
+.grade-card-title { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: #345471; margin: 0; }
+.grade-number { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: #f0f5f9; color: #7891a6; font-size: 28px; font-weight: 900; }
+.selected .grade-number { color: #fff; background: var(--academy-blue); }
+.selected .grade-card-title { color: var(--academy-dark); }
+.grade-check { position: absolute; top: -4px; right: 1px; color: var(--academy-blue); }
+.selected-grade-detail { display: flex; flex-direction: column; justify-content: center; min-height: 94px; border: 1px solid #eee2b8; border-radius: 14px; background: #fffae9; padding: 14px 17px; margin-bottom: 28px; }
+.selected-grade-label { color: #87601c; font-weight: 800; font-size: 11px; }
+.selected-grade-detail p { font-size: 13px; line-height: 1.7; color: #5d4a2e; margin: 5px 0 0; }
+.journey-heading { margin-bottom: 14px; }
+.journey-heading h2 { font-size: 19px; }
+.welcome-zones-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 0; }
+.welcome-zone-item { min-width: 0; padding: 0 8px 0 0; border-radius: 0; background: transparent; border: 0; }
+.zone-illustration { display: grid; place-items: center; width: 44px; height: 44px; background: #e7f4ff; color: #16689f; border-radius: 15px; margin-bottom: 10px; }
+[data-zone='2'] .zone-illustration { background: #e5f5ed; color: #247452; }
+[data-zone='3'] .zone-illustration { background: #fff0dd; color: #a6601b; }
+.welcome-zone-item strong { display: block; font-size: 12px; line-height: 1.7; color: var(--academy-ink); }
+.welcome-zone-item p { font-size: 11px; line-height: 1.8; color: #566b7f; margin-top: 6px; }
+.welcome-footer { padding: 16px 30px 23px; border-top: 1px solid #e6eef4; background: white; }
+.welcome-footer-note { display: flex; justify-content: center; align-items: center; gap: 6px; color: #617688; font-size: 11px; margin-bottom: 10px; }
+.welcome-start-btn { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 54px; border-radius: 16px; padding: 14px 12px; gap: 10px; font-size: 14px; }
+.success-kid-btn { background: var(--academy-blue); color: white; box-shadow: 0 4px 0 var(--academy-dark); }
+.success-kid-btn:hover { background: #0b65a5; }
 .success-kid-btn:active:not(:disabled) { box-shadow: 0 1px 0 var(--academy-dark); }
-.primary-kid-btn { background: var(--academy-teal); box-shadow: 0 4px 0 var(--academy-dark); }
-.primary-kid-btn, .secondary-kid-btn, .success-kid-btn { border-radius: 13px; justify-content: center; line-height: 1.5; }
-.top-hud { top: 16px; left: 16px; right: 16px; gap: 10px; align-items: flex-start; }
-.brand-pill { border: 1px solid #ffffffd9; border-radius: 20px; padding: 12px 16px; flex-wrap: wrap; box-shadow: 0 6px 22px #103d4220; }
-.brand-title { color: var(--academy-dark); font-size: 13px; }
-.brand-emoji { background: #e7f4eb; border-radius: 13px; padding: 6px; }
-.grade-switch-group { border-radius: 12px; background: #edf3ed; }
-.grade-chip-btn { min-width: 46px; min-height: 44px; padding: 6px 9px; border-radius: 9px; }
-.grade-chip-btn.active { background: var(--academy-teal); }
-.zone-pills { order: 3; width: 100%; justify-content: center; }
-.zone-pill-btn { border-width: 1px; min-height: 44px; font-size: 12px; }
-.progress-pill-btn, .exam-pill-btn { min-height: 48px; border-radius: 15px; font-size: 12px; }
-.progress-pill-btn { border: 1px solid #e6c567; }
-.exam-pill-btn { background: #ffdc85; color: #604015; }
-.exam-pill-btn.ready { background: var(--academy-teal); color: white; }
-.help-circle-btn { width: 48px; height: 48px; border-radius: 15px; color: var(--academy-teal); }
-.lesson-drawer { top: 150px; width: 340px; max-height: calc(100dvh - 180px); border: 1px solid var(--academy-line); border-radius: 22px; }
-.drawer-item { background: var(--academy-paper); padding: 13px; line-height: 1.6; }
-.drawer-header { background: #eaf4ed; color: var(--academy-dark); }
+.primary-kid-btn { background: var(--academy-blue); box-shadow: 0 4px 0 var(--academy-dark); }
+.primary-kid-btn, .secondary-kid-btn, .success-kid-btn { border-radius: 14px; justify-content: center; line-height: 1.5; }
+/* Cụm điều khiển trên cảnh: chừa khoảng trống cho thế giới 3D. */
+.top-hud { top: max(18px,env(safe-area-inset-top)); left: 20px; right: 20px; gap: 12px; align-items: flex-start; }
+.brand-pill { border: 1px solid #ffffffc9; border-radius: 20px; padding: 10px 14px; flex-wrap: wrap; background: #ffffffed; box-shadow: 0 6px 24px #234c6c1f; gap: 10px; }
+.brand-title { color: var(--academy-ink); font-size: 14px; letter-spacing: -.2px; }
+.brand-sub { color: #5d768b; font-size: 10px; }
+.brand-emoji { display: grid; place-items: center; background: #eaf6ff; color: var(--academy-blue); border-radius: 13px; width: 42px; height: 42px; }
+.grade-switch-group { border-radius: 12px; background: #edf3f7; margin-left: 8px; }
+.grade-chip-btn { min-width: 46px; min-height: 44px; padding: 6px 9px; border-radius: 9px; color: #476079; }
+.grade-chip-btn.active { background: var(--academy-blue); color: white; box-shadow: 0 2px 5px #1173b933; }
+.zone-pills { position: fixed; bottom: max(30px,env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 380px); justify-content: center; gap: 4px; padding: 6px; border-radius: 20px; background: #fffffff5; box-shadow: 0 5px 24px #244f6b24; }
+.zone-pill-btn { border: 0; min-height: 44px; border-radius: 13px; font-size: 11px; box-shadow: none; padding: 8px 10px; background: transparent; }
+.zone-pill-btn:hover { background: #edf6fc; transform: none; }
+.progress-pill-btn, .exam-pill-btn { min-height: 48px; border-radius: 15px; font-size: 12px; box-shadow: 0 5px 18px #234c6c17; }
+.progress-pill-btn { border: 1px solid #ffffffc9; color: var(--academy-ink); }
+.exam-pill-btn { background: #ffd466; color: #62450c; }
+.exam-pill-btn.ready { background: #247f64; color: white; }
+.help-circle-btn { width: 48px; height: 48px; border-radius: 15px; color: var(--academy-blue); justify-content: center; }
+.lesson-drawer { top: 104px; right: 20px; width: 360px; max-height: calc(100dvh - 130px); border: 1px solid var(--academy-line); border-radius: 22px; }
+.drawer-item { background: #f4f8fc; padding: 13px; line-height: 1.6; }
+.drawer-header { background: #eaf6ff; color: var(--academy-ink); }
 .drawer-header button, .icon-close-btn, .tts-mini-btn { min-width: 44px; min-height: 44px; }
 .kid-modal-header { padding: 22px; }
 .kid-modal-header h2 { line-height: 1.5; }
 .kid-modal-body { padding: 24px; line-height: 1.7; }
-.kid-tabs { padding: 8px; background: #edf3ed; }
+.kid-tabs { padding: 8px; background: #edf5fb; }
 .kid-tab { min-height: 48px; }
 .kid-tab.active { color: var(--academy-dark); }
-.keypoint-card { padding: 15px; background: #f7f9f3; border-color: #e1e9dd; }
-.dpad-btn { background: #087e79e6; border-radius: 16px; }
-.controls-mini-hint { background: #173e40e6; padding: 9px 12px; border-radius: 12px; }
-@media (max-width: 1100px) { .brand-pill { max-width: 65%; } .grade-switch-group { margin-left: 0; } }
+.keypoint-card { padding: 15px; background: #f5f9fc; border-color: #dce7ef; }
+.hud-bottom-left { left: 20px; bottom: 24px; }
+.minimap-box { box-shadow: 0 6px 22px #234c6c26; border-color: white; }
+.controls-mini-hint { background: #163451e6; padding: 8px 10px; border-radius: 10px; max-width: 165px; font-size: 10px; line-height: 1.6; }
+.dpad-btn { background: #ffffffed; color: var(--academy-blue); border: 1px solid white; border-radius: 16px; box-shadow: 0 4px 0 #bad5e8; }
+@media (max-width: 1100px) {
+  .top-hud { gap: 8px; }
+  .brand-pill { max-width: 62%; }
+  .grade-switch-group { margin-left: 0; }
+  .zone-pills { max-width: calc(100% - 350px); flex-wrap: nowrap; }
+  .zone-pill-btn { font-size: 10px; padding: 8px; }
+  .welcome-body { padding: 28px 22px 16px; }
+  .welcome-intro { padding: 26px 22px; }
+  .welcome-footer { padding-inline: 22px; }
+  .welcome-grade-picker { gap: 6px; }
+}
 @media (max-width: 760px) {
-  .modal-backdrop { padding: 12px; }
-  .welcome-card, .kid-modal { max-height: calc(100dvh - 24px); border-radius: 22px; }
-  .storybook-welcome { display: flex; flex-direction: column; overflow-y: auto; }
-  .welcome-intro { padding: 20px; display: grid; grid-template-columns: 1fr; border-right: none; border-bottom: 1px solid var(--academy-line); }
-  .academy-eyebrow { font-size: 9px; letter-spacing: 1px; }
-  .welcome-hero-row { flex-direction: row; flex-wrap: nowrap; gap: 14px; margin: 16px 0; }
-  .welcome-hero-row .welcome-bibi-img { width: 76px; height: 84px; border-width: 3px; border-radius: 23px; flex-shrink: 0; box-shadow: 0 6px 0 #b5d6c7; }
-  .welcome-speech-bubble { padding: 0; border: none; background: transparent; font-size: 11px; line-height: 1.8; }
-  .storybook-welcome h1 { font-size: 28px; margin: 0; }
-  .storybook-welcome h1 br { display: none; }
-  .welcome-adventure { margin-top: 12px; font-size: 10px; }
-  .welcome-adventure span { padding: 6px 8px; }
-  .welcome-body { overflow: visible; padding: 20px 16px 0; flex-shrink: 0; }
-  .welcome-section-heading h2 { font-size: 15px; }
-  .welcome-grade-picker { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 24px; }
-  .welcome-grade-card, .welcome-grade-card:nth-last-child(-n+2) { grid-column: auto; padding: 12px; }
-  .welcome-grade-card:last-child { grid-column: 1 / -1; }
-  .grade-card-sub { font-size: 11px; }
-  .welcome-zones-grid { grid-template-columns: 1fr; }
-  .welcome-zone-item { padding: 12px 14px; }
-  .welcome-zone-item p { margin-top: 4px; }
-  .welcome-footer { position: sticky; bottom: 0; padding: 12px 16px 18px; flex-shrink: 0; margin-top: auto; z-index: 1; }
-  .welcome-start-btn { font-size: 12px; padding: 13px 8px; gap: 6px; }
-  .welcome-start-btn svg { width: 18px; flex-shrink: 0; }
-  .top-hud { top: max(8px,env(safe-area-inset-top)); left: 8px; right: 8px; gap: 7px; }
+  .modal-backdrop { padding: 10px; }
+  .welcome-card, .kid-modal { max-height: calc(100dvh - 20px); border-radius: 22px; }
+  .welcome-card.storybook-welcome { display: flex; flex-direction: column; height: calc(100dvh - 20px); max-height: 850px; border-width: 4px; }
+  .welcome-intro { display: block; min-height: 150px; padding: 18px; border-radius: 17px 17px 0 0; flex-shrink: 0; }
+  .welcome-brand { font-size: 11px; gap: 5px; }
+  .welcome-brand svg { width: 18px; }
+  .storybook-welcome h1 { font-size: 26px; line-height: 1.2; margin: 14px 0 8px; max-width: 72%; letter-spacing: -.6px; }
+  .storybook-welcome .welcome-lead { font-size: 11px; max-width: 65%; }
+  .mascot-stage { position: absolute; right: 7px; bottom: 5px; width: 110px; height: 125px; min-height: 0; margin: 0; }
+  .mascot-stage::before { width: 98px; height: 98px; }
+  .mascot-stage::after { width: 90px; height: 12px; bottom: 2px; }
+  .mascot-stage .welcome-bibi-img { width: 120px; height: 120px; }
+  .mascot-orbit { width: 115px; height: 85px; }
+  .mascot-hello, .mascot-spark, .welcome-adventure { display: none; }
+  .welcome-body { padding: 22px 16px 16px; overflow-y: auto; min-height: 0; flex: 1; }
+  .welcome-section-heading { margin-bottom: 16px; }
+  .welcome-section-heading h2 { font-size: 22px; }
+  .welcome-section-heading p { font-size: 11px; }
+  .welcome-grade-picker { gap: 6px; margin-bottom: 16px; }
+  .welcome-grade-card { min-height: 82px; border-radius: 13px; padding: 9px 3px; }
+  .grade-card-title { font-size: 10px; gap: 5px; }
+  .grade-number { width: 32px; height: 32px; border-radius: 11px; font-size: 23px; }
+  .grade-check { top: -6px; right: -1px; }
+  .selected-grade-detail { min-height: 98px; padding: 12px; margin-bottom: 22px; }
+  .selected-grade-detail p { font-size: 12px; }
+  .journey-heading h2 { font-size: 18px; }
+  .welcome-zones-grid { grid-template-columns: 1fr; gap: 16px; }
+  .welcome-zone-item { position: relative; padding-left: 58px; min-height: 48px; }
+  .zone-illustration { position: absolute; top: 0; left: 0; }
+  .welcome-zone-item p { font-size: 11px; margin-top: 3px; }
+  .welcome-footer { flex-shrink: 0; padding: 12px 14px 18px; margin: 0; z-index: 1; }
+  .welcome-footer-note { font-size: 10px; margin-bottom: 8px; }
+  .welcome-start-btn { font-size: 11px; gap: 6px; padding: 12px 8px; min-height: 50px; }
+  .welcome-start-btn svg { width: 17px; flex-shrink: 0; }
+  .top-hud { top: max(8px,env(safe-area-inset-top)); left: 8px; right: 8px; gap: 8px; }
   .brand-pill { max-width: 100%; width: 100%; padding: 9px 12px; gap: 8px; border-radius: 17px; }
-  .brand-emoji { font-size: 22px; padding: 2px 6px; }
-  .brand-title { font-size: 12px; }
-  .brand-sub { font-size: 10px; }
+  .brand-emoji { width: 34px; height: 34px; }
+  .brand-title { font-size: 13px; }
+  .brand-sub { font-size: 9px; }
   .grade-switch-group { display: grid; grid-template-columns: repeat(5,1fr); width: 100%; gap: 3px; }
-  .grade-chip-btn { font-size: 11px; }
+  .grade-chip-btn { font-size: 11px; min-height: 44px; }
   .hud-actions { width: 100%; gap: 6px; }
   .progress-pill-btn, .exam-pill-btn { flex: 1; justify-content: center; padding: 8px; font-size: 11px; }
   .help-circle-btn { flex-shrink: 0; }
-  .lesson-drawer { top: 192px; left: 8px; right: 8px; width: auto; max-height: calc(100dvh - 208px); }
+  .zone-pills { display: flex; position: static; transform: none; width: 100%; max-width: 100%; padding: 3px; border-radius: 14px; gap: 2px; }
+  .zone-pill-btn { display: inline-flex; flex: 1; padding: 4px; font-size: 9px; line-height: 1.5; justify-content: center; min-width: 0; }
+  .zone-pill-btn svg { display: none; }
+  .lesson-drawer { top: 250px; left: 8px; right: 8px; width: auto; max-height: calc(100dvh - 265px); }
   .hud-bottom-left { left: 8px; bottom: max(12px,env(safe-area-inset-bottom)); }
-  .minimap-box { transform-origin: bottom left; transform: scale(.8); }
-  .dpad-cluster { right: 10px; bottom: max(12px,env(safe-area-inset-bottom)); }
+  .minimap-box { width: 105px; height: 100px; padding: 4px; }
+  .minimap-box svg { display: block; width: 100%; height: 100%; }
+  .controls-mini-hint { max-width: 112px; font-size: 8px; padding: 6px; }
+  .dpad-cluster { right: 10px; bottom: max(16px,env(safe-area-inset-bottom)); }
   .dpad-btn { width: 44px; height: 44px; }
   .station-interact-pill { bottom: 170px; width: max-content; max-width: calc(100% - 24px); font-size: 12px; padding: 10px; border-width: 2px; }
   .kid-modal-header, .kid-modal-body { padding: 16px; }
@@ -129,12 +177,31 @@ h1, h2, h3, .brand-title, .grade-card-title { font-family: 'Be Vietnam Pro', 'Nu
   .modal-header-hero { gap: 10px; }
   .guide-card { padding: 20px; }
 }
-@media (max-height: 600px) and (min-width: 761px) {
-  .welcome-intro { padding: 20px; }
-  .welcome-hero-row { margin: 14px 0; gap: 12px; }
-  .welcome-hero-row .welcome-bibi-img { width: 70px; height: 70px; }
-  .welcome-speech-bubble { font-size: 11px; padding: 10px; }
-  .storybook-welcome h1 { font-size: 25px; margin-bottom: 12px; }
+@media (max-height: 600px) {
+  .welcome-intro { padding: 16px; }
+  .storybook-welcome h1 { font-size: 27px; margin-top: 16px; }
+  .mascot-stage { min-height: 75px; }
+  .mascot-stage .welcome-bibi-img { width: 120px; height: 120px; }
+  .mascot-stage::before { width: 100px; height: 100px; }
+  .mascot-orbit, .mascot-spark, .mascot-hello, .welcome-adventure { display: none; }
+  .welcome-body { padding-top: 18px; }
+  .welcome-footer { padding-block: 10px 16px; }
+  .welcome-footer-note { display: none; }
+}
+@media (max-height: 600px) and (max-width: 760px) {
+  .welcome-intro { min-height: 112px; }
+  .storybook-welcome h1 { font-size: 22px; margin-top: 8px; }
+  .storybook-welcome .welcome-lead { display: none; }
+  .mascot-stage { width: 95px; height: 105px; }
+}
+@media (max-height: 500px) and (min-width: 761px) {
+  .brand-pill { max-width: 100%; padding: 6px 10px; }
+  .brand-sub { display: none; }
+  .brand-emoji { width: 30px; height: 30px; }
+  .grade-chip-btn { min-height: 44px; }
+  .hud-actions { position: fixed; top: 88px; right: 16px; }
+  .zone-pills { bottom: 18px; }
+  .lesson-drawer { top: 145px; max-height: calc(100dvh - 156px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

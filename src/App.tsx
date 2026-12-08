@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Award, Compass, HelpCircle, Map as MapIcon, Sparkles } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Award, Compass, HelpCircle, Map as MapIcon, Sparkles, ArrowRight, Check, Bot, Eye, MessageCircle, ShieldCheck } from 'lucide-react';
 import type { GradeConfig, GradeLevel, LessonStation, ThemeZone } from './data/curriculumTypes';
 import { GRADE_1_CONFIG } from './data/grade1Curriculum';
 import { GRADE_2_CONFIG } from './data/grade2Curriculum';
@@ -40,6 +40,22 @@ export function App() {
   const gradeConfig = GRADE_CONFIGS[activeGrade];
 
   const [showWelcome, setShowWelcome] = useState(true);
+  const welcomeRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!showWelcome) return;
+    const dialog = welcomeRef.current;
+    dialog?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
+    const keepFocus = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !dialog) return;
+      const buttons = Array.from(dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+      const first = buttons[0];
+      const last = buttons[buttons.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener('keydown', keepFocus);
+    return () => document.removeEventListener('keydown', keepFocus);
+  }, [showWelcome]);
   const [showGuide, setShowGuide] = useState(false);
   const [showLessonList, setShowLessonList] = useState(false);
   const [completedByGrade, setCompletedByGrade] = useState<Record<GradeLevel, Set<string>>>(() => ({
@@ -146,11 +162,11 @@ export function App() {
       />
 
       {/* Top Navigation HUD */}
-      <header className="top-hud">
+      <header className="top-hud" inert={modalOpen}>
         <div className="brand-pill">
-          <span className="brand-emoji">🤖</span>
+          <span className="brand-emoji"><Bot size={24} aria-hidden="true" /></span>
           <div>
-            <div className="brand-title">HỌC VIỆN AI NHÍ 3D</div>
+            <div className="brand-title">Học Viện AI Nhí 3D</div>
             <div className="brand-sub">{gradeConfig.label} · Bộ GD&ĐT (QĐ 2422)</div>
           </div>
           <div className="grade-switch-group" role="group" aria-label="Chọn khối lớp">
@@ -190,9 +206,9 @@ export function App() {
             onClick={() => setShowLessonList((v) => !v)}
             title={`Xem danh sách 12 bài học ${gradeConfig.label}`}
           >
-            <MapIcon size={17} />
+            <MapIcon size={17} aria-hidden="true" />
             <span>
-              ⭐ {completedIds.size}/{gradeConfig.stations.length} Bài
+              {completedIds.size}/{gradeConfig.stations.length} Bài
             </span>
           </button>
 
@@ -279,24 +295,22 @@ export function App() {
       {/* Welcome Screen */}
       {showWelcome && (
         <div className="modal-backdrop">
-          <div className="welcome-card storybook-welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+          <div className="welcome-card storybook-welcome" ref={welcomeRef} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
             <div className="welcome-intro">
-              <span className="academy-eyebrow">KHÁM PHÁ • HỌC HỎI • SÁNG TẠO</span>
-              <div className="welcome-hero-row">
-                <img
-                  src="assets/bibi-mascot.jpg"
-                  alt="Bạn nhỏ Tít"
-                  className="welcome-bibi-img"
-                />
-                <div className="welcome-speech-bubble">
-                  Chào bạn nhỏ! Cùng <strong>Tít</strong> dạo chơi khu học viện 3D, gặp 12 bạn Rô-bốt đáng yêu và nhận Giấy Chứng Nhận nhé!
-                </div>
+              <div className="welcome-brand"><Bot size={23} aria-hidden="true" /> Học Viện AI Nhí 3D</div>
+              <h1 id="welcome-title">Thế giới AI,<br />chờ em khám phá!</h1>
+              <p className="welcome-lead">Một chuyến phiêu lưu nhỏ.<br />Muôn điều mới cùng Tít.</p>
+              <div className="mascot-stage">
+                <span className="mascot-orbit" aria-hidden="true" />
+                <span className="mascot-spark spark-one" aria-hidden="true">✦</span>
+                <span className="mascot-spark spark-two" aria-hidden="true">✧</span>
+                <img src="assets/tit-explorer.webp" alt="Tít, bạn rô-bốt đồng hành của em" className="welcome-bibi-img" />
+                <span className="mascot-hello">Xin chào! Mình là Tít.</span>
               </div>
-              <h1 id="welcome-title">Học Viện<br /> AI Nhí <span>3D</span></h1>
-              <div className="welcome-adventure"><span>🤖 12 bạn Rô-bốt</span><span>🏆 Giấy chứng nhận</span></div>
+              <div className="welcome-adventure"><span><Bot size={18} aria-hidden="true" />12 bạn rô-bốt</span><span><Award size={18} aria-hidden="true" />Giấy chứng nhận</span></div>
             </div>
             <div className="welcome-body">
-              <div className="welcome-section-heading"><span className="step-number">01</span><h2>Chọn lớp của em</h2></div>
+              <div className="welcome-section-heading"><h2>Em đang học lớp mấy?</h2><p>Chọn lớp để bắt đầu hành trình của riêng em.</p></div>
 
               {/* Grade Picker */}
               <div className="welcome-grade-picker" role="group" aria-label="Chọn khối lớp">
@@ -314,32 +328,29 @@ export function App() {
                         handleSelectGrade(g);
                       }}
                     >
-                      <div className="grade-card-title"><span className="grade-number" aria-hidden="true">{g}</span>{cfg.label}<span className="grade-check" aria-hidden="true">{isSelected ? '✓' : '↗'}</span></div>
-                      <div className="grade-card-sub">{cfg.subtitle}</div>
+                      <span className="grade-card-title"><span className="grade-number" aria-hidden="true">{g}</span><span>{cfg.label}</span><span className="grade-check" aria-hidden="true">{isSelected && <Check size={14} />}</span></span>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="welcome-section-heading"><span className="step-number">02</span><h2>Hành trình đang chờ em</h2></div>
+              <div className="selected-grade-detail" aria-live="polite"><span className="selected-grade-label">Hành trình {gradeConfig.label}</span><p>{gradeConfig.subtitle}</p></div>
+              <div className="welcome-section-heading journey-heading"><h2>Ba khu vườn kiến thức</h2><p>Gặp gỡ, thử sức và học thêm điều mới mỗi ngày.</p></div>
               <div className="welcome-zones-grid">
-                {gradeConfig.zones.map((z) => (
+                {gradeConfig.zones.map((z, i) => (
                   <div
                     key={z.id}
                     className="welcome-zone-item"
-                    style={{
-                      borderTop: `4px solid ${z.colorHex}`,
-                      backgroundColor: `${z.accentHex}18`
-                    }}
+                    data-zone={i + 1}
                   >
-                    <strong style={{ color: z.colorHex }}>{z.shortTitle}</strong>
+                    <span className="zone-illustration" aria-hidden="true">{i === 0 ? <Eye size={23} /> : i === 1 ? <MessageCircle size={23} /> : <ShieldCheck size={23} />}</span><strong>{z.shortTitle}</strong>
                     <p>{z.description}</p>
                   </div>
                 ))}
               </div>
 
             </div>
-            <div className="welcome-footer">
+            <div className="welcome-footer"><span className="welcome-footer-note"><Sparkles size={16} aria-hidden="true" /> Sẵn sàng cho một điều mới?</span>
               <button
                 type="button"
                 className="success-kid-btn welcome-start-btn"
@@ -348,9 +359,9 @@ export function App() {
                   setShowWelcome(false);
                 }}
               >
-                <Sparkles size={22} />
+                <Compass size={22} aria-hidden="true" />
                 <span>Bắt đầu khám phá {gradeConfig.label} ngay!</span>
-                <span aria-hidden="true">→</span>
+                <ArrowRight size={20} aria-hidden="true" />
               </button>
             </div>
           </div>

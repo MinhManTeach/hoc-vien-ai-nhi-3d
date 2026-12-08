@@ -74,7 +74,7 @@ export function makePlazaTileTexture(
   ctx.fillRect(0, 0, 512, 512);
 
   ctx.strokeStyle = gridHex;
-  ctx.lineWidth = 4;
+  ctx.lineWidth = 2;
   for (let i = 0; i <= 512; i += 128) {
     ctx.beginPath();
     ctx.moveTo(i, 0);
@@ -89,7 +89,7 @@ export function makePlazaTileTexture(
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(24, 24);
+  tex.repeat.set(14, 14);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

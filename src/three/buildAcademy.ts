@@ -248,7 +248,7 @@ function addArchway(
   }
 
   const signTex = makeSignTexture(title, subtitle, '#fffdf5', colorHex, '#0f172a');
-  const signMat = new THREE.MeshBasicMaterial({ map: signTex, transparent: true });
+  const signMat = new THREE.MeshBasicMaterial({ map: signTex, transparent: true, toneMapped: false });
   const signFront = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 1.65), signMat);
   signFront.position.set(0, 4.55, 0.14);
   arch.add(signFront);
@@ -380,15 +380,15 @@ export function buildAcademyWorld(
   const bushTex = loadCutoutTexture('assets/cute-bush.jpg');
 
   // Sunny pastel sky background
-  scene.background = new THREE.Color(0x93c5fd);
-  scene.fog = new THREE.Fog(0xdbeafe, 48, 98);
+  scene.background = new THREE.Color(0xc1e4f5);
+  scene.fog = new THREE.Fog(0xdceefa, 42, 100);
 
   // Bright cheerful lighting
-  const hemiLight = new THREE.HemisphereLight(0xffffff, 0x86efac, 1.2);
+  const hemiLight = new THREE.HemisphereLight(0xeaf5ff, 0xb2bfa3, 1.5);
   scene.add(hemiLight);
 
-  const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.3);
-  sunLight.position.set(22, 36, 18);
+  const sunLight = new THREE.DirectionalLight(0xfff1d6, 2.1);
+  sunLight.position.set(-18, 30, 14);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(2048, 2048);
   sunLight.shadow.camera.near = 5;
@@ -398,6 +398,8 @@ export function buildAcademyWorld(
   sunLight.shadow.camera.right = d;
   sunLight.shadow.camera.top = d;
   sunLight.shadow.camera.bottom = -d;
+  sunLight.shadow.normalBias = 0.035;
+  sunLight.shadow.bias = -0.0001;
   scene.add(sunLight);
 
   // Soft cheerful textured meadow grass
@@ -411,7 +413,7 @@ export function buildAcademyWorld(
   scene.add(grass);
 
   // Central Plaza & Golden Border Ring
-  const tileTex = makePlazaTileTexture('#fffbeb', '#fde68a');
+  const tileTex = makePlazaTileTexture('#f3f5ed', '#dce5df');
   const plaza = new THREE.Mesh(
     new THREE.CircleGeometry(10.5, 48),
     new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.78 })
