@@ -1,0 +1,520 @@
+[
+  {
+    "path": "public/models/robots/bai-1.glb",
+    "bytes": 97500,
+    "triangles": 9316,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/bai-10.glb",
+    "bytes": 117112,
+    "triangles": 11340,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/bai-11.glb",
+    "bytes": 87772,
+    "triangles": 8356,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/bai-12.glb",
+    "bytes": 95036,
+    "triangles": 8644,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/bai-2.glb",
+    "bytes": 114776,
+    "triangles": 11036,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/bai-3.glb",
+    "bytes": 95716,
+    "triangles": 9360,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/bai-4.glb",
+    "bytes": 112752,
+    "triangles": 11060,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/bai-5.glb",
+    "bytes": 99700,
+    "triangles": 9392,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/bai-6.glb",
+    "bytes": 79636,
+    "triangles": 7152,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/bai-7.glb",
+    "bytes": 88856,
+    "triangles": 8168,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/bai-8.glb",
+    "bytes": 76704,
+    "triangles": 6704,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/bai-9.glb",
+    "bytes": 66716,
+    "triangles": 5540,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-1.glb",
+    "bytes": 92300,
+    "triangles": 8976,
+    "meshes": 7,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-10.glb",
+    "bytes": 91424,
+    "triangles": 8216,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-11.glb",
+    "bytes": 96656,
+    "triangles": 9188,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-12.glb",
+    "bytes": 106668,
+    "triangles": 10540,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-2.glb",
+    "bytes": 63184,
+    "triangles": 5012,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-3.glb",
+    "bytes": 125656,
+    "triangles": 12112,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-4.glb",
+    "bytes": 86624,
+    "triangles": 8052,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-5.glb",
+    "bytes": 86012,
+    "triangles": 8132,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-6.glb",
+    "bytes": 75776,
+    "triangles": 6680,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-7.glb",
+    "bytes": 121528,
+    "triangles": 11916,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-8.glb",
+    "bytes": 77320,
+    "triangles": 6460,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g2-bai-9.glb",
+    "bytes": 84304,
+    "triangles": 7668,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-1.glb",
+    "bytes": 67288,
+    "triangles": 5576,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-10.glb",
+    "bytes": 84488,
+    "triangles": 7836,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-11.glb",
+    "bytes": 75040,
+    "triangles": 6644,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-12.glb",
+    "bytes": 109840,
+    "triangles": 10752,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-2.glb",
+    "bytes": 121592,
+    "triangles": 11548,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-3.glb",
+    "bytes": 90972,
+    "triangles": 9108,
+    "meshes": 7,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-4.glb",
+    "bytes": 89596,
+    "triangles": 8412,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-5.glb",
+    "bytes": 84344,
+    "triangles": 7580,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-6.glb",
+    "bytes": 75328,
+    "triangles": 6604,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-7.glb",
+    "bytes": 112284,
+    "triangles": 10752,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-8.glb",
+    "bytes": 89744,
+    "triangles": 8696,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g3-bai-9.glb",
+    "bytes": 90676,
+    "triangles": 8080,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-1.glb",
+    "bytes": 85652,
+    "triangles": 7764,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-10.glb",
+    "bytes": 125020,
+    "triangles": 12076,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-11.glb",
+    "bytes": 97980,
+    "triangles": 9196,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-12.glb",
+    "bytes": 92016,
+    "triangles": 8432,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-2.glb",
+    "bytes": 92300,
+    "triangles": 8976,
+    "meshes": 7,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-3.glb",
+    "bytes": 112424,
+    "triangles": 10788,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-4.glb",
+    "bytes": 83128,
+    "triangles": 7444,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-5.glb",
+    "bytes": 79612,
+    "triangles": 7160,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-6.glb",
+    "bytes": 75756,
+    "triangles": 6804,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-7.glb",
+    "bytes": 66380,
+    "triangles": 5488,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-8.glb",
+    "bytes": 107112,
+    "triangles": 10452,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g4-bai-9.glb",
+    "bytes": 89900,
+    "triangles": 8324,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-1.glb",
+    "bytes": 83992,
+    "triangles": 7820,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-10.glb",
+    "bytes": 121788,
+    "triangles": 11636,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-11.glb",
+    "bytes": 86460,
+    "triangles": 7852,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-12.glb",
+    "bytes": 94264,
+    "triangles": 8468,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-2.glb",
+    "bytes": 87508,
+    "triangles": 8312,
+    "meshes": 7,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-3.glb",
+    "bytes": 80388,
+    "triangles": 7016,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-4.glb",
+    "bytes": 86020,
+    "triangles": 7840,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-5.glb",
+    "bytes": 81168,
+    "triangles": 7288,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-6.glb",
+    "bytes": 89596,
+    "triangles": 8412,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-7.glb",
+    "bytes": 115856,
+    "triangles": 11420,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-8.glb",
+    "bytes": 70860,
+    "triangles": 5960,
+    "meshes": 9,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/robots/g5-bai-9.glb",
+    "bytes": 117264,
+    "triangles": 11548,
+    "meshes": 8,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/gates/zone-1.glb",
+    "bytes": 157452,
+    "triangles": 18740,
+    "meshes": 6,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/gates/zone-2.glb",
+    "bytes": 124684,
+    "triangles": 13748,
+    "meshes": 6,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/gates/zone-3.glb",
+    "bytes": 98680,
+    "triangles": 10524,
+    "meshes": 5,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/nature/bush.glb",
+    "bytes": 3624,
+    "triangles": 44,
+    "meshes": 1,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/nature/cloud.glb",
+    "bytes": 21772,
+    "triangles": 2880,
+    "meshes": 1,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/nature/fence.glb",
+    "bytes": 7664,
+    "triangles": 332,
+    "meshes": 1,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/nature/flower-purple.glb",
+    "bytes": 10684,
+    "triangles": 65,
+    "meshes": 1,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/nature/flower-yellow.glb",
+    "bytes": 10508,
+    "triangles": 65,
+    "meshes": 1,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/nature/rock.glb",
+    "bytes": 11760,
+    "triangles": 500,
+    "meshes": 1,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/nature/tree-pine.glb",
+    "bytes": 13772,
+    "triangles": 598,
+    "meshes": 1,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/nature/tree-pink.glb",
+    "bytes": 13252,
+    "triangles": 882,
+    "meshes": 1,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/nature/tree-round.glb",
+    "bytes": 17120,
+    "triangles": 882,
+    "meshes": 1,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/nature/tree-tall.glb",
+    "bytes": 55272,
+    "triangles": 3052,
+    "meshes": 1,
+    "hasAO": false
+  },
+  {
+    "path": "public/models/mascot/tit.glb",
+    "bytes": 88652,
+    "triangles": 8240,
+    "meshes": 8,
+    "hasAO": false
+  }
+]

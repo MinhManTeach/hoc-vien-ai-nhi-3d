@@ -1,0 +1,52 @@
+prune: Removed types... Accessor (6)
+prune: Removed types... Accessor (24)
+prune: Removed types... Accessor (18)
+zone-1.glb 156392 18716
+prune: Removed types... Accessor (6)
+prune: Removed types... Accessor (24)
+prune: Removed types... Accessor (18)
+zone-2.glb 124092 13688
+prune: Removed types... Accessor (5)
+prune: Removed types... Accessor (20)
+prune: Removed types... Accessor (15)
+zone-3.glb 98144 10512
+prune: Removed types... Accessor (1)
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (3)
+bush.glb 3624 44
+prune: Removed types... Node (1)
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (3)
+cloud.glb 21772 2880
+prune: Removed types... Accessor (1)
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (3)
+fence.glb 7664 332
+prune: Removed types... Accessor (3)
+prune: Removed types... Accessor (12)
+prune: Removed types... Accessor (9)
+flower-purple.glb 10912 366
+prune: Removed types... Accessor (3)
+prune: Removed types... Accessor (12)
+prune: Removed types... Accessor (9)
+flower-yellow.glb 10744 366
+prune: Removed types... Accessor (2)
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (6)
+rock.glb 11760 500
+prune: Removed types... Accessor (2)
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (6)
+tree-pine.glb 13772 598
+prune: Removed types... Accessor (1)
+prune: Removed types... Accessor (4)
+prune: Removed types... Accessor (3)
+tree-pink.glb 13252 882
+prune: Removed types... Accessor (2)
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (6)
+tree-round.glb 17120 882
+prune: Removed types... Accessor (3)
+prune: Removed types... Accessor (12)
+prune: Removed types... Accessor (9)
+tree-tall.glb 55272 3054

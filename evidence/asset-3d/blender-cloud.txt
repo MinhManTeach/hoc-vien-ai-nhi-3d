@@ -1,0 +1,16 @@
+20:32:49 | INFO: Data are loaded, start creating Blender stuff
+20:32:49 | INFO: Blender create Mesh node Cloud2
+20:32:49 | INFO: glTF import finished in 0.01s
+/Users/daongan/.openmausbot/task-workspaces/995bc783-bd38-4123-bba1-b43286b6faf8/0974f1af-5901-4375-99b5-79ec544fdbfd/academy/scripts/blender/build_environment.py:85: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+20:32:49 | INFO: Starting glTF 2.0 export
+20:32:49 | INFO: Extracting primitive: Cloud2
+20:32:49 | INFO: Primitives created: 1
+20:32:49 | INFO: Finished glTF 2.0 export in 0.007854223251342773 s
+
+CLOUD_DONE
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

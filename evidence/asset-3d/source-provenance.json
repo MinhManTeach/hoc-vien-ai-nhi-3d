@@ -1,0 +1,105 @@
+{
+  "checkedOn": "2026-12-08",
+  "sources": [
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/tree_default.obj",
+      "bytes": 10300,
+      "sha256": "91930782c592eb66031cca39704370f833e08f4c062b2a50a901e06ad9498e9a"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/tree_default.mtl",
+      "bytes": 147,
+      "sha256": "2f754b719f8d7902d7940fe5f5216fe24cfaf0f021ce3533cace85cee7d0ce44"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/tree_detailed.obj",
+      "bytes": 42001,
+      "sha256": "0a67913edf811aabb1c2f54b671c0626eb7c17e6818536484f34d4444030a9c7"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/tree_detailed.mtl",
+      "bytes": 179,
+      "sha256": "4037993d8d84f1c7528962076bcf796ba368801622874a2bf2960e70d8b8fc99"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/tree_pineTallA.obj",
+      "bytes": 7471,
+      "sha256": "ed5ea05290032e9afa355203b4ebe44bf81a85fa5aedbb42c2d26a970a7af001"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/tree_pineTallA.mtl",
+      "bytes": 144,
+      "sha256": "933a40d74e752aa7baf489cd76a1ca36c7fffe95f2c16410772c715c4e102ec6"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/tree_default_fall.obj",
+      "bytes": 15116,
+      "sha256": "f65760b882495e44da9284aa15029741d2e095db3a11bed734ee73da2c622c01"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/tree_default_fall.mtl",
+      "bytes": 129,
+      "sha256": "e9f04c9fb73bda2801bc0d5063a57cf4e9c73f35ff6b2c7083a7b5f700868724"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/plant_bush.obj",
+      "bytes": 2670,
+      "sha256": "23e2015330dc397c4ebf799902560e7bb10016482f0d73cbd29d9d4d4b160f1b"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/plant_bush.mtl",
+      "bytes": 88,
+      "sha256": "b186368ad09ddb6673f90f63c45ecac3f793b36fe14f96bd62e6d44922e7e874"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/flower_purpleC.obj",
+      "bytes": 6700,
+      "sha256": "4ae6b779ffeb358954602c42a4bf7617cff3b5d6687df7c912f98afacc0d1e5e"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/flower_purpleC.mtl",
+      "bytes": 167,
+      "sha256": "9eb9cff137b2b6fececef78a573f2a5633166a12c24bf321e39f770e825b5424"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/flower_yellowC.obj",
+      "bytes": 6697,
+      "sha256": "80fdbd5325a6d44dbde043ce69497816debb205f680383e24bf3f2f651f3a02d"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/flower_yellowC.mtl",
+      "bytes": 175,
+      "sha256": "d7fde2b529fdbc4098dcca21a67756cb39c808fe5ada52c69a3f94ef6cc252cf"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/rock_largeA.obj",
+      "bytes": 8204,
+      "sha256": "60e4896f0bb0077ce820aa842e48a4f50d089a0d39e38d56cbf1bd7286882136"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/rock_largeA.mtl",
+      "bytes": 137,
+      "sha256": "b1f406513a297dd69c38653fd9b9de390123ff45242be9bf204f775d9e88c98c"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/fence_simpleHigh.obj",
+      "bytes": 2644,
+      "sha256": "d8a4819cff5c7406b968e0fbb84803b64db7399a8c1814327d4d1e6a48360508"
+    },
+    {
+      "path": "source-assets/kenney/nature/Models/OBJ format/fence_simpleHigh.mtl",
+      "bytes": 80,
+      "sha256": "444294bb08fac575941d8b635f450a0a7b5a5027c2dbd6a75d10d4d79fc5fe95"
+    },
+    {
+      "path": "source-assets/kenney/nature/License.txt",
+      "bytes": 611,
+      "sha256": "cb96b75e3560ac78d7a53ce6f083f4cdb5c53faea6141b62d63458dcfe1e4b9d"
+    },
+    {
+      "path": "source-assets/kenney/cloud.glb",
+      "bytes": 27608,
+      "sha256": "08a8d12f1a55ac389db47fff76ec0a36fd66d66df71662d683335b1b2d3089ab"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import type { LessonStation, ThemeZone } from '../data/curriculumTypes';
 import { makeLessonBadgeTexture } from './textures';
-import { createLessonRobot } from './lessonRobots';
+import { robotSlot } from './glbAssets';
+import type { ModelSlot } from './modelLibrary';
 
 export interface StationVisualHandle {
   station: LessonStation;
@@ -10,6 +11,7 @@ export interface StationVisualHandle {
   modelGroup: THREE.Group;
   ringMesh: THREE.Mesh;
   badgeSprite: THREE.Sprite;
+  modelSlot: ModelSlot;
   setCompleted: (done: boolean) => void;
 }
 
@@ -79,7 +81,8 @@ export function createLessonStationVisual(
   footShadow.position.y = 0.01;
   modelGroup.add(footShadow);
 
-  const robot = createLessonRobot(station);
+  const modelSlot = robotSlot(station.id);
+  const robot = modelSlot.group;
   robot.scale.setScalar(.84);
   // Face the existing jump-to-lesson approach, even when the pedestal is rotated.
   robot.rotation.y = Math.atan2(station.position[0] > 0 ? -1.28 : 1.28, 3.2) - station.rotationY;
@@ -127,6 +130,7 @@ export function createLessonStationVisual(
     modelGroup,
     ringMesh,
     badgeSprite,
+    modelSlot,
     setCompleted
   };
 }

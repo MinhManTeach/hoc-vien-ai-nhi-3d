@@ -6,3 +6,36 @@ dist-ssr
 
 playwright-report/
 test-results/
+
+# Reproducible 3D source: retain only the CC0 files actually used.
+__pycache__/
+source-assets/raw-glb/
+source-assets/*.blend*
+source-assets/kenney/*.zip
+source-assets/kenney/*.html
+source-assets/kenney/*.br
+source-assets/kenney/platformer/
+source-assets/kenney/nature/*
+!source-assets/kenney/nature/License.txt
+!source-assets/kenney/nature/Models/
+source-assets/kenney/nature/Models/*
+!source-assets/kenney/nature/Models/OBJ format/
+source-assets/kenney/nature/Models/OBJ format/*
+!source-assets/kenney/nature/Models/OBJ format/tree_default.obj
+!source-assets/kenney/nature/Models/OBJ format/tree_default.mtl
+!source-assets/kenney/nature/Models/OBJ format/tree_detailed.obj
+!source-assets/kenney/nature/Models/OBJ format/tree_detailed.mtl
+!source-assets/kenney/nature/Models/OBJ format/tree_pineTallA.obj
+!source-assets/kenney/nature/Models/OBJ format/tree_pineTallA.mtl
+!source-assets/kenney/nature/Models/OBJ format/tree_default_fall.obj
+!source-assets/kenney/nature/Models/OBJ format/tree_default_fall.mtl
+!source-assets/kenney/nature/Models/OBJ format/plant_bush.obj
+!source-assets/kenney/nature/Models/OBJ format/plant_bush.mtl
+!source-assets/kenney/nature/Models/OBJ format/flower_purpleC.obj
+!source-assets/kenney/nature/Models/OBJ format/flower_purpleC.mtl
+!source-assets/kenney/nature/Models/OBJ format/flower_yellowC.obj
+!source-assets/kenney/nature/Models/OBJ format/flower_yellowC.mtl
+!source-assets/kenney/nature/Models/OBJ format/rock_largeA.obj
+!source-assets/kenney/nature/Models/OBJ format/rock_largeA.mtl
+!source-assets/kenney/nature/Models/OBJ format/fence_simpleHigh.obj
+!source-assets/kenney/nature/Models/OBJ format/fence_simpleHigh.mtl

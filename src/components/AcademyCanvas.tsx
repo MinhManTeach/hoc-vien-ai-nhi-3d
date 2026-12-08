@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import type { GradeConfig, LessonStation } from '../data/curriculumTypes';
 import { buildAcademyWorld, type AcademyWorld } from '../three/buildAcademy';
 
@@ -99,11 +100,15 @@ export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
 
     const world = buildAcademyWorld(scene, completedIds, gradeConfig);
     worldRef.current = world;
+    const pmrem=new THREE.PMREMGenerator(renderer);const room=new RoomEnvironment();
+    const environment=pmrem.fromScene(room,.05).texture;scene.environment=environment;scene.environmentIntensity=.4;room.dispose();pmrem.dispose();
+    world.updateModels(playerRef.current.x,playerRef.current.z);
 
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
@@ -249,6 +254,9 @@ export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
       return false;
     };
 
+    let lastShadow=0;
+    let lastRender=-Infinity;
+    let lastModelSync=0;
     let rafId = 0;
     let lastTime = performance.now();
     let lastHudSync = 0;
@@ -353,7 +361,20 @@ export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
         }
       }
 
-      renderer.render(scene, camera);
+      world.updateModels(playerRef.current.x,playerRef.current.z);
+      if(now-lastModelSync>500){
+        lastModelSync=now;
+        container.dataset.readyModels=String(world.modelSlots.filter(s=>s.state==='ready').length);
+        container.dataset.readyRobots=String([...world.stationHandles.values()].filter(h=>h.modelSlot.state==='ready').length);
+        container.dataset.failedModels=String(world.modelSlots.filter(s=>s.state==='error').length);
+      }
+      // Dialogs pause play; avoid spending GPU time on an obscured background.
+      // During play render every frame, refreshing subtle bobbing shadows at 8 Hz.
+      if(!modalOpenRef.current||now-lastRender>200){
+        if(now-lastShadow>120){renderer.shadowMap.needsUpdate=true;lastShadow=now;}
+        renderer.render(scene, camera);lastRender=now;
+      }
+      if(!performance.getEntriesByName('academy-first-frame').length)performance.mark('academy-first-frame');
     };
 
     rafId = requestAnimationFrame(animate);
@@ -367,7 +388,7 @@ export const AcademyCanvas: React.FC<AcademyCanvasProps> = ({
       window.removeEventListener('keyup', handleKeyUp);
       window.removeEventListener('blur', handleBlur);
       window.removeEventListener('resize', handleResize);
-      renderer.dispose();
+      world.dispose();environment.dispose();renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }

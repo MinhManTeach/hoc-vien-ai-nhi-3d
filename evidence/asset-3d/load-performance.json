@@ -1,0 +1,127 @@
+{
+  "environment": "Browser Chromium; final production preview on 127.0.0.1:4173; one navigation; normal browser cache/revalidation; no network throttling; not a mobile device",
+  "first3DFrameMs": 515.8999999910593,
+  "lastModelResponseMs": 577.1999999880791,
+  "measuredAt": "2026-12-08T13:47:30.171Z",
+  "modelRequests": 16,
+  "modelTransferBytes": 854308,
+  "navigation": {
+    "domContentLoadedMs": 85.5,
+    "loadEventMs": 85.59999999403954,
+    "responseMs": 2.699999988079071
+  },
+  "paint": [
+    {
+      "ms": 32,
+      "name": "first-paint"
+    },
+    {
+      "ms": 532,
+      "name": "first-contentful-paint"
+    }
+  ],
+  "readyState": {
+    "failedModels": "0",
+    "readyModels": "173",
+    "readyRobots": "2"
+  },
+  "resources": [
+    {
+      "durationMs": 29.900000005960464,
+      "file": "zone-1.glb",
+      "responseEndMs": 395.5,
+      "transferBytes": 157752
+    },
+    {
+      "durationMs": 29,
+      "file": "zone-2.glb",
+      "responseEndMs": 394.699999988079,
+      "transferBytes": 124984
+    },
+    {
+      "durationMs": 41.5,
+      "file": "zone-3.glb",
+      "responseEndMs": 407.199999988079,
+      "transferBytes": 98980
+    },
+    {
+      "durationMs": 11,
+      "file": "tit.glb",
+      "responseEndMs": 558.5999999940395,
+      "transferBytes": 88952
+    },
+    {
+      "durationMs": 9.400000005960464,
+      "file": "cloud.glb",
+      "responseEndMs": 558.5,
+      "transferBytes": 22072
+    },
+    {
+      "durationMs": 9.399999991059303,
+      "file": "tree-round.glb",
+      "responseEndMs": 559.3999999910593,
+      "transferBytes": 17420
+    },
+    {
+      "durationMs": 2.300000011920929,
+      "file": "tree-pink.glb",
+      "responseEndMs": 562,
+      "transferBytes": 13552
+    },
+    {
+      "durationMs": 2.700000002980232,
+      "file": "tree-tall.glb",
+      "responseEndMs": 564.2999999970198,
+      "transferBytes": 55572
+    },
+    {
+      "durationMs": 2.5999999940395355,
+      "file": "tree-pine.glb",
+      "responseEndMs": 564.6999999880791,
+      "transferBytes": 14072
+    },
+    {
+      "durationMs": 2.200000002980232,
+      "file": "bush.glb",
+      "responseEndMs": 564.8999999910593,
+      "transferBytes": 3924
+    },
+    {
+      "durationMs": 2.8999999910593033,
+      "file": "flower-yellow.glb",
+      "responseEndMs": 568.3999999910593,
+      "transferBytes": 10808
+    },
+    {
+      "durationMs": 2.5,
+      "file": "flower-purple.glb",
+      "responseEndMs": 568.5,
+      "transferBytes": 10984
+    },
+    {
+      "durationMs": 2.299999997019768,
+      "file": "rock.glb",
+      "responseEndMs": 568.6999999880791,
+      "transferBytes": 12060
+    },
+    {
+      "durationMs": 3.900000005960465,
+      "file": "fence.glb",
+      "responseEndMs": 573.0999999940395,
+      "transferBytes": 7964
+    },
+    {
+      "durationMs": 6.5999999940395355,
+      "file": "bai-1.glb",
+      "responseEndMs": 577.1999999880791,
+      "transferBytes": 97800
+    },
+    {
+      "durationMs": 4.899999991059303,
+      "file": "bai-10.glb",
+      "responseEndMs": 577.1999999880791,
+      "transferBytes": 117412
+    }
+  ],
+  "url": "http://127.0.0.1:4173/?measure=asset-3d-final"
+}

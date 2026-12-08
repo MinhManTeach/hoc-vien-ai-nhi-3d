@@ -1,0 +1,51 @@
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+20:45:11 | INFO: Starting glTF 2.0 export
+20:45:11 | INFO: Extracting primitive: Cube.001
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Extracting primitive: Sphere.011
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Extracting primitive: Cube
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Extracting primitive: Sphere.010
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Extracting primitive: Sphere.004
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Extracting primitive: Sphere
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Finished glTF 2.0 export in 0.024012088775634766 s
+
+GATE_DONE 0 575160
+20:45:11 | INFO: Starting glTF 2.0 export
+20:45:11 | INFO: Extracting primitive: Signal mast
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Extracting primitive: Cube.001
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Extracting primitive: Sphere.016
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Extracting primitive: Cube
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Extracting primitive: Sphere.004
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Extracting primitive: Sphere
+20:45:11 | INFO: Primitives created: 1
+20:45:11 | INFO: Finished glTF 2.0 export in 0.02065300941467285 s
+
+GATE_DONE 1 432676
+20:45:12 | INFO: Starting glTF 2.0 export
+20:45:12 | INFO: Extracting primitive: Sphere.010
+20:45:12 | INFO: Primitives created: 1
+20:45:12 | INFO: Extracting primitive: Cube.001
+20:45:12 | INFO: Primitives created: 1
+20:45:12 | INFO: Extracting primitive: Cube
+20:45:12 | INFO: Primitives created: 1
+20:45:12 | INFO: Extracting primitive: Sphere.004
+20:45:12 | INFO: Primitives created: 1
+20:45:12 | INFO: Extracting primitive: Sphere
+20:45:12 | INFO: Primitives created: 1
+20:45:12 | INFO: Finished glTF 2.0 export in 0.01573014259338379 s
+
+GATE_DONE 2 330456
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

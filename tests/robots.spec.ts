@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-const manifest = JSON.parse(readFileSync(new URL('../evidence/asset-codex/portrait-manifest.json', import.meta.url), 'utf8')) as {id:string;sha256:string}[];
+const manifest = JSON.parse(readFileSync(new URL('../evidence/asset-3d/portrait-manifest.json', import.meta.url), 'utf8')) as {id:string;sha256:string}[];
 test('60 robot khác nhau tải được và gắn đúng từng bài của 5 lớp', async ({ page, request }) => {
  test.setTimeout(180_000);
  expect(manifest).toHaveLength(60);

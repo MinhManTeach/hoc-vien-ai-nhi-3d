@@ -1,0 +1,482 @@
+[
+  {
+    "id": "bai-1",
+    "grade": 1,
+    "lesson": 1,
+    "body": "box",
+    "tool": "gear",
+    "bytesRaw": 304360
+  },
+  {
+    "id": "bai-2",
+    "grade": 1,
+    "lesson": 2,
+    "body": "tank",
+    "tool": "bulb",
+    "bytesRaw": 362524
+  },
+  {
+    "id": "bai-3",
+    "grade": 1,
+    "lesson": 3,
+    "body": "owl",
+    "tool": "camera",
+    "bytesRaw": 299520
+  },
+  {
+    "id": "bai-4",
+    "grade": 1,
+    "lesson": 4,
+    "body": "bulb",
+    "tool": "microphone",
+    "bytesRaw": 356348
+  },
+  {
+    "id": "bai-5",
+    "grade": 1,
+    "lesson": 5,
+    "body": "bee",
+    "tool": "headphones",
+    "bytesRaw": 305352
+  },
+  {
+    "id": "bai-6",
+    "grade": 1,
+    "lesson": 6,
+    "body": "mono",
+    "tool": "key",
+    "bytesRaw": 235740
+  },
+  {
+    "id": "bai-7",
+    "grade": 1,
+    "lesson": 7,
+    "body": "sub",
+    "tool": "speaker",
+    "bytesRaw": 267504
+  },
+  {
+    "id": "bai-8",
+    "grade": 1,
+    "lesson": 8,
+    "body": "cat",
+    "tool": "chat",
+    "bytesRaw": 225120
+  },
+  {
+    "id": "bai-9",
+    "grade": 1,
+    "lesson": 9,
+    "body": "tv",
+    "tool": "script",
+    "bytesRaw": 189304
+  },
+  {
+    "id": "bai-10",
+    "grade": 1,
+    "lesson": 10,
+    "body": "spider",
+    "tool": "shield",
+    "bytesRaw": 365688
+  },
+  {
+    "id": "bai-11",
+    "grade": 1,
+    "lesson": 11,
+    "body": "egg",
+    "tool": "heart",
+    "bytesRaw": 271668
+  },
+  {
+    "id": "bai-12",
+    "grade": 1,
+    "lesson": 12,
+    "body": "dino",
+    "tool": "book",
+    "bytesRaw": 285084
+  },
+  {
+    "id": "g2-bai-1",
+    "grade": 2,
+    "lesson": 1,
+    "body": "owl",
+    "tool": "cards",
+    "bytesRaw": 286224
+  },
+  {
+    "id": "g2-bai-2",
+    "grade": 2,
+    "lesson": 2,
+    "body": "tv",
+    "tool": "shapes",
+    "bytesRaw": 173632
+  },
+  {
+    "id": "g2-bai-3",
+    "grade": 2,
+    "lesson": 3,
+    "body": "spider",
+    "tool": "stack",
+    "bytesRaw": 389984
+  },
+  {
+    "id": "g2-bai-4",
+    "grade": 2,
+    "lesson": 4,
+    "body": "sub",
+    "tool": "camera",
+    "bytesRaw": 263268
+  },
+  {
+    "id": "g2-bai-5",
+    "grade": 2,
+    "lesson": 5,
+    "body": "egg",
+    "tool": "sort",
+    "bytesRaw": 264832
+  },
+  {
+    "id": "g2-bai-6",
+    "grade": 2,
+    "lesson": 6,
+    "body": "mono",
+    "tool": "check",
+    "bytesRaw": 222192
+  },
+  {
+    "id": "g2-bai-7",
+    "grade": 2,
+    "lesson": 7,
+    "body": "tank",
+    "tool": "wrench",
+    "bytesRaw": 389460
+  },
+  {
+    "id": "g2-bai-8",
+    "grade": 2,
+    "lesson": 8,
+    "body": "cat",
+    "tool": "cat",
+    "bytesRaw": 218484
+  },
+  {
+    "id": "g2-bai-9",
+    "grade": 2,
+    "lesson": 9,
+    "body": "bee",
+    "tool": "recycle",
+    "bytesRaw": 253108
+  },
+  {
+    "id": "g2-bai-10",
+    "grade": 2,
+    "lesson": 10,
+    "body": "dino",
+    "tool": "lock",
+    "bytesRaw": 270904
+  },
+  {
+    "id": "g2-bai-11",
+    "grade": 2,
+    "lesson": 11,
+    "body": "box",
+    "tool": "balance",
+    "bytesRaw": 302708
+  },
+  {
+    "id": "g2-bai-12",
+    "grade": 2,
+    "lesson": 12,
+    "body": "bulb",
+    "tool": "clock",
+    "bytesRaw": 339120
+  },
+  {
+    "id": "g3-bai-1",
+    "grade": 3,
+    "lesson": 1,
+    "body": "tv",
+    "tool": "database",
+    "bytesRaw": 190760
+  },
+  {
+    "id": "g3-bai-2",
+    "grade": 3,
+    "lesson": 2,
+    "body": "spider",
+    "tool": "chip",
+    "bytesRaw": 373100
+  },
+  {
+    "id": "g3-bai-3",
+    "grade": 3,
+    "lesson": 3,
+    "body": "owl",
+    "tool": "radar",
+    "bytesRaw": 290168
+  },
+  {
+    "id": "g3-bai-4",
+    "grade": 3,
+    "lesson": 4,
+    "body": "box",
+    "tool": "chart",
+    "bytesRaw": 276596
+  },
+  {
+    "id": "g3-bai-5",
+    "grade": 3,
+    "lesson": 5,
+    "body": "bee",
+    "tool": "branch",
+    "bytesRaw": 251092
+  },
+  {
+    "id": "g3-bai-6",
+    "grade": 3,
+    "lesson": 6,
+    "body": "cat",
+    "tool": "magnifier",
+    "bytesRaw": 221448
+  },
+  {
+    "id": "g3-bai-7",
+    "grade": 3,
+    "lesson": 7,
+    "body": "tank",
+    "tool": "question",
+    "bytesRaw": 353036
+  },
+  {
+    "id": "g3-bai-8",
+    "grade": 3,
+    "lesson": 8,
+    "body": "egg",
+    "tool": "upload",
+    "bytesRaw": 281196
+  },
+  {
+    "id": "g3-bai-9",
+    "grade": 3,
+    "lesson": 9,
+    "body": "dino",
+    "tool": "code",
+    "bytesRaw": 267888
+  },
+  {
+    "id": "g3-bai-10",
+    "grade": 3,
+    "lesson": 10,
+    "body": "sub",
+    "tool": "target",
+    "bytesRaw": 256780
+  },
+  {
+    "id": "g3-bai-11",
+    "grade": 3,
+    "lesson": 11,
+    "body": "mono",
+    "tool": "shield",
+    "bytesRaw": 220696
+  },
+  {
+    "id": "g3-bai-12",
+    "grade": 3,
+    "lesson": 12,
+    "body": "bulb",
+    "tool": "link",
+    "bytesRaw": 343720
+  },
+  {
+    "id": "g4-bai-1",
+    "grade": 4,
+    "lesson": 1,
+    "body": "bee",
+    "tool": "globe",
+    "bytesRaw": 256600
+  },
+  {
+    "id": "g4-bai-2",
+    "grade": 4,
+    "lesson": 2,
+    "body": "owl",
+    "tool": "book",
+    "bytesRaw": 286224
+  },
+  {
+    "id": "g4-bai-3",
+    "grade": 4,
+    "lesson": 3,
+    "body": "tank",
+    "tool": "medical",
+    "bytesRaw": 354132
+  },
+  {
+    "id": "g4-bai-4",
+    "grade": 4,
+    "lesson": 4,
+    "body": "sub",
+    "tool": "rocket",
+    "bytesRaw": 247508
+  },
+  {
+    "id": "g4-bai-5",
+    "grade": 4,
+    "lesson": 5,
+    "body": "mono",
+    "tool": "clock",
+    "bytesRaw": 237712
+  },
+  {
+    "id": "g4-bai-6",
+    "grade": 4,
+    "lesson": 6,
+    "body": "cat",
+    "tool": "lock",
+    "bytesRaw": 226568
+  },
+  {
+    "id": "g4-bai-7",
+    "grade": 4,
+    "lesson": 7,
+    "body": "tv",
+    "tool": "school",
+    "bytesRaw": 188476
+  },
+  {
+    "id": "g4-bai-8",
+    "grade": 4,
+    "lesson": 8,
+    "body": "bulb",
+    "tool": "bulb",
+    "bytesRaw": 337076
+  },
+  {
+    "id": "g4-bai-9",
+    "grade": 4,
+    "lesson": 9,
+    "body": "box",
+    "tool": "chip",
+    "bytesRaw": 274956
+  },
+  {
+    "id": "g4-bai-10",
+    "grade": 4,
+    "lesson": 10,
+    "body": "spider",
+    "tool": "tag",
+    "bytesRaw": 388368
+  },
+  {
+    "id": "g4-bai-11",
+    "grade": 4,
+    "lesson": 11,
+    "body": "dino",
+    "tool": "wrench",
+    "bytesRaw": 300960
+  },
+  {
+    "id": "g4-bai-12",
+    "grade": 4,
+    "lesson": 12,
+    "body": "egg",
+    "tool": "podium",
+    "bytesRaw": 276728
+  },
+  {
+    "id": "g5-bai-1",
+    "grade": 5,
+    "lesson": 1,
+    "body": "egg",
+    "tool": "medical",
+    "bytesRaw": 254804
+  },
+  {
+    "id": "g5-bai-2",
+    "grade": 5,
+    "lesson": 2,
+    "body": "owl",
+    "tool": "magnifier",
+    "bytesRaw": 265588
+  },
+  {
+    "id": "g5-bai-3",
+    "grade": 5,
+    "lesson": 3,
+    "body": "cat",
+    "tool": "heart",
+    "bytesRaw": 234004
+  },
+  {
+    "id": "g5-bai-4",
+    "grade": 5,
+    "lesson": 4,
+    "body": "mono",
+    "tool": "balance",
+    "bytesRaw": 259768
+  },
+  {
+    "id": "g5-bai-5",
+    "grade": 5,
+    "lesson": 5,
+    "body": "sub",
+    "tool": "compass",
+    "bytesRaw": 240164
+  },
+  {
+    "id": "g5-bai-6",
+    "grade": 5,
+    "lesson": 6,
+    "body": "box",
+    "tool": "code",
+    "bytesRaw": 276596
+  },
+  {
+    "id": "g5-bai-7",
+    "grade": 5,
+    "lesson": 7,
+    "body": "bulb",
+    "tool": "speaker",
+    "bytesRaw": 366692
+  },
+  {
+    "id": "g5-bai-8",
+    "grade": 5,
+    "lesson": 8,
+    "body": "tv",
+    "tool": "camera",
+    "bytesRaw": 202680
+  },
+  {
+    "id": "g5-bai-9",
+    "grade": 5,
+    "lesson": 9,
+    "body": "tank",
+    "tool": "target",
+    "bytesRaw": 377652
+  },
+  {
+    "id": "g5-bai-10",
+    "grade": 5,
+    "lesson": 10,
+    "body": "spider",
+    "tool": "chart",
+    "bytesRaw": 374956
+  },
+  {
+    "id": "g5-bai-11",
+    "grade": 5,
+    "lesson": 11,
+    "body": "bee",
+    "tool": "link",
+    "bytesRaw": 257652
+  },
+  {
+    "id": "g5-bai-12",
+    "grade": 5,
+    "lesson": 12,
+    "body": "dino",
+    "tool": "graduate",
+    "bytesRaw": 280788
+  }
+]

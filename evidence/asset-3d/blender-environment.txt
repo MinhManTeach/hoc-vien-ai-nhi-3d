@@ -1,0 +1,118 @@
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+20:28:15 | INFO: Starting glTF 2.0 export
+20:28:15 | INFO: Extracting primitive: Cube.001
+20:28:15 | INFO: Primitives created: 1
+20:28:15 | INFO: Extracting primitive: Sphere.011
+20:28:15 | INFO: Primitives created: 1
+20:28:15 | INFO: Extracting primitive: Cube
+20:28:15 | INFO: Primitives created: 1
+20:28:15 | INFO: Extracting primitive: Sphere.010
+20:28:15 | INFO: Primitives created: 1
+20:28:15 | INFO: Extracting primitive: Sphere.004
+20:28:15 | INFO: Primitives created: 1
+20:28:15 | INFO: Extracting primitive: Sphere
+20:28:15 | INFO: Primitives created: 1
+20:28:15 | INFO: Finished glTF 2.0 export in 0.02373671531677246 s
+
+GATE_DONE 0 573656
+20:28:16 | INFO: Starting glTF 2.0 export
+20:28:16 | INFO: Extracting primitive: Signal mast
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Extracting primitive: Cube.001
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Extracting primitive: Sphere.016
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Extracting primitive: Cube
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Extracting primitive: Sphere.004
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Extracting primitive: Sphere
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Finished glTF 2.0 export in 0.01875615119934082 s
+
+GATE_DONE 1 429236
+20:28:16 | INFO: Starting glTF 2.0 export
+20:28:16 | INFO: Extracting primitive: Sphere.010
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Extracting primitive: Cube.001
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Extracting primitive: Cube
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Extracting primitive: Sphere.004
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Extracting primitive: Sphere
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Finished glTF 2.0 export in 0.014734268188476562 s
+
+GATE_DONE 2 329704
+/Users/daongan/.openmausbot/task-workspaces/995bc783-bd38-4123-bba1-b43286b6faf8/0974f1af-5901-4375-99b5-79ec544fdbfd/academy/scripts/blender/build_environment.py:65: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+20:28:16 | INFO: Starting glTF 2.0 export
+20:28:16 | INFO: Extracting primitive: tree_default
+20:28:16 | INFO: Primitives created: 2
+20:28:16 | INFO: Finished glTF 2.0 export in 0.0034618377685546875 s
+
+NATURE_DONE tree-round 47992
+20:28:16 | INFO: Starting glTF 2.0 export
+20:28:16 | INFO: Extracting primitive: tree_detailed
+20:28:16 | INFO: Primitives created: 3
+20:28:16 | INFO: Finished glTF 2.0 export in 0.006213188171386719 s
+
+NATURE_DONE tree-tall 172420
+20:28:16 | INFO: Starting glTF 2.0 export
+20:28:16 | INFO: Extracting primitive: tree_pineTallA
+20:28:16 | INFO: Primitives created: 2
+20:28:16 | INFO: Finished glTF 2.0 export in 0.0033783912658691406 s
+
+NATURE_DONE tree-pine 34708
+/Users/daongan/.openmausbot/task-workspaces/995bc783-bd38-4123-bba1-b43286b6faf8/0974f1af-5901-4375-99b5-79ec544fdbfd/academy/scripts/blender/build_environment.py:70: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m.use_nodes:
+20:28:16 | INFO: Starting glTF 2.0 export
+20:28:16 | INFO: Extracting primitive: tree_default_fall
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Finished glTF 2.0 export in 0.0032088756561279297 s
+
+NATURE_DONE tree-pink 38480
+20:28:16 | INFO: Starting glTF 2.0 export
+20:28:16 | INFO: Extracting primitive: plant_bush
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Finished glTF 2.0 export in 0.0018382072448730469 s
+
+NATURE_DONE bush 5496
+20:28:16 | INFO: Starting glTF 2.0 export
+20:28:16 | INFO: Extracting primitive: flower_purpleC
+20:28:16 | INFO: Primitives created: 3
+20:28:16 | INFO: Finished glTF 2.0 export in 0.00405120849609375 s
+
+NATURE_DONE flower-purple 25852
+20:28:16 | INFO: Starting glTF 2.0 export
+20:28:16 | INFO: Extracting primitive: flower_yellowC
+20:28:16 | INFO: Primitives created: 3
+20:28:16 | INFO: Finished glTF 2.0 export in 0.003907918930053711 s
+
+NATURE_DONE flower-yellow 25152
+20:28:16 | INFO: Starting glTF 2.0 export
+20:28:16 | INFO: Extracting primitive: rock_largeA
+20:28:16 | INFO: Primitives created: 2
+20:28:16 | INFO: Finished glTF 2.0 export in 0.0034859180450439453 s
+
+NATURE_DONE rock 30452
+20:28:16 | INFO: Starting glTF 2.0 export
+20:28:16 | INFO: Extracting primitive: fence_simpleHigh
+20:28:16 | INFO: Primitives created: 1
+20:28:16 | INFO: Finished glTF 2.0 export in 0.002048015594482422 s
+
+NATURE_DONE fence 19064
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+OBJ import of 'tree_default.obj' took 0.86 ms
+OBJ import of 'tree_detailed.obj' took 1.51 ms
+OBJ import of 'tree_pineTallA.obj' took 0.84 ms
+OBJ import of 'tree_default_fall.obj' took 0.82 ms
+OBJ import of 'plant_bush.obj' took 0.56 ms
+OBJ import of 'flower_purpleC.obj' took 0.66 ms
+OBJ import of 'flower_yellowC.obj' took 0.65 ms
+OBJ import of 'rock_largeA.obj' took 0.55 ms
+OBJ import of 'fence_simpleHigh.obj' took 0.58 ms
+
+Blender quit

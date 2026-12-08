@@ -1,0 +1,240 @@
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+bai-1.glb 96200 9308
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+bai-10.glb 116964 11220
+prune: Removed types... Accessor (7)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+bai-11.glb 89020 8320
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+bai-12.glb 89236 8068
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+bai-2.glb 113948 10976
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+bai-3.glb 98068 9360
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+bai-4.glb 113316 11012
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+bai-5.glb 98812 9332
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+bai-6.glb 78464 7068
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+bai-7.glb 88568 8144
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+bai-8.glb 76256 6632
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+bai-9.glb 66352 5504
+prune: Removed types... Accessor (7)
+prune: Removed types... Accessor (28)
+prune: Removed types... Accessor (21)
+g2-bai-1.glb 91820 8976
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g2-bai-10.glb 86044 7640
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g2-bai-11.glb 95356 9144
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g2-bai-12.glb 107488 10492
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g2-bai-2.glb 62864 4976
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g2-bai-3.glb 124448 12028
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g2-bai-4.glb 87400 8028
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g2-bai-5.glb 85448 8072
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g2-bai-6.glb 75584 6620
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g2-bai-7.glb 121864 11868
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g2-bai-8.glb 76232 6388
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g2-bai-9.glb 84028 7596
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g3-bai-1.glb 66936 5540
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g3-bai-10.glb 85040 7800
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g3-bai-11.glb 74996 6584
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g3-bai-12.glb 109020 10692
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g3-bai-2.glb 120984 11464
+prune: Removed types... Accessor (7)
+prune: Removed types... Accessor (28)
+prune: Removed types... Accessor (21)
+g3-bai-3.glb 92664 9096
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g3-bai-4.glb 88364 8392
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g3-bai-5.glb 84432 7532
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g3-bai-6.glb 75048 6520
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g3-bai-7.glb 111592 10704
+prune: Removed types... Accessor (7)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g3-bai-8.glb 89192 8636
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g3-bai-9.glb 85424 7504
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g4-bai-1.glb 85332 7704
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g4-bai-10.glb 123832 11992
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g4-bai-11.glb 93236 8584
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g4-bai-12.glb 91388 8384
+prune: Removed types... Accessor (7)
+prune: Removed types... Accessor (28)
+prune: Removed types... Accessor (21)
+g4-bai-2.glb 91820 8976
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g4-bai-3.glb 111708 10728
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g4-bai-4.glb 84064 7420
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g4-bai-5.glb 79332 7100
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g4-bai-6.glb 76000 6732
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g4-bai-7.glb 65824 5416
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g4-bai-8.glb 108036 10416
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g4-bai-9.glb 88784 8328
+prune: Removed types... Accessor (7)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g5-bai-1.glb 83476 7784
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g5-bai-10.glb 120412 11528
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g5-bai-11.glb 86688 7804
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g5-bai-12.glb 89000 7880
+prune: Removed types... Accessor (7)
+prune: Removed types... Accessor (28)
+prune: Removed types... Accessor (21)
+g5-bai-2.glb 86908 8300
+prune: Removed types... Accessor (7)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g5-bai-3.glb 79116 6944
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g5-bai-4.glb 84952 7744
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g5-bai-5.glb 80816 7252
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g5-bai-6.glb 88360 8392
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g5-bai-7.glb 115272 11384
+prune: Removed types... Accessor (9)
+prune: Removed types... Accessor (36)
+prune: Removed types... Accessor (27)
+g5-bai-8.glb 70452 5924
+prune: Removed types... Accessor (8)
+prune: Removed types... Accessor (32)
+prune: Removed types... Accessor (24)
+g5-bai-9.glb 117836 11500

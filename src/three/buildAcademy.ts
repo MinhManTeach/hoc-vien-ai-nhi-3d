@@ -1,8 +1,7 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { createZoneGateway } from './zoneGateways';
-import { createToyCloud } from './worldScenery';
-import { createToyRobot, createToyTree, createFlowerBed, addToySky, compactToy, toyMaterial } from './toyAssets';
+import { gateSlot, scenerySlot, disposeWorld, instanceStaticScenery, type LazyModel } from './glbAssets';
+import {createModelSlot,type ModelSlot} from './modelLibrary';
+import { createToyRobot, addToySky, toyMaterial } from './toyAssets';
 import type { GradeConfig } from '../data/curriculumTypes';
 import { createLessonStationVisual, type StationVisualHandle } from './stationModels';
 import {
@@ -27,21 +26,13 @@ export interface AcademyWorld {
   clouds: THREE.Group[];
   flagMesh: THREE.Mesh;
   flagBasePos: Float32Array;
+  updateModels: (x:number,z:number)=>void;
+  dispose: ()=>void;
+  modelSlots: ModelSlot[];
 }
 
-function addCuteTree(scene: THREE.Scene, blossom: boolean, x: number, z: number, scale = 1) {
-  const tree = createToyTree(blossom, scale);
-  tree.position.set(x, 0, z); scene.add(tree);
-}
-
-function addCuteBush(scene: THREE.Scene, x: number, z: number, scale = 1) {
-  const bed = createFlowerBed('#ec85a7', Math.round(Math.abs(x)));
-  bed.scale.setScalar(scale); bed.position.set(x, 0, z); scene.add(bed);
-}
-
-function addFlowerPatch(scene: THREE.Scene, x: number, z: number) {
-  const bed = createFlowerBed(Math.abs(x) % 3 === 0 ? '#ec85a7' : '#f5c45d', Math.abs(z));
-  bed.scale.setScalar(.75); bed.position.set(x,0,z); scene.add(bed);
+function placeScenery(scene:THREE.Scene,slots:ModelSlot[],name:string,x:number,z:number,scale=1){
+ const slot=scenerySlot(name,Math.abs(x));slot.group.userData.staticScenery=true;slot.group.position.set(x,0,z);slot.group.scale.setScalar(scale);scene.add(slot.group);slots.push(slot);void slot.load();return slot.group;
 }
 
 function addSteppingStones(
@@ -68,85 +59,23 @@ function addSteppingStones(
   }
 }
 
-function addPicketFenceLine(
-  scene: THREE.Scene,
-  start: [number, number],
-  end: [number, number],
-  posts: number
-) {
-  const fenceGroup = new THREE.Group();
-  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
-  const dx = end[0] - start[0];
-  const dz = end[1] - start[1];
-  const len = Math.hypot(dx, dz);
-  const angle = Math.atan2(dx, dz);
-
-  for (let i = 0; i <= posts; i++) {
-    const t = i / posts;
-    const px = start[0] + dx * t;
-    const pz = start[1] + dz * t;
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.95, 0.18), whiteMat);
-    post.position.set(px, 0.475, pz);
-    post.castShadow = true;
-    fenceGroup.add(post);
-
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.2, 4), whiteMat);
-    cap.position.set(px, 1.05, pz);
-    cap.rotation.y = Math.PI / 4;
-    fenceGroup.add(cap);
-  }
-
-  const rail1 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, len), whiteMat);
-  rail1.position.set((start[0] + end[0]) / 2, 0.72, (start[1] + end[1]) / 2);
-  rail1.rotation.y = angle;
-  fenceGroup.add(rail1);
-
-  const rail2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, len), whiteMat);
-  rail2.position.set((start[0] + end[0]) / 2, 0.35, (start[1] + end[1]) / 2);
-  rail2.rotation.y = angle;
-  fenceGroup.add(rail2);
-
-  compactToy(fenceGroup);
-  scene.add(fenceGroup);
+function addPicketFenceLine(scene:THREE.Scene,slots:ModelSlot[],start:[number,number],end:[number,number],posts:number){
+ const angle=Math.atan2(end[0]-start[0],end[1]-start[1]);
+ const length=Math.hypot(end[0]-start[0],end[1]-start[1]);
+ for(let i=0;i<posts;i++){
+  const t=(i+.5)/posts;const group=placeScenery(scene,slots,'fence',start[0]+(end[0]-start[0])*t,start[1]+(end[1]-start[1])*t);
+  // Fence export has normalized height 1.2; original asset width is measured in the loader.
+  const slot=slots[slots.length-1];void slot.load().then(()=>{if(slot.state==='ready'){const box=new THREE.Box3().setFromObject(group);const width=box.max.x-box.min.x;group.scale.x=(length/posts)/Math.max(.1,width);group.rotation.y=angle-Math.PI/2;}});
+ }
 }
 
-function addArchway(
-  scene: THREE.Scene, x: number, z: number, rotY: number,
-  title: string, subtitle: string, colorHex: string
-) {
-  const arch = new THREE.Group(); arch.name = 'cong-khu-3d';
-  const shell = toyMaterial('#faf9f0', .65), accent = toyMaterial(colorHex, .4);
-  const stone = toyMaterial('#d6e3da', .85);
-  const add = (geo: THREE.BufferGeometry, mat: THREE.Material, px:number, py:number, pz:number) => {
-    const mesh = new THREE.Mesh(geo,mat);mesh.position.set(px,py,pz);arch.add(mesh);return mesh;
-  };
-  for(const side of [-1,1]) {
-    add(new RoundedBoxGeometry(.7,2.9,.7,2,.2),shell,side*2.7,1.5,0);
-    add(new RoundedBoxGeometry(.18,2.3,.1,2,.06),accent,side*2.7,1.65,.36);
-    add(new RoundedBoxGeometry(.96,.28,.96,2,.1),stone,side*2.7,.14,0);
-  }
-  add(new THREE.TorusGeometry(2.7,.35,10,36,Math.PI),shell,0,2.9,0);
-  add(new THREE.TorusGeometry(2.7,.12,8,36,Math.PI),accent,0,2.9,.31);
-  add(new RoundedBoxGeometry(5.4,1.35,.36,2,.2),shell,0,4.6,0);
-  // Mảng màu ở đỉnh cổng thống nhất với nút chuyển khu và bản đồ.
-  add(new THREE.SphereGeometry(.35,16,10),accent,0,5.85,0);
-  compactToy(arch);
-  const signTex = makeSignTexture(title, subtitle, '#fafbf7', colorHex, '#163451');
-  const mat = new THREE.MeshBasicMaterial({map: signTex,transparent:true,toneMapped:false});
-  for(const side of [-1,1]) {
-    const sign=new THREE.Mesh(new THREE.PlaneGeometry(5.15,1.28),mat);
-    sign.position.set(0,4.6,side*.2);if(side<0)sign.rotation.y=Math.PI;arch.add(sign);
-  }
-  arch.position.set(x,0,z);arch.rotation.y=rotY;scene.add(arch);
-}
-
-function buildBibiMascot(gradeLabel: string): THREE.Group {
+function buildBibiMascot(gradeLabel: string,slots:ModelSlot[]): THREE.Group {
   const bibi = new THREE.Group(); bibi.position.set(0,0,1.5);
   const base=new THREE.Mesh(new THREE.CylinderGeometry(1.12,1.25,.25,32),toyMaterial('#f4f7ee',.65));
   base.position.y=.125;base.receiveShadow=true;bibi.add(base);
   const rim=new THREE.Mesh(new THREE.TorusGeometry(1.1,.055,8,32),toyMaterial('#65bbd2'));
   rim.rotation.x=Math.PI/2;rim.position.y=.25;bibi.add(rim);
-  const robot=createToyRobot('#5cb6d4',0);robot.position.y=.26;robot.scale.setScalar(1.02);bibi.add(robot);
+  const slot=createModelSlot('mascot/tit.glb',()=>createToyRobot('#5cb6d4',0));slots.push(slot);void slot.load();const robot=slot.group;robot.position.y=.26;robot.scale.setScalar(1.02);bibi.add(robot);
   const tex=makeSignTexture('Mình là Tít!',`Cùng khám phá 12 bài AI ${gradeLabel}`,'#ffffff','#1173b9','#163451');
   const sign=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,toneMapped:false}));
   sign.position.set(0,3.4,0);sign.scale.set(3.3,.825,1);bibi.add(sign);
@@ -221,6 +150,9 @@ export function buildAcademyWorld(
 ): AcademyWorld {
   const colliders: AABB[] = [];
   const clouds: THREE.Group[] = [];
+  const modelSlots:ModelSlot[]=[];
+  const lazyModels:LazyModel[]=[];
+  let disposed=false;
 
   addToySky(scene);
 
@@ -306,24 +238,17 @@ export function buildAcademyWorld(
   }
 
   // Entrance & Zone Archways
-  addArchway(
-    scene,
-    0,
-    12.0,
-    0,
-    'HỌC VIỆN AI NHÍ 3D',
-    `Chương trình ${gradeConfig.label} · Bộ GD&ĐT (QĐ 2422)`,
-    '#0284c7'
-  );
+  const entryZone={...gradeConfig.zones[0],shortTitle:'HỌC VIỆN AI NHÍ 3D',title:`Chương trình ${gradeConfig.label} · Cùng Tít khám phá AI`,colorHex:'#0284c7'};
+  const entrance=gateSlot(entryZone,0);entrance.group.position.set(0,0,12);modelSlots.push(entrance);scene.add(entrance.group);
   const gateways = [[-9.5,-5.5,Math.PI/2],[0,-20.5,0],[9.5,-5.5,-Math.PI/2]];
   gradeConfig.zones.forEach((zone,i)=>{
-    const gate=createZoneGateway(zone,i);
+    const slot=gateSlot(zone,i);modelSlots.push(slot);const gate=slot.group;
     gate.position.set(gateways[i][0],0,gateways[i][1]);
     gate.rotation.y=gateways[i][2];scene.add(gate);
   });
 
   // Illustrated Mascot Tít & Central Vietnam Flagpole
-  const bibiGroup = buildBibiMascot(gradeConfig.label);
+  const bibiGroup = buildBibiMascot(gradeConfig.label,modelSlots);
   scene.add(bibiGroup);
   const { flagMesh, flagBasePos } = buildVietnamFlagpole(scene);
 
@@ -331,7 +256,7 @@ export function buildAcademyWorld(
   for(let i=0;i<16;i++) {
     const angle=i*Math.PI*2/16;
     const radius=i%2?74:48;
-    const cloud=createToyCloud(i);
+    const slot=scenerySlot('cloud',i);modelSlots.push(slot);void slot.load().then(()=>slot.group.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=false;o.receiveShadow=false;}}));const cloud=slot.group;
     cloud.position.set(Math.cos(angle)*radius,14+(i%4)*3,Math.sin(angle)*radius-15);
     cloud.scale.setScalar(i%2?1.6:1);
     cloud.userData.originX=cloud.position.x;scene.add(cloud);clouds.push(cloud);
@@ -356,7 +281,7 @@ export function buildAcademyWorld(
   ];
   for (let i = 0; i < treeCoords.length; i++) {
     const [tx, tz, ts] = treeCoords[i];
-    addCuteTree(scene, i % 3 === 1, tx, tz, ts);
+    placeScenery(scene,modelSlots,['tree-round','tree-pink','tree-tall','tree-pine'][i%4],tx,tz,ts);
   }
 
   // Cute Flowering Bushes beside archways & plazas
@@ -373,7 +298,7 @@ export function buildAcademyWorld(
     [4.0, -20.5, 0.95]
   ];
   for (const [bx, bz, bs] of bushCoords) {
-    addCuteBush(scene, bx, bz, bs);
+    placeScenery(scene,modelSlots,'bush',bx,bz,bs);
   }
 
   // Cheerful Bunting Flags & Meadow Flower Patches
@@ -383,15 +308,16 @@ export function buildAcademyWorld(
     [-4, -24], [4, -24]
   ];
   for (const [fx, fz] of flowerCoords) {
-    addFlowerPatch(scene, fx, fz);
+    for(let j=0;j<3;j++)placeScenery(scene,modelSlots,j%2?'flower-purple':'flower-yellow',fx+j*.32-.32,fz+(j%2)*.3,.8);
+    if(Math.abs(fx)>10)placeScenery(scene,modelSlots,'rock',fx+.9,fz+.3,.7);
   }
 
   // Cute White Picket Fences around perimeter
-  addPicketFenceLine(scene, [-30, 15.5], [-4.5, 15.5], 12);
-  addPicketFenceLine(scene, [4.5, 15.5], [30, 15.5], 12);
-  addPicketFenceLine(scene, [-30, -39], [30, -39], 24);
-  addPicketFenceLine(scene, [-30, -39], [-30, 15.5], 22);
-  addPicketFenceLine(scene, [30, -39], [30, 15.5], 22);
+  addPicketFenceLine(scene,modelSlots, [-30, 15.5], [-4.5, 15.5], 12);
+  addPicketFenceLine(scene,modelSlots, [4.5, 15.5], [30, 15.5], 12);
+  addPicketFenceLine(scene,modelSlots, [-30, -39], [30, -39], 24);
+  addPicketFenceLine(scene,modelSlots, [-30, -39], [-30, 15.5], 22);
+  addPicketFenceLine(scene,modelSlots, [30, -39], [30, 15.5], 22);
 
   // Outer campus bounds are clamped smoothly in AcademyCanvas so the player
   // can never walk outside the fence or get stuck on a perimeter collider.
@@ -406,11 +332,13 @@ export function buildAcademyWorld(
       completedIds.has(station.id),
       gradeConfig.zones
     );
+    modelSlots.push(handle.modelSlot);lazyModels.push({slot:handle.modelSlot,position:handle.root.position});
     scene.add(handle.root);
     stationHandles.set(station.id, handle);
     hitBoxes.push(handle.hitBox);
   }
 
+  void Promise.all(modelSlots.filter(s=>s.group.userData.staticScenery).map(s=>s.load())).then(()=>{if(!disposed)instanceStaticScenery(scene,modelSlots);});
   return {
     stationHandles,
     hitBoxes,
@@ -418,6 +346,9 @@ export function buildAcademyWorld(
     bibiGroup,
     clouds,
     flagMesh,
-    flagBasePos
+    flagBasePos,
+    modelSlots,
+    updateModels(x,z){for(const {slot,position} of lazyModels)if(slot.state==='idle'&&Math.hypot(position.x-x,position.z-z)<21)void slot.load();},
+    dispose(){disposed=true;disposeWorld(scene,modelSlots);}
   };
 }

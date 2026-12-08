@@ -1,0 +1,27 @@
+/Users/daongan/.openmausbot/task-workspaces/995bc783-bd38-4123-bba1-b43286b6faf8/0974f1af-5901-4375-99b5-79ec544fdbfd/academy/scripts/blender/build_assets.py:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+20:38:51 | INFO: Starting glTF 2.0 export
+20:38:51 | INFO: Extracting primitive: Sphere
+20:38:51 | INFO: Primitives created: 1
+20:38:51 | INFO: Extracting primitive: Sphere.003
+20:38:51 | INFO: Primitives created: 1
+20:38:51 | INFO: Extracting primitive: Cube
+20:38:51 | INFO: Primitives created: 1
+20:38:51 | INFO: Extracting primitive: Sphere.002
+20:38:51 | INFO: Primitives created: 1
+20:38:51 | INFO: Extracting primitive: Cube.001
+20:38:51 | INFO: Primitives created: 1
+20:38:51 | INFO: Extracting primitive: Cube.004
+20:38:51 | INFO: Primitives created: 1
+20:38:51 | INFO: Extracting primitive: Cube.008
+20:38:51 | INFO: Primitives created: 1
+20:38:51 | INFO: Extracting primitive: Star badge
+20:38:51 | INFO: Primitives created: 1
+20:38:51 | INFO: Finished glTF 2.0 export in 0.03776907920837402 s
+
+TIT_DONE
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit
