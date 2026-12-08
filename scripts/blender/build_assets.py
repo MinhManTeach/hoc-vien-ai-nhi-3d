@@ -10,6 +10,8 @@ ARGS=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 TOOLS=[['gear','bulb','camera','microphone','headphones','key','speaker','chat','script','shield','heart','book'],['cards','shapes','stack','camera','sort','check','wrench','cat','recycle','lock','balance','clock'],['database','chip','radar','chart','branch','magnifier','question','upload','code','target','shield','link'],['globe','book','medical','rocket','clock','lock','school','bulb','chip','tag','wrench','podium'],['medical','magnifier','heart','balance','compass','code','speaker','camera','target','chart','link','graduate']]
 BODIES=[['box','tank','owl','bulb','bee','mono','sub','cat','tv','spider','egg','dino'],['owl','tv','spider','sub','egg','mono','tank','cat','bee','dino','box','bulb'],['tv','spider','owl','box','bee','cat','tank','egg','dino','sub','mono','bulb'],['bee','owl','tank','sub','mono','cat','tv','bulb','box','spider','dino','egg'],['egg','owl','cat','mono','sub','box','bulb','tv','tank','spider','bee','dino']]
 MAT={}
+FACE_STYLE=0
+LEGACY_FACE=False
 def material(name,c,rough=.35,metal=.0,emit=0):
  m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal
  p.inputs['Coat Weight'].default_value=.28 if rough<.5 else 0;p.inputs['Coat Roughness'].default_value=.2
@@ -24,7 +26,7 @@ def reset():
 def palette(g,l):
  global MAT
  h=(.51+g*.113+l*.071)%1
- MAT={'shell':material('Porcelain vinyl',(.88,.93,.91),.25),'accent':material('Enamel candy',colorsys.hsv_to_rgb(h,.62,.7),.29),'pastel':material('Soft secondary',colorsys.hsv_to_rgb((h+.13)%1,.32,.95),.46),'dark':material('Smoked glass',(.012,.032,.06),.18,.22),'rubber':material('Matte rubber',(.045,.075,.09),.88),'metal':material('Brushed alloy',(.35,.48,.54),.38,.65),'gold':material('Warm brass',(.95,.59,.12),.28,.55),'eye':material('LED cyan',(.1,.87,1),.22,0,1.7),'pink':material('Cheek silicone',(.95,.3,.4),.5)}
+ MAT={'shell':material('Porcelain vinyl',(.88,.93,.91),.25),'accent':material('Enamel candy',colorsys.hsv_to_rgb(h,.62,.7),.29),'pastel':material('Soft secondary',colorsys.hsv_to_rgb((h+.13)%1,.32,.95),.46),'dark':material('Smoked glass',(.012,.032,.06),.18,.22),'rubber':material('Matte rubber',(.045,.075,.09),.88),'metal':material('Brushed alloy',(.35,.48,.54),.38,.65),'gold':material('Warm brass',(.95,.59,.12),.28,.55),'eye':material('LED colour',colorsys.hsv_to_rgb((.48+g*.13+l*.043)%1,.9,.7) if g else (.1,.87,1),.22,0,.45 if g else 1.7),'pink':material('Cheek silicone',(.95,.3,.4),.5)}
 def finish(o,name,mat):
  o.name=name;o.data.materials.append(MAT[mat] if isinstance(mat,str) else mat)
  if o.type=='MESH':
@@ -65,6 +67,8 @@ def star(loc,size=.16):
  faces=[tuple(range(9,-1,-1)),tuple(range(10,20))]+[(i,(i+1)%10,(i+1)%10+10,i+10) for i in range(10)]
  me=bpy.data.meshes.new('Star badge');me.from_pydata(vs,[],faces);me.update();o=bpy.data.objects.new('Tit family star',me);bpy.context.collection.objects.link(o);finish(o,'Tit family star','gold')
 def face(z=1.8,w=1.0,y=-.43,expr=0):
+ if not LEGACY_FACE:
+  return varied_face(z,w,y,expr)
  box('Face gasket',(0,y+.035,z),(w+.1,.12,.64),'rubber',.15);box('Curved glass screen',(0,y-.035,z),(w,.12,.56),'dark',.16)
  front=y-.105
  for s in [-1,1]:
@@ -75,6 +79,47 @@ def face(z=1.8,w=1.0,y=-.43,expr=0):
  tube('Warm smile',[(-.12,front,z-.13),(0,front-.01,z-.2),(.12,front,z-.13)],.022,'eye')
  # Glass reflection, deliberately small so expressions remain legible.
  box('Glass glint',(-w*.32,front+.005,z+.2),(.12,.009,.025),'metal',.01)
+def varied_face(z,w,y,expr):
+ front=y-.15
+ style=FACE_STYLE
+ if style in [0,1]:
+  uv('Round face rim',(0,y,z),(w*.54,.14,.37 if style==0 else .29),'accent')
+  uv('Oval smoked lens',(0,y-.09,z),(w*.49,.09,.32 if style==0 else .24),'dark')
+ elif style==2:
+  cyl('Monocle housing',(0,y,z),w*.32,.18,'metal','Y')
+  cyl('Monocle glass',(0,y-.11,z),w*.27,.08,'dark','Y')
+ elif style==3:
+  for side in [-1,1]:
+   cyl('Binocular bezel',(side*w*.25,y,z+.03),w*.24,.18,'accent','Y')
+   cyl('Optical glass',(side*w*.25,y-.11,z+.03),w*.19,.08,'dark','Y')
+  tube('Spectacle bridge',[(-w*.09,y-.1,z+.03),(w*.09,y-.1,z+.03)],.035,'metal')
+ else:
+  box('LED panel rim',(0,y,z),(w+.08,.15,.61),'accent',.1)
+  box('LED matrix glass',(0,y-.09,z),(w,.08,.53),'dark',.08)
+ if style==2:
+  torus('Iris ring',(0,front-.03,z+.04),w*.15,.028,'eye')
+  uv('Lens pupil',(.03,front-.045,z+.06),(.065,.025,.08),'eye',16,8)
+ else:
+  for side in [-1,1]:
+   x=side*w*.23
+   if expr==2 and side==1:
+    tube('Wink',[(x-.085,front-.03,z+.05),(x,front-.04,z+.08),(x+.085,front-.03,z+.05)],.025,'eye')
+   elif expr in [3,5]:
+    tube('Joyful arch',[(x-.075,front-.03,z+.03),(x,front-.04,z+.12),(x+.075,front-.03,z+.03)],.025,'eye')
+   elif style==4:
+    for dx in [-.035,.035]:
+     for dz in [0,.065]:box('LED pixel',(x+dx,front-.025,z+.03+dz),(.045,.025,.045),'eye',.005)
+   else:
+    uv('Expressive eye',(x,front-.03,z+.07+(side*.025 if expr==4 else 0)),(.065,.025,.11 if expr==1 else .075),'eye',16,8)
+ if expr==1:
+  torus('Surprised mouth',(0,front-.04,z-.15),.055,.018,'eye')
+ elif expr==4:
+  tube('Curious mouth',[(-.08,front-.03,z-.16),(0,front-.04,z-.14),(.08,front-.03,z-.17)],.018,'eye')
+ else:
+  tube('Proud smile',[(-.12,front-.03,z-.12),(0,front-.04,z-.18),(.12,front-.03,z-.12)],.022,'eye')
+ if expr==4:
+  tube('Raised eyebrow',[(-w*.32,front-.04,z+.2),(-w*.18,front-.04,z+.23)],.018,'eye')
+
 def boots():
  for s in [-1,1]:
   uv('Ankle',(s*.3,0,.38),(.12,.13,.2),'metal');box('Vinyl boot',(s*.3,-.08,.16),(.44,.6,.26),'accent',.12);box('Sole',(s*.3,-.08,.055),(.46,.61,.075),'rubber',.025)
@@ -82,7 +127,7 @@ def arms(z=1.15):
  for s in [-1,1]:
   uv('Shoulder',(s*.56,0,z),(.16,.17,.18),'accent');tube('Curved arm',[(s*.58,0,z),(s*.72,-.02,z-.15),(s*.75,-.08,z-.36)],.105,'shell');uv('Mitten',(s*.75,-.08,z-.39),(.16,.16,.17),'accent')
 def body(kind,g,l):
- ex=(g+l)%4
+ ex=(g+l)%4 if LEGACY_FACE else (g*2+l)%6
  if kind=='box':
   boots();box('Broad square torso',(0,0,.94),(1.12,.7,.98),'shell',.2);box('Jacket',(0,-.38,.98),(.72,.1,.54),'accent',.14);cyl('Neck',(0,0,1.51),.16,.18,'metal');box('Pilot helmet',(0,0,1.99),(1.27,.85,.88),'shell',.22);face(2.0,1.04,-.43,ex);arms();star((0,-.46,1.02));[cyl('Helmet ear',(side*.66,0,1.99),.17,.12,'accent','X',20) for side in [-1,1]]
  elif kind=='egg':
@@ -239,11 +284,13 @@ def export(name,height=None,bake=True):
  return path.stat().st_size
 
 def robot(g,l,kind,accessory):
+ global FACE_STYLE
+ FACE_STYLE=(g*2+l)%5
  reset();palette(g,l);body(kind,g,l);tool(accessory)
  id=f'g{g}-bai-{l}' if g>1 else f'bai-{l}'
  n=export('robots/'+id,2.55,True)
  print('ROBOT_DONE',id,kind,n,flush=True)
- return dict(id=id,grade=g,lesson=l,body=kind,tool=accessory,bytesRaw=n)
+ return dict(id=id,grade=g,lesson=l,body=kind,tool=accessory,faceStyle="owl lenses" if kind=="owl" else ["round","oval","monocle","binocular","LED matrix"][FACE_STYLE],expression=(g*2+l)%6,eyeHue=(.48+g*.13+l*.043)%1,bytesRaw=n)
 
 if '--sample' in ARGS:
  print(json.dumps(robot(1,1,'egg','camera')))
@@ -254,6 +301,7 @@ elif '--all' in ARGS:
   for l in range(1,13):manifest.append(robot(g,l,BODIES[g-1][l-1],TOOLS[g-1][l-1]))
  (ROOT/'source-assets/robot-manifest.json').write_text(json.dumps(manifest,indent=2))
 if '--tit' in ARGS:
+ LEGACY_FACE=True
  reset();palette(0,0)
  MAT['accent'].node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.06,.43,.66,1)
  body('box',1,3);tube('Tit antenna',[(0,0,2.41),(0,0,2.63)],.035,'metal');uv('Tit antenna pearl',(0,0,2.68),(.09,.09,.09),'gold');export('mascot/tit',2.55,True);print('TIT_DONE',flush=True)

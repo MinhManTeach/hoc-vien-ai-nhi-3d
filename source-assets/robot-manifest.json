@@ -5,7 +5,10 @@
     "lesson": 1,
     "body": "box",
     "tool": "gear",
-    "bytesRaw": 304360
+    "faceStyle": "binocular",
+    "expression": 3,
+    "eyeHue": 0.653,
+    "bytesRaw": 322868
   },
   {
     "id": "bai-2",
@@ -13,7 +16,10 @@
     "lesson": 2,
     "body": "tank",
     "tool": "bulb",
-    "bytesRaw": 362524
+    "faceStyle": "LED matrix",
+    "expression": 4,
+    "eyeHue": 0.696,
+    "bytesRaw": 383388
   },
   {
     "id": "bai-3",
@@ -21,7 +27,10 @@
     "lesson": 3,
     "body": "owl",
     "tool": "camera",
-    "bytesRaw": 299520
+    "faceStyle": "owl lenses",
+    "expression": 5,
+    "eyeHue": 0.739,
+    "bytesRaw": 299460
   },
   {
     "id": "bai-4",
@@ -29,7 +38,10 @@
     "lesson": 4,
     "body": "bulb",
     "tool": "microphone",
-    "bytesRaw": 356348
+    "faceStyle": "oval",
+    "expression": 0,
+    "eyeHue": 0.782,
+    "bytesRaw": 360736
   },
   {
     "id": "bai-5",
@@ -37,7 +49,10 @@
     "lesson": 5,
     "body": "bee",
     "tool": "headphones",
-    "bytesRaw": 305352
+    "faceStyle": "monocle",
+    "expression": 1,
+    "eyeHue": 0.825,
+    "bytesRaw": 312912
   },
   {
     "id": "bai-6",
@@ -45,7 +60,10 @@
     "lesson": 6,
     "body": "mono",
     "tool": "key",
-    "bytesRaw": 235740
+    "faceStyle": "binocular",
+    "expression": 2,
+    "eyeHue": 0.868,
+    "bytesRaw": 250048
   },
   {
     "id": "bai-7",
@@ -53,7 +71,10 @@
     "lesson": 7,
     "body": "sub",
     "tool": "speaker",
-    "bytesRaw": 267504
+    "faceStyle": "LED matrix",
+    "expression": 3,
+    "eyeHue": 0.911,
+    "bytesRaw": 253700
   },
   {
     "id": "bai-8",
@@ -61,7 +82,10 @@
     "lesson": 8,
     "body": "cat",
     "tool": "chat",
-    "bytesRaw": 225120
+    "faceStyle": "round",
+    "expression": 4,
+    "eyeHue": 0.954,
+    "bytesRaw": 234288
   },
   {
     "id": "bai-9",
@@ -69,7 +93,10 @@
     "lesson": 9,
     "body": "tv",
     "tool": "script",
-    "bytesRaw": 189304
+    "faceStyle": "oval",
+    "expression": 5,
+    "eyeHue": 0.9969999999999999,
+    "bytesRaw": 197412
   },
   {
     "id": "bai-10",
@@ -77,7 +104,10 @@
     "lesson": 10,
     "body": "spider",
     "tool": "shield",
-    "bytesRaw": 365688
+    "faceStyle": "monocle",
+    "expression": 0,
+    "eyeHue": 0.040000000000000036,
+    "bytesRaw": 363100
   },
   {
     "id": "bai-11",
@@ -85,7 +115,10 @@
     "lesson": 11,
     "body": "egg",
     "tool": "heart",
-    "bytesRaw": 271668
+    "faceStyle": "binocular",
+    "expression": 1,
+    "eyeHue": 0.08299999999999996,
+    "bytesRaw": 295120
   },
   {
     "id": "bai-12",
@@ -93,7 +126,10 @@
     "lesson": 12,
     "body": "dino",
     "tool": "book",
-    "bytesRaw": 285084
+    "faceStyle": "LED matrix",
+    "expression": 2,
+    "eyeHue": 0.1259999999999999,
+    "bytesRaw": 286660
   },
   {
     "id": "g2-bai-1",
@@ -101,7 +137,10 @@
     "lesson": 1,
     "body": "owl",
     "tool": "cards",
-    "bytesRaw": 286224
+    "faceStyle": "owl lenses",
+    "expression": 5,
+    "eyeHue": 0.783,
+    "bytesRaw": 286152
   },
   {
     "id": "g2-bai-2",
@@ -109,7 +148,10 @@
     "lesson": 2,
     "body": "tv",
     "tool": "shapes",
-    "bytesRaw": 173632
+    "faceStyle": "oval",
+    "expression": 0,
+    "eyeHue": 0.826,
+    "bytesRaw": 178320
   },
   {
     "id": "g2-bai-3",
@@ -117,7 +159,10 @@
     "lesson": 3,
     "body": "spider",
     "tool": "stack",
-    "bytesRaw": 389984
+    "faceStyle": "monocle",
+    "expression": 1,
+    "eyeHue": 0.869,
+    "bytesRaw": 395812
   },
   {
     "id": "g2-bai-4",
@@ -125,7 +170,10 @@
     "lesson": 4,
     "body": "sub",
     "tool": "camera",
-    "bytesRaw": 263268
+    "faceStyle": "binocular",
+    "expression": 2,
+    "eyeHue": 0.9119999999999999,
+    "bytesRaw": 281052
   },
   {
     "id": "g2-bai-5",
@@ -133,7 +181,10 @@
     "lesson": 5,
     "body": "egg",
     "tool": "sort",
-    "bytesRaw": 264832
+    "faceStyle": "LED matrix",
+    "expression": 3,
+    "eyeHue": 0.955,
+    "bytesRaw": 248488
   },
   {
     "id": "g2-bai-6",
@@ -141,7 +192,10 @@
     "lesson": 6,
     "body": "mono",
     "tool": "check",
-    "bytesRaw": 222192
+    "faceStyle": "round",
+    "expression": 4,
+    "eyeHue": 0.998,
+    "bytesRaw": 231088
   },
   {
     "id": "g2-bai-7",
@@ -149,7 +203,10 @@
     "lesson": 7,
     "body": "tank",
     "tool": "wrench",
-    "bytesRaw": 389460
+    "faceStyle": "oval",
+    "expression": 5,
+    "eyeHue": 0.040999999999999925,
+    "bytesRaw": 395740
   },
   {
     "id": "g2-bai-8",
@@ -157,7 +214,10 @@
     "lesson": 8,
     "body": "cat",
     "tool": "cat",
-    "bytesRaw": 218484
+    "faceStyle": "monocle",
+    "expression": 0,
+    "eyeHue": 0.08400000000000007,
+    "bytesRaw": 219000
   },
   {
     "id": "g2-bai-9",
@@ -165,7 +225,10 @@
     "lesson": 9,
     "body": "bee",
     "tool": "recycle",
-    "bytesRaw": 253108
+    "faceStyle": "binocular",
+    "expression": 1,
+    "eyeHue": 0.127,
+    "bytesRaw": 273216
   },
   {
     "id": "g2-bai-10",
@@ -173,7 +236,10 @@
     "lesson": 10,
     "body": "dino",
     "tool": "lock",
-    "bytesRaw": 270904
+    "faceStyle": "LED matrix",
+    "expression": 2,
+    "eyeHue": 0.16999999999999993,
+    "bytesRaw": 272572
   },
   {
     "id": "g2-bai-11",
@@ -181,7 +247,10 @@
     "lesson": 11,
     "body": "box",
     "tool": "balance",
-    "bytesRaw": 302708
+    "faceStyle": "round",
+    "expression": 3,
+    "eyeHue": 0.21300000000000008,
+    "bytesRaw": 308780
   },
   {
     "id": "g2-bai-12",
@@ -189,7 +258,10 @@
     "lesson": 12,
     "body": "bulb",
     "tool": "clock",
-    "bytesRaw": 339120
+    "faceStyle": "oval",
+    "expression": 4,
+    "eyeHue": 0.256,
+    "bytesRaw": 349800
   },
   {
     "id": "g3-bai-1",
@@ -197,7 +269,10 @@
     "lesson": 1,
     "body": "tv",
     "tool": "database",
-    "bytesRaw": 190760
+    "faceStyle": "monocle",
+    "expression": 1,
+    "eyeHue": 0.913,
+    "bytesRaw": 196680
   },
   {
     "id": "g3-bai-2",
@@ -205,7 +280,10 @@
     "lesson": 2,
     "body": "spider",
     "tool": "chip",
-    "bytesRaw": 373100
+    "faceStyle": "binocular",
+    "expression": 2,
+    "eyeHue": 0.956,
+    "bytesRaw": 389432
   },
   {
     "id": "g3-bai-3",
@@ -213,7 +291,10 @@
     "lesson": 3,
     "body": "owl",
     "tool": "radar",
-    "bytesRaw": 290168
+    "faceStyle": "owl lenses",
+    "expression": 3,
+    "eyeHue": 0.999,
+    "bytesRaw": 290104
   },
   {
     "id": "g3-bai-4",
@@ -221,7 +302,10 @@
     "lesson": 4,
     "body": "box",
     "tool": "chart",
-    "bytesRaw": 276596
+    "faceStyle": "round",
+    "expression": 4,
+    "eyeHue": 0.04200000000000004,
+    "bytesRaw": 284036
   },
   {
     "id": "g3-bai-5",
@@ -229,7 +313,10 @@
     "lesson": 5,
     "body": "bee",
     "tool": "branch",
-    "bytesRaw": 251092
+    "faceStyle": "oval",
+    "expression": 5,
+    "eyeHue": 0.08499999999999996,
+    "bytesRaw": 257820
   },
   {
     "id": "g3-bai-6",
@@ -237,7 +324,10 @@
     "lesson": 6,
     "body": "cat",
     "tool": "magnifier",
-    "bytesRaw": 221448
+    "faceStyle": "monocle",
+    "expression": 0,
+    "eyeHue": 0.1280000000000001,
+    "bytesRaw": 220332
   },
   {
     "id": "g3-bai-7",
@@ -245,7 +335,10 @@
     "lesson": 7,
     "body": "tank",
     "tool": "question",
-    "bytesRaw": 353036
+    "faceStyle": "binocular",
+    "expression": 1,
+    "eyeHue": 0.17100000000000004,
+    "bytesRaw": 376488
   },
   {
     "id": "g3-bai-8",
@@ -253,7 +346,10 @@
     "lesson": 8,
     "body": "egg",
     "tool": "upload",
-    "bytesRaw": 281196
+    "faceStyle": "LED matrix",
+    "expression": 2,
+    "eyeHue": 0.21399999999999997,
+    "bytesRaw": 280800
   },
   {
     "id": "g3-bai-9",
@@ -261,7 +357,10 @@
     "lesson": 9,
     "body": "dino",
     "tool": "code",
-    "bytesRaw": 267888
+    "faceStyle": "round",
+    "expression": 3,
+    "eyeHue": 0.2569999999999999,
+    "bytesRaw": 274220
   },
   {
     "id": "g3-bai-10",
@@ -269,7 +368,10 @@
     "lesson": 10,
     "body": "sub",
     "tool": "target",
-    "bytesRaw": 256780
+    "faceStyle": "oval",
+    "expression": 4,
+    "eyeHue": 0.2999999999999998,
+    "bytesRaw": 264836
   },
   {
     "id": "g3-bai-11",
@@ -277,7 +379,10 @@
     "lesson": 11,
     "body": "mono",
     "tool": "shield",
-    "bytesRaw": 220696
+    "faceStyle": "monocle",
+    "expression": 5,
+    "eyeHue": 0.34299999999999997,
+    "bytesRaw": 221144
   },
   {
     "id": "g3-bai-12",
@@ -285,7 +390,10 @@
     "lesson": 12,
     "body": "bulb",
     "tool": "link",
-    "bytesRaw": 343720
+    "faceStyle": "binocular",
+    "expression": 0,
+    "eyeHue": 0.3860000000000001,
+    "bytesRaw": 356828
   },
   {
     "id": "g4-bai-1",
@@ -293,7 +401,10 @@
     "lesson": 1,
     "body": "bee",
     "tool": "globe",
-    "bytesRaw": 256600
+    "faceStyle": "LED matrix",
+    "expression": 3,
+    "eyeHue": 0.04299999999999993,
+    "bytesRaw": 242332
   },
   {
     "id": "g4-bai-2",
@@ -301,7 +412,10 @@
     "lesson": 2,
     "body": "owl",
     "tool": "book",
-    "bytesRaw": 286224
+    "faceStyle": "owl lenses",
+    "expression": 4,
+    "eyeHue": 0.08600000000000008,
+    "bytesRaw": 286156
   },
   {
     "id": "g4-bai-3",
@@ -309,7 +423,10 @@
     "lesson": 3,
     "body": "tank",
     "tool": "medical",
-    "bytesRaw": 354132
+    "faceStyle": "oval",
+    "expression": 5,
+    "eyeHue": 0.129,
+    "bytesRaw": 358600
   },
   {
     "id": "g4-bai-4",
@@ -317,7 +434,10 @@
     "lesson": 4,
     "body": "sub",
     "tool": "rocket",
-    "bytesRaw": 247508
+    "faceStyle": "monocle",
+    "expression": 0,
+    "eyeHue": 0.17199999999999993,
+    "bytesRaw": 245384
   },
   {
     "id": "g4-bai-5",
@@ -325,7 +445,10 @@
     "lesson": 5,
     "body": "mono",
     "tool": "clock",
-    "bytesRaw": 237712
+    "faceStyle": "binocular",
+    "expression": 1,
+    "eyeHue": 0.21499999999999986,
+    "bytesRaw": 259312
   },
   {
     "id": "g4-bai-6",
@@ -333,7 +456,10 @@
     "lesson": 6,
     "body": "cat",
     "tool": "lock",
-    "bytesRaw": 226568
+    "faceStyle": "LED matrix",
+    "expression": 2,
+    "eyeHue": 0.258,
+    "bytesRaw": 229876
   },
   {
     "id": "g4-bai-7",
@@ -341,7 +467,10 @@
     "lesson": 7,
     "body": "tv",
     "tool": "school",
-    "bytesRaw": 188476
+    "faceStyle": "round",
+    "expression": 3,
+    "eyeHue": 0.30099999999999993,
+    "bytesRaw": 192964
   },
   {
     "id": "g4-bai-8",
@@ -349,7 +478,10 @@
     "lesson": 8,
     "body": "bulb",
     "tool": "bulb",
-    "bytesRaw": 337076
+    "faceStyle": "oval",
+    "expression": 4,
+    "eyeHue": 0.34399999999999986,
+    "bytesRaw": 346256
   },
   {
     "id": "g4-bai-9",
@@ -357,7 +489,10 @@
     "lesson": 9,
     "body": "box",
     "tool": "chip",
-    "bytesRaw": 274956
+    "faceStyle": "monocle",
+    "expression": 5,
+    "eyeHue": 0.387,
+    "bytesRaw": 273632
   },
   {
     "id": "g4-bai-10",
@@ -365,7 +500,10 @@
     "lesson": 10,
     "body": "spider",
     "tool": "tag",
-    "bytesRaw": 388368
+    "faceStyle": "binocular",
+    "expression": 0,
+    "eyeHue": 0.42999999999999994,
+    "bytesRaw": 405176
   },
   {
     "id": "g4-bai-11",
@@ -373,7 +511,10 @@
     "lesson": 11,
     "body": "dino",
     "tool": "wrench",
-    "bytesRaw": 300960
+    "faceStyle": "LED matrix",
+    "expression": 1,
+    "eyeHue": 0.47299999999999986,
+    "bytesRaw": 323976
   },
   {
     "id": "g4-bai-12",
@@ -381,7 +522,10 @@
     "lesson": 12,
     "body": "egg",
     "tool": "podium",
-    "bytesRaw": 276728
+    "faceStyle": "round",
+    "expression": 2,
+    "eyeHue": 0.516,
+    "bytesRaw": 282052
   },
   {
     "id": "g5-bai-1",
@@ -389,7 +533,10 @@
     "lesson": 1,
     "body": "egg",
     "tool": "medical",
-    "bytesRaw": 254804
+    "faceStyle": "oval",
+    "expression": 5,
+    "eyeHue": 0.17299999999999982,
+    "bytesRaw": 262736
   },
   {
     "id": "g5-bai-2",
@@ -397,7 +544,10 @@
     "lesson": 2,
     "body": "owl",
     "tool": "magnifier",
-    "bytesRaw": 265588
+    "faceStyle": "owl lenses",
+    "expression": 0,
+    "eyeHue": 0.21599999999999997,
+    "bytesRaw": 265516
   },
   {
     "id": "g5-bai-3",
@@ -405,7 +555,10 @@
     "lesson": 3,
     "body": "cat",
     "tool": "heart",
-    "bytesRaw": 234004
+    "faceStyle": "binocular",
+    "expression": 1,
+    "eyeHue": 0.2589999999999999,
+    "bytesRaw": 255852
   },
   {
     "id": "g5-bai-4",
@@ -413,7 +566,10 @@
     "lesson": 4,
     "body": "mono",
     "tool": "balance",
-    "bytesRaw": 259768
+    "faceStyle": "LED matrix",
+    "expression": 2,
+    "eyeHue": 0.3019999999999998,
+    "bytesRaw": 261360
   },
   {
     "id": "g5-bai-5",
@@ -421,7 +577,10 @@
     "lesson": 5,
     "body": "sub",
     "tool": "compass",
-    "bytesRaw": 240164
+    "faceStyle": "round",
+    "expression": 3,
+    "eyeHue": 0.34499999999999975,
+    "bytesRaw": 246952
   },
   {
     "id": "g5-bai-6",
@@ -429,7 +588,10 @@
     "lesson": 6,
     "body": "box",
     "tool": "code",
-    "bytesRaw": 276596
+    "faceStyle": "oval",
+    "expression": 4,
+    "eyeHue": 0.3879999999999999,
+    "bytesRaw": 284116
   },
   {
     "id": "g5-bai-7",
@@ -437,7 +599,10 @@
     "lesson": 7,
     "body": "bulb",
     "tool": "speaker",
-    "bytesRaw": 366692
+    "faceStyle": "monocle",
+    "expression": 5,
+    "eyeHue": 0.4309999999999998,
+    "bytesRaw": 365548
   },
   {
     "id": "g5-bai-8",
@@ -445,7 +610,10 @@
     "lesson": 8,
     "body": "tv",
     "tool": "camera",
-    "bytesRaw": 202680
+    "faceStyle": "binocular",
+    "expression": 0,
+    "eyeHue": 0.47399999999999975,
+    "bytesRaw": 217872
   },
   {
     "id": "g5-bai-9",
@@ -453,7 +621,10 @@
     "lesson": 9,
     "body": "tank",
     "tool": "target",
-    "bytesRaw": 377652
+    "faceStyle": "LED matrix",
+    "expression": 1,
+    "eyeHue": 0.5169999999999999,
+    "bytesRaw": 403672
   },
   {
     "id": "g5-bai-10",
@@ -461,7 +632,10 @@
     "lesson": 10,
     "body": "spider",
     "tool": "chart",
-    "bytesRaw": 374956
+    "faceStyle": "round",
+    "expression": 2,
+    "eyeHue": 0.5599999999999998,
+    "bytesRaw": 375148
   },
   {
     "id": "g5-bai-11",
@@ -469,7 +643,10 @@
     "lesson": 11,
     "body": "bee",
     "tool": "link",
-    "bytesRaw": 257652
+    "faceStyle": "oval",
+    "expression": 3,
+    "eyeHue": 0.6029999999999998,
+    "bytesRaw": 264376
   },
   {
     "id": "g5-bai-12",
@@ -477,6 +654,9 @@
     "lesson": 12,
     "body": "dino",
     "tool": "graduate",
-    "bytesRaw": 280788
+    "faceStyle": "monocle",
+    "expression": 4,
+    "eyeHue": 0.6459999999999999,
+    "bytesRaw": 284360
   }
 ]

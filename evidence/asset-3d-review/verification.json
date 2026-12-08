@@ -1,0 +1,32 @@
+{
+  "base": "877566c",
+  "models": 74,
+  "robots": 60,
+  "totalModelBytes": 6257896,
+  "faceStyles": {
+    "binocular": 12,
+    "LED matrix": 11,
+    "owl lenses": 5,
+    "oval": 12,
+    "monocle": 11,
+    "round": 9
+  },
+  "distinctEyeColours": 60,
+  "unchanged": [
+    "public/models/mascot/tit.glb",
+    "src/data/grade1Curriculum.ts",
+    "src/data/grade2Curriculum.ts",
+    "src/data/grade3Curriculum.ts",
+    "src/data/grade4Curriculum.ts",
+    "src/data/grade5Curriculum.ts"
+  ],
+  "build": "passed",
+  "e2e": "19 passed",
+  "unverified": [
+    "Safari",
+    "Thiết bị thật",
+    "Cảm ứng trên thiết bị thật"
+  ],
+  "e2eExitCode": 0,
+  "buildExitCode": 0
+}

@@ -15,116 +15,116 @@
     "egg",
     "dino"
   ],
-  "totalBytes": 6188260,
+  "totalBytes": 6257896,
   "report": [
     {
       "path": "public/models/robots/bai-1.glb",
-      "bytes": 97500,
-      "triangles": 9316,
-      "nonDegenerate": 9316,
-      "colorVertices": 5912,
-      "height": 2.550000198097421,
+      "bytes": 100876,
+      "triangles": 9912,
+      "nonDegenerate": 9912,
+      "colorVertices": 6320,
+      "height": 2.5500272142803744,
       "bounds": {
         "min": [
-          -1.0596010463800754,
-          -1.5750449833262792e-9,
-          -0.5242141356169817
+          -1.0595926668331286,
+          -0.00002701775799831413,
+          -0.5654146393239138
         ],
         "max": [
-          1.0596011102805762,
+          1.0595927307336295,
           2.550000196522376,
-          0.52427836510728
+          0.5654523742961375
         ]
       },
-      "sha256": "822bb8f69a8732bec1a7e6a424ca80e8d4c05878bc2cb04bd859507d45aa2bb6"
+      "sha256": "437025dac7fc6f9ffaf36e1218e8bbdeef1a775ae71b9702c11c61330b1f2d5a"
     },
     {
       "path": "public/models/robots/bai-10.glb",
-      "bytes": 117112,
-      "triangles": 11340,
-      "nonDegenerate": 11340,
-      "colorVertices": 7107,
-      "height": 2.5500971301445827,
+      "bytes": 116908,
+      "triangles": 11304,
+      "nonDegenerate": 11304,
+      "colorVertices": 7081,
+      "height": 2.550115752051,
       "bounds": {
         "min": [
-          -1.6517043396559643,
-          -0.00006715456941064346,
-          -0.8888705377690551
+          -1.651704426014966,
+          -0.00008577647582808101,
+          -0.9490023483745811
         ],
         "max": [
-          1.6517045123739678,
+          1.6517043396559643,
           2.550029975575172,
-          0.888857442456552
+          0.9490116492346111
         ]
       },
-      "sha256": "cee98f0b78195ded01cb0f4ff6af253474907d70721fe1a467bf0c03931e1686"
+      "sha256": "f8165288113114d32c3f60e9da10765ea9dacda60e4f8b59348a2831fb7b3afd"
     },
     {
       "path": "public/models/robots/bai-11.glb",
-      "bytes": 87772,
-      "triangles": 8356,
-      "nonDegenerate": 8356,
-      "colorVertices": 5247,
-      "height": 2.5500000701744074,
+      "bytes": 96720,
+      "triangles": 9072,
+      "nonDegenerate": 9072,
+      "colorVertices": 5726,
+      "height": 2.550028010923317,
       "bounds": {
         "min": [
-          -1.1151125607421477,
-          1.3511662899645671e-9,
-          -0.6680144538052267
+          -1.1151116442492433,
+          -0.000027939397743516337,
+          -0.7068131852482638
         ],
         "max": [
-          1.1151126031266188,
+          1.115112552711814,
           2.5500000715255737,
-          0.6679784649398938
+          0.7067740245700197
         ]
       },
-      "sha256": "239846777d572990716dd5127d2a10a6fd2ebe3824faa376032205d24226a5e8"
+      "sha256": "2f3390fdb2705c3045567444c819e8f240cb5cf1a156cf329bf1271a56ed3b71"
     },
     {
       "path": "public/models/robots/bai-12.glb",
-      "bytes": 95036,
-      "triangles": 8644,
-      "nonDegenerate": 8644,
-      "colorVertices": 5494,
-      "height": 2.549999821061477,
+      "bytes": 93328,
+      "triangles": 8788,
+      "nonDegenerate": 8788,
+      "colorVertices": 5548,
+      "height": 2.5500294196817546,
       "bounds": {
         "min": [
-          -1.0205684654489442,
-          -1.6944463610002458e-9,
-          -1.2452219057960783
+          -1.027441005554266,
+          -0.000029261940175835666,
+          -1.2792586715704604
         ],
         "max": [
-          1.0205685038530703,
-          2.549999819367031,
-          1.2451022160463707
+          1.0274410267570602,
+          2.5500001577415787,
+          1.2792976026872425
         ]
       },
-      "sha256": "bcb0513cc365525344cc930814ca79c63d7720a77163ceb905efbd9e85f4a5ef"
+      "sha256": "f80f4e9af568368bf034140c1359b42e82675b066df9352b13f0d64ea02ee683"
     },
     {
       "path": "public/models/robots/bai-2.glb",
-      "bytes": 114776,
-      "triangles": 11036,
-      "nonDegenerate": 11036,
-      "colorVertices": 7105,
-      "height": 2.5500714118061842,
+      "bytes": 119496,
+      "triangles": 11716,
+      "nonDegenerate": 11716,
+      "colorVertices": 7561,
+      "height": 2.5500494524565576,
       "bounds": {
         "min": [
           -1.183492783165434,
-          -8.89221496436221e-9,
-          -0.7759366779172127
+          0.000021950457411767932,
+          -0.8193029755273783
         ],
         "max": [
           1.1834928686204278,
           2.5500714029139693,
-          0.7759579574639941
+          0.8193070620157543
         ]
       },
-      "sha256": "db26c598ea42aac08a0057dbaf25c6e478cbb4aade439a25dde7f20d43d34f69"
+      "sha256": "d94fb41eebf39163bbd727d3f2ac4d8f387677077a181f2959929962799ceafd"
     },
     {
       "path": "public/models/robots/bai-3.glb",
-      "bytes": 95716,
+      "bytes": 98196,
       "triangles": 9360,
       "nonDegenerate": 9360,
       "colorVertices": 5781,
@@ -141,137 +141,137 @@
           0.7176198865197466
         ]
       },
-      "sha256": "bbcc981182476cfb68e1f2330d80734305d19724d7a831ba35a78bc470e4dc1e"
+      "sha256": "e08a3f7efac64290de99df2d6f56f9b2ad95e8a0b81818c3785a62afb348c2ca"
     },
     {
       "path": "public/models/robots/bai-4.glb",
-      "bytes": 112752,
-      "triangles": 11060,
-      "nonDegenerate": 11060,
-      "colorVertices": 6913,
-      "height": 2.549999748014267,
+      "bytes": 114712,
+      "triangles": 11312,
+      "nonDegenerate": 11312,
+      "colorVertices": 7021,
+      "height": 2.550045563822136,
       "bounds": {
         "min": [
-          -1.0253966748903736,
-          -1.6083792075960446e-9,
-          -0.602794817584427
+          -1.0253702039304255,
+          -0.00004581741624798408,
+          -0.6432717060026246
         ],
         "max": [
-          1.025362871665699,
+          1.0253966992620462,
           2.549999746405888,
-          0.6028255845016539
+          0.6433039908415172
         ]
       },
-      "sha256": "8c11353751a77b1f054193c3254b54f43ef0cef40b28c383acdbe257e82374cd"
+      "sha256": "c0e8129a777879b6f10354f771bd2ae52f2604e56c8c1fe9d5801b2788493993"
     },
     {
       "path": "public/models/robots/bai-5.glb",
-      "bytes": 99700,
-      "triangles": 9392,
-      "nonDegenerate": 9392,
-      "colorVertices": 5928,
-      "height": 2.550042777524722,
+      "bytes": 100104,
+      "triangles": 9724,
+      "nonDegenerate": 9724,
+      "colorVertices": 6098,
+      "height": 2.5500617383100517,
       "bounds": {
         "min": [
           -1.4765911980453552,
-          -0.00004257882828395676,
-          -0.7329556118205474
+          -0.00006153961361410332,
+          -0.769608579154341
         ],
         "max": [
           1.476591382317963,
           2.550000198696438,
-          0.7329556607893764
+          0.7697307296359023
         ]
       },
-      "sha256": "06dd5401db76b3e573ff7a46cf8fea43f635503cd7ae0290061f319265acea86"
+      "sha256": "b27fd01cbf0f828c5fcf48251a5b26e73cb856bc6ad8f66add55d6179e0cba03"
     },
     {
       "path": "public/models/robots/bai-6.glb",
-      "bytes": 79636,
-      "triangles": 7152,
-      "nonDegenerate": 7152,
-      "colorVertices": 4518,
-      "height": 2.549948069025306,
+      "bytes": 82840,
+      "triangles": 7580,
+      "nonDegenerate": 7580,
+      "colorVertices": 4847,
+      "height": 2.5499480690253145,
       "bounds": {
         "min": [
           -1.0674417390209712,
-          -6.035318356190089e-8,
-          -0.5428848088256067
+          -6.035319211061818e-8,
+          -0.584933860356788
         ],
         "max": [
           1.0674531544819321,
           2.5499480086721222,
-          0.5428805039292235
+          0.5849369096758523
         ]
       },
-      "sha256": "09620f20a06f75f5c99651aec7be547b75f811f5e99ef139a4a9c8e9c68271dd"
+      "sha256": "0b62a8a50acbf43c286eed957febd8257f354c3f16b1181c579de2c624a83c5f"
     },
     {
       "path": "public/models/robots/bai-7.glb",
-      "bytes": 88856,
-      "triangles": 8168,
-      "nonDegenerate": 8168,
-      "colorVertices": 5127,
-      "height": 2.5500184867967306,
+      "bytes": 83292,
+      "triangles": 7828,
+      "nonDegenerate": 7828,
+      "colorVertices": 4867,
+      "height": 2.5499984249858523,
       "bounds": {
         "min": [
           -1.592063609607635,
           -0.000004177895271739729,
-          -0.8500136912291028
+          -0.8938307308082558
         ],
         "max": [
           1.5920634651940873,
-          2.550014308901459,
-          0.8500134499721896
+          2.5499942470905808,
+          0.8938476585583477
         ]
       },
-      "sha256": "8f35b360f679909b4fb24d14c3c0c208400bb379da2cefd0b5864f3515ff40a6"
+      "sha256": "0c6b632bff9868ca6e00867664fdaf8db795e8bf705cfcd2f7b547a7c548a754"
     },
     {
       "path": "public/models/robots/bai-8.glb",
-      "bytes": 76704,
-      "triangles": 6704,
-      "nonDegenerate": 6704,
-      "colorVertices": 4324,
+      "bytes": 78056,
+      "triangles": 7096,
+      "nonDegenerate": 7096,
+      "colorVertices": 4531,
       "height": 2.5500000892193455,
       "bounds": {
         "min": [
           -0.944642129205927,
           -1.1073446160025924e-8,
-          -0.7757745278246446
+          -0.8144966721659899
         ],
         "max": [
           0.9445664763728222,
           2.5500000781458994,
-          0.7757557677033047
+          0.8144806384652278
         ]
       },
-      "sha256": "969dd2b751911e53dd1d50f634b3f067b01ce843311e18d497fc9c30b6285f86"
+      "sha256": "0d2371fa4018a5ab2b8222c305868d904b1aeb2afa67dfdccb1f949d88c17461"
     },
     {
       "path": "public/models/robots/bai-9.glb",
-      "bytes": 66716,
-      "triangles": 5540,
-      "nonDegenerate": 5540,
-      "colorVertices": 3564,
-      "height": 2.5499822833790353,
+      "bytes": 67720,
+      "triangles": 5916,
+      "nonDegenerate": 5916,
+      "colorVertices": 3747,
+      "height": 2.5499933321428605,
       "bounds": {
         "min": [
           -1.0179011994673886,
-          -2.520319952736827e-9,
-          -0.5756008685324732
+          -0.000011051284145344176,
+          -0.6165307049582543
         ],
         "max": [
           1.017901211020387,
           2.5499822808587154,
-          0.5755953180978474
+          0.6164727681390629
         ]
       },
-      "sha256": "3a773fcd12f9a28d2e8496c7ea2e515e4516c55db35d5891e7e2813528c9bc39"
+      "sha256": "42a6f5975ebb1787cecf5d044813120bb97e4680881ef6af1fab3a59b2e3e7d1"
     },
     {
       "path": "public/models/robots/g2-bai-1.glb",
-      "bytes": 92300,
+      "bytes": 92240,
       "triangles": 8976,
       "nonDegenerate": 8976,
       "colorVertices": 5542,
@@ -288,347 +288,347 @@
           0.7176198865197466
         ]
       },
-      "sha256": "aa4a4a97589c0376c8ec7299aa754d9972f21c1aa8f93b89a9b01aa2a5381626"
+      "sha256": "6361e1aa0c158e6de870ba6597dcf547efdaf5c1861fa3feb4acc176fefff58c"
     },
     {
       "path": "public/models/robots/g2-bai-10.glb",
-      "bytes": 91424,
-      "triangles": 8216,
-      "nonDegenerate": 8216,
-      "colorVertices": 5204,
-      "height": 2.549999821061477,
+      "bytes": 90436,
+      "triangles": 8360,
+      "nonDegenerate": 8360,
+      "colorVertices": 5260,
+      "height": 2.550029417266161,
       "bounds": {
         "min": [
-          -1.0006687991395875,
-          -1.6944463610002458e-9,
-          -1.2452219057960783
+          -1.0074072883988094,
+          -0.000029259524582249397,
+          -1.2792586715704604
         ],
         "max": [
-          1.000684420906854,
-          2.549999819367031,
-          1.2451396029620372
+          1.0074995452583533,
+          2.5500001577415787,
+          1.2792976063023032
         ]
       },
-      "sha256": "30dc379949989a167da957803916633ac4ba92ef1e6e8ff518918bec9e48af43"
+      "sha256": "096268bf19c48f543bd57dc839160b5f5f3cdec810384570ddff33b8dbc362c2"
     },
     {
       "path": "public/models/robots/g2-bai-11.glb",
-      "bytes": 96656,
-      "triangles": 9188,
-      "nonDegenerate": 9188,
-      "colorVertices": 5889,
-      "height": 2.550000198097421,
+      "bytes": 97460,
+      "triangles": 9528,
+      "nonDegenerate": 9528,
+      "colorVertices": 6026,
+      "height": 2.5500272142803744,
       "bounds": {
         "min": [
-          -1.157409217339108,
-          -1.5750449833262792e-9,
-          -0.5242141356169817
+          -1.1574262723827857,
+          -0.00002701775799831413,
+          -0.5654146393239138
         ],
         "max": [
-          1.1574091939357913,
+          1.157426248979469,
           2.550000196522376,
-          0.5242808667990019
+          0.5654523742961375
         ]
       },
-      "sha256": "7ddf16206792efb763d2fe0ed794178e209248b28f8adf7752bc23266d94e7de"
+      "sha256": "ae8d252da371f1b8305142abf0b42ecbf36ebcae910814b8e7a7de40c3f99bdd"
     },
     {
       "path": "public/models/robots/g2-bai-12.glb",
-      "bytes": 106668,
-      "triangles": 10540,
-      "nonDegenerate": 10540,
-      "colorVertices": 6560,
-      "height": 2.549999748014267,
+      "bytes": 110120,
+      "triangles": 10968,
+      "nonDegenerate": 10968,
+      "colorVertices": 6799,
+      "height": 2.5500273339567663,
       "bounds": {
         "min": [
           -1.0847617984007343,
-          -1.6083792075960446e-9,
-          -0.602794817584427
+          -0.000027587550878442613,
+          -0.6411152546581346
         ],
         "max": [
           1.0847617428454157,
           2.549999746405888,
-          0.6027932814359
+          0.6410973355814504
         ]
       },
-      "sha256": "410b276a5d92dae803a4a5a7af0d3f36406bc1f04db7432fd7b4f60ec45f4f99"
+      "sha256": "225546e8f78231cdb0ee7b7cc9e224e8f63321bf50cf36582cf5c06041ad83b5"
     },
     {
       "path": "public/models/robots/g2-bai-2.glb",
-      "bytes": 63184,
-      "triangles": 5012,
-      "nonDegenerate": 5012,
-      "colorVertices": 3252,
-      "height": 2.5499822833790353,
+      "bytes": 63740,
+      "triangles": 5264,
+      "nonDegenerate": 5264,
+      "colorVertices": 3368,
+      "height": 2.5499933321428605,
       "bounds": {
         "min": [
           -0.9995369637086071,
-          -2.520319952736827e-9,
-          -0.5756008685324732
+          -0.000011051284145344176,
+          -0.6149794493744912
         ],
         "max": [
           0.9995369617217875,
           2.5499822808587154,
-          0.5756000364902414
+          0.6149186667646945
         ]
       },
-      "sha256": "1e41411d6b4a064d2b07422a2e460ce5e96f80caa3f33c374ec42fb5b0515a4a"
+      "sha256": "5688f3d388e076e919dc9d28ee5c2256d71b28c2d1b1698c061e8862af8a80a1"
     },
     {
       "path": "public/models/robots/g2-bai-3.glb",
-      "bytes": 125656,
-      "triangles": 12112,
-      "nonDegenerate": 12112,
-      "colorVertices": 7606,
-      "height": 2.5500971301445827,
+      "bytes": 125088,
+      "triangles": 12408,
+      "nonDegenerate": 12408,
+      "colorVertices": 7741,
+      "height": 2.550115752051,
       "bounds": {
         "min": [
-          -1.6517043396559643,
-          -0.00006715456941064346,
-          -0.8889301654140705
+          -1.651704426014966,
+          -0.00008577647582808101,
+          -0.9490619760195965
         ],
         "max": [
-          1.6517045123739678,
+          1.6517043396559643,
           2.550029975575172,
-          0.8888567535571291
+          0.9490142537466609
         ]
       },
-      "sha256": "11c683d2bbd90613ff474feaa517329aeb76efc0a4f19c779e57ed06bfba0ba2"
+      "sha256": "86feacb06d230019bd573d948877701ecb039af9b618cc569f2a109aca5f5cd1"
     },
     {
       "path": "public/models/robots/g2-bai-4.glb",
-      "bytes": 86624,
-      "triangles": 8052,
-      "nonDegenerate": 8052,
-      "colorVertices": 5038,
-      "height": 2.5500184867967306,
+      "bytes": 91168,
+      "triangles": 8604,
+      "nonDegenerate": 8604,
+      "colorVertices": 5434,
+      "height": 2.5500771507953246,
       "bounds": {
         "min": [
           -1.592063609607635,
           -0.000004177895271739729,
-          -0.8533867041071035
+          -0.8938595608298756
         ],
         "max": [
           1.5920634651940873,
-          2.550014308901459,
-          0.8533246470529496
+          2.550072972900053,
+          0.8938360405949834
         ]
       },
-      "sha256": "435bfb2e734f067c55ae638a15617eb79e908947b8ce6fa0deeb9f98c52dd14a"
+      "sha256": "7297ee2a8306da50a1a2dbeb95ead05d12f0e13398ea974560bc83073a4cda39"
     },
     {
       "path": "public/models/robots/g2-bai-5.glb",
-      "bytes": 86012,
-      "triangles": 8132,
-      "nonDegenerate": 8132,
-      "colorVertices": 5102,
-      "height": 2.5500000701744074,
+      "bytes": 80540,
+      "triangles": 7704,
+      "nonDegenerate": 7704,
+      "colorVertices": 4794,
+      "height": 2.5500280132301705,
       "bounds": {
         "min": [
           -1.0877813928801885,
-          1.3511662899645671e-9,
-          -0.6679601164758123
+          -0.000027941704596752548,
+          -0.7105737140625633
         ],
         "max": [
           1.0877815102955992,
           2.5500000715255737,
-          0.6679894668360629
+          0.7105513614452228
         ]
       },
-      "sha256": "2257a1923734aff5c0beb0e658b3ebdedcc056e32ba1bc7e49f6216a92979777"
+      "sha256": "ebd42015fbc3f7523427bfc1335584d2d3c86feb47a2652b7d9459a475eccfa9"
     },
     {
       "path": "public/models/robots/g2-bai-6.glb",
-      "bytes": 75776,
-      "triangles": 6680,
-      "nonDegenerate": 6680,
-      "colorVertices": 4250,
-      "height": 2.549948069025306,
+      "bytes": 78044,
+      "triangles": 7072,
+      "nonDegenerate": 7072,
+      "colorVertices": 4450,
+      "height": 2.5500014737521015,
       "bounds": {
         "min": [
-          -1.072832852481035,
-          -6.035318356190089e-8,
-          -0.5428848088256067
+          -1.0528007378803252,
+          -8.549682883884913e-8,
+          -0.5703111910547953
         ],
         "max": [
-          1.0728329787445858,
-          2.5499480086721222,
-          0.5428870526671945
+          1.0528007358695959,
+          2.550001388255273,
+          0.5703205451921094
         ]
       },
-      "sha256": "c789fbaa75dc1b0322d40f92466027811f20f33576d0ee63d7fb78878c09cf25"
+      "sha256": "5c0a51a97ae9892633b2cb1edc33c5317e85972d77cba7c8a8a516d4570f5bba"
     },
     {
       "path": "public/models/robots/g2-bai-7.glb",
-      "bytes": 121528,
-      "triangles": 11916,
-      "nonDegenerate": 11916,
-      "colorVertices": 7646,
-      "height": 2.5500714118061842,
+      "bytes": 123248,
+      "triangles": 12256,
+      "nonDegenerate": 12256,
+      "colorVertices": 7788,
+      "height": 2.5500494524565576,
       "bounds": {
         "min": [
           -1.2231457470250575,
-          -8.89221496436221e-9,
-          -0.7759366779172127
+          0.000021950457411767932,
+          -0.823544203631016
         ],
         "max": [
           1.2231457760801732,
           2.5500714029139693,
-          0.7759891803868464
+          0.823526075862952
         ]
       },
-      "sha256": "35821ff05d277986e1ab0c6248b5d127b9d21e175c43a11453f062eb2ff63801"
+      "sha256": "438bbef17ac93095c5f8b7ea5b200dfb934663de8793f6480e758ec02b428c48"
     },
     {
       "path": "public/models/robots/g2-bai-8.glb",
-      "bytes": 77320,
-      "triangles": 6460,
-      "nonDegenerate": 6460,
-      "colorVertices": 4166,
+      "bytes": 76112,
+      "triangles": 6548,
+      "nonDegenerate": 6548,
+      "colorVertices": 4198,
       "height": 2.5500000892193455,
       "bounds": {
         "min": [
           -0.9555628922216741,
           -1.1073446160025924e-8,
-          -0.7757745278246446
+          -0.8210987639792009
         ],
         "max": [
           0.9555672934351414,
           2.5500000781458994,
-          0.7757124502054208
+          0.8210479441755587
         ]
       },
-      "sha256": "5dffb98a4c981e1d6cbf031185b4307badd6ac8f748c287b72acbedcd039d722"
+      "sha256": "e0c04fee02f96e4a25d129ae076d5d1ffe57ef092447be87baa8ef8746afcade"
     },
     {
       "path": "public/models/robots/g2-bai-9.glb",
-      "bytes": 84304,
-      "triangles": 7668,
-      "nonDegenerate": 7668,
-      "colorVertices": 4882,
-      "height": 2.550020610308927,
+      "bytes": 90168,
+      "triangles": 8296,
+      "nonDegenerate": 8296,
+      "colorVertices": 5322,
+      "height": 2.5500261405195612,
       "bounds": {
         "min": [
           -1.6959903434762396,
-          -0.000020525070067445306,
-          -0.8418617847305476
+          -0.000026055280701653416,
+          -0.876743868265742
         ],
         "max": [
           1.6959904405530892,
           2.5500000852388593,
-          0.8418617008566904
+          0.8768473243870611
         ]
       },
-      "sha256": "9ba32764b00bdf337e4f05a1fd2781df5652896edb7ebd943bb694d7207614dc"
+      "sha256": "4df7011e3a40eb3d6d79ffa9f297464eae0e17dcd623c3b47cc8caba92b4857c"
     },
     {
       "path": "public/models/robots/g3-bai-1.glb",
-      "bytes": 67288,
-      "triangles": 5576,
-      "nonDegenerate": 5576,
-      "colorVertices": 3595,
-      "height": 2.5499822833790353,
+      "bytes": 67344,
+      "triangles": 5872,
+      "nonDegenerate": 5872,
+      "colorVertices": 3731,
+      "height": 2.5499933321428605,
       "bounds": {
         "min": [
           -1.0179011994673886,
-          -2.520319952736827e-9,
-          -0.5756008685324732
+          -0.000011051284145344176,
+          -0.619153133103663
         ],
         "max": [
           1.017901211020387,
           2.5499822808587154,
-          0.5755978017732548
+          0.6191308850966551
         ]
       },
-      "sha256": "7253046d6cab807f8e06b7a9a9face57046aec656a1642e257127c30a00679d2"
+      "sha256": "be8d477fdfaedf1aa79b0262c69a1b9386af48a9b99c04eeed9420521a76235f"
     },
     {
       "path": "public/models/robots/g3-bai-10.glb",
-      "bytes": 84488,
-      "triangles": 7836,
-      "nonDegenerate": 7836,
-      "colorVertices": 4909,
-      "height": 2.5500184867967306,
+      "bytes": 84704,
+      "triangles": 8228,
+      "nonDegenerate": 8228,
+      "colorVertices": 5122,
+      "height": 2.549964965178856,
       "bounds": {
         "min": [
           -1.592063609607635,
           -0.000004177895271739729,
-          -0.8500136912291028
+          -0.8891406983559109
         ],
         "max": [
           1.5920634651940873,
-          2.550014308901459,
-          0.8500134499721896
+          2.549960787283584,
+          0.8890816763515955
         ]
       },
-      "sha256": "8e507de33bce38c6ed8bbcbbf3ad58c98e9045e9519c97009418573c3130002c"
+      "sha256": "42c52db659a04b78e086b75ac42916fcc3fa883f85325f254688cab45da04e86"
     },
     {
       "path": "public/models/robots/g3-bai-11.glb",
-      "bytes": 75040,
-      "triangles": 6644,
-      "nonDegenerate": 6644,
-      "colorVertices": 4218,
-      "height": 2.549948069025306,
+      "bytes": 74784,
+      "triangles": 6732,
+      "nonDegenerate": 6732,
+      "colorVertices": 4250,
+      "height": 2.5499480690253145,
       "bounds": {
         "min": [
           -1.072832852481035,
-          -6.035318356190089e-8,
-          -0.5428848088256067
+          -6.035319211061818e-8,
+          -0.5876320806693833
         ],
         "max": [
           1.0728329787445858,
           2.5499480086721222,
-          0.5428737061901638
+          0.5876404638975677
         ]
       },
-      "sha256": "5882eb16a5948dfde540264087f066fb56ec9f59b5288bb531eedf8d83a0489b"
+      "sha256": "9ee91c7b15e40bee93e301a375e442549f56e00162455b5a45261965a7014d44"
     },
     {
       "path": "public/models/robots/g3-bai-12.glb",
-      "bytes": 109840,
-      "triangles": 10752,
-      "nonDegenerate": 10752,
-      "colorVertices": 6643,
-      "height": 2.549999748014267,
+      "bytes": 112844,
+      "triangles": 11136,
+      "nonDegenerate": 11136,
+      "colorVertices": 6948,
+      "height": 2.5500273339567663,
       "bounds": {
         "min": [
-          -1.055888772029732,
-          -1.6083792075960446e-9,
-          -0.602794817584427
+          -1.0558605946259287,
+          -0.000027587550878442613,
+          -0.6432717060026246
         ],
         "max": [
           1.055888761450376,
           2.549999746405888,
-          0.6028052751686784
+          0.6433039908415172
         ]
       },
-      "sha256": "17a7705efadc107d6d8cc941e5d4029ca17590ae692c52c7fb9811cf6da6a1d3"
+      "sha256": "5fad8b517537f32d62e6c7aaad74378174e7cb7c59f5890d76a0461f22250d9d"
     },
     {
       "path": "public/models/robots/g3-bai-2.glb",
-      "bytes": 121592,
-      "triangles": 11548,
-      "nonDegenerate": 11548,
-      "colorVertices": 7261,
-      "height": 2.5500971301445827,
+      "bytes": 124568,
+      "triangles": 12064,
+      "nonDegenerate": 12064,
+      "colorVertices": 7625,
+      "height": 2.550115752051,
       "bounds": {
         "min": [
-          -1.6517043396559643,
-          -0.00006715456941064346,
-          -0.8888705377690551
+          -1.651704426014966,
+          -0.00008577647582808101,
+          -0.9453766127340553
         ],
         "max": [
-          1.6517045123739678,
+          1.6517043396559643,
           2.550029975575172,
-          0.888890981489422
+          0.9453501888581365
         ]
       },
-      "sha256": "a34a5d6a1a9f0a026a29158b9fe53c5625fc67087b0d2a593fae164a09d4b482"
+      "sha256": "841b80e3f424185a00f623a04969cc518a17573b5e84ff329a752e4b49ca9bc2"
     },
     {
       "path": "public/models/robots/g3-bai-3.glb",
-      "bytes": 90972,
+      "bytes": 92912,
       "triangles": 9108,
       "nonDegenerate": 9108,
       "colorVertices": 5621,
@@ -645,221 +645,221 @@
           0.7176198865197466
         ]
       },
-      "sha256": "4b0e47c095a671f043c1cfed6e698397c441bae08ac1e908105ffb6cb7badd04"
+      "sha256": "d8702c20f091c1da751b8ca8b3cc55d10907737fa96b392106f0797325f2093d"
     },
     {
       "path": "public/models/robots/g3-bai-4.glb",
-      "bytes": 89596,
-      "triangles": 8412,
-      "nonDegenerate": 8412,
-      "colorVertices": 5353,
-      "height": 2.550000198097421,
+      "bytes": 91804,
+      "triangles": 8716,
+      "nonDegenerate": 8716,
+      "colorVertices": 5529,
+      "height": 2.5500272142803744,
       "bounds": {
         "min": [
-          -1.0517682505353878,
-          -1.5750449833262792e-9,
-          -0.5242141356169817
+          -1.0517493963571984,
+          -0.00002701775799831413,
+          -0.5617403706013796
         ],
         "max": [
-          1.0517681767306317,
+          1.0517493225524424,
           2.550000196522376,
-          0.5242832690236889
+          0.5617550714152987
         ]
       },
-      "sha256": "eff3f1be09924bb0454cf3729039c056372a3323046dc4d8abd703d757f99bdf"
+      "sha256": "f81c00634f63a0e8aa2445874dc4ffc8ae88498869312c29d6f7bbcc1af88f7c"
     },
     {
       "path": "public/models/robots/g3-bai-5.glb",
-      "bytes": 84344,
-      "triangles": 7580,
-      "nonDegenerate": 7580,
-      "colorVertices": 4844,
-      "height": 2.550020610308927,
+      "bytes": 85816,
+      "triangles": 7920,
+      "nonDegenerate": 7920,
+      "colorVertices": 4996,
+      "height": 2.5500261405195612,
       "bounds": {
         "min": [
           -1.6959903434762396,
-          -0.000020525070067445306,
-          -0.8418617847305476
+          -0.000026055280701653416,
+          -0.8809250744920909
         ],
         "max": [
           1.6959904405530892,
           2.5500000852388593,
-          0.8418617008566904
+          0.8810040846295083
         ]
       },
-      "sha256": "d89997df889ae72923e8c913eea5ab8a65713f35d2c4b919b75ee88eee7569c5"
+      "sha256": "49b6fea9d24b534fad02490a487cab8ba531a1a65bf096b9e03e019eda82da99"
     },
     {
       "path": "public/models/robots/g3-bai-6.glb",
-      "bytes": 75328,
-      "triangles": 6604,
-      "nonDegenerate": 6604,
-      "colorVertices": 4247,
+      "bytes": 73972,
+      "triangles": 6656,
+      "nonDegenerate": 6656,
+      "colorVertices": 4244,
       "height": 2.5500000892193455,
       "bounds": {
         "min": [
           -0.9391817476980535,
           -1.1073446160025924e-8,
-          -0.7757745278246446
+          -0.8210987639792009
         ],
         "max": [
           0.9391862267868447,
           2.5500000781458994,
-          0.7757424424256143
+          0.8210479441755587
         ]
       },
-      "sha256": "e5db1058d2a247a57496a3163eaae5f58e5cf33b0301d08a6259be61acd56385"
+      "sha256": "97e6e17a8aa5ece73278b2580f6a83a76c3bb642656ab81ae5e3ba0bb3db6b9b"
     },
     {
       "path": "public/models/robots/g3-bai-7.glb",
-      "bytes": 112284,
-      "triangles": 10752,
-      "nonDegenerate": 10752,
-      "colorVertices": 6910,
-      "height": 2.5500714118061842,
+      "bytes": 117796,
+      "triangles": 11504,
+      "nonDegenerate": 11504,
+      "colorVertices": 7418,
+      "height": 2.5500494524565576,
       "bounds": {
         "min": [
           -1.2078946863178999,
-          -8.89221496436221e-9,
-          -0.7759366779172127
+          0.000021950457411767932,
+          -0.8193029755273783
         ],
         "max": [
           1.2078948954697117,
           2.5500714029139693,
-          0.7759556668534674
+          0.8192999738564053
         ]
       },
-      "sha256": "e95e22ea34e9e6c6baf7a1a1321f37935a40792aec689483ed0c3c3cc0c823c2"
+      "sha256": "36dd467d459082f593b75383f8b6f982fb713889e3999038cca4df1b14234a74"
     },
     {
       "path": "public/models/robots/g3-bai-8.glb",
-      "bytes": 89744,
-      "triangles": 8696,
-      "nonDegenerate": 8696,
-      "colorVertices": 5434,
-      "height": 2.5500000701744074,
+      "bytes": 88760,
+      "triangles": 8752,
+      "nonDegenerate": 8752,
+      "colorVertices": 5452,
+      "height": 2.550028010923317,
       "bounds": {
         "min": [
           -1.106913261957871,
-          1.3511662899645671e-9,
-          -0.6679601164758123
+          -0.000027939397743516337,
+          -0.7105970734953798
         ],
         "max": [
           1.106928756783876,
           2.5500000715255737,
-          0.667979962527642
+          0.7105948372299625
         ]
       },
-      "sha256": "d5381b8ea8f8bac598cae50c8d88a7477b5b55cac2d9684f70cc249192c6663b"
+      "sha256": "3fc00b790825455fd5a97ce7b7c996c2e11e1a63e4e38d6a29a8b9f24f4551a2"
     },
     {
       "path": "public/models/robots/g3-bai-9.glb",
-      "bytes": 90676,
-      "triangles": 8080,
-      "nonDegenerate": 8080,
-      "colorVertices": 5149,
-      "height": 2.549999821061477,
+      "bytes": 91436,
+      "triangles": 8420,
+      "nonDegenerate": 8420,
+      "colorVertices": 5292,
+      "height": 2.5500283563722492,
       "bounds": {
         "min": [
-          -1.0006687991395875,
-          -1.6944463610002458e-9,
-          -1.2452219057960783
+          -0.9788439822560946,
+          -0.00002843199280015002,
+          -1.2430166243100822
         ],
         "max": [
-          1.000684420906854,
-          2.549999819367031,
-          1.2451396029620372
+          0.9787626878035722,
+          2.549999924379449,
+          1.2430185096565283
         ]
       },
-      "sha256": "63524f6308121ad0b58f9d21bd3502fdf700ab77303ef5d23ec84efdc1f2fd04"
+      "sha256": "c1a33b17be3d9511f2587bea5c82c51c675ad5f8608038a9332b82fd0d33dea3"
     },
     {
       "path": "public/models/robots/g4-bai-1.glb",
-      "bytes": 85652,
-      "triangles": 7764,
-      "nonDegenerate": 7764,
-      "colorVertices": 4954,
-      "height": 2.550020610308927,
+      "bytes": 80108,
+      "triangles": 7424,
+      "nonDegenerate": 7424,
+      "colorVertices": 4684,
+      "height": 2.5500261405195612,
       "bounds": {
         "min": [
           -1.6959903434762396,
-          -0.000020525070067445306,
-          -0.8418617847305476
+          -0.000026055280701653416,
+          -0.8809250744920909
         ],
         "max": [
           1.6959904405530892,
           2.5500000852388593,
-          0.8418617008566904
+          0.8810129543302061
         ]
       },
-      "sha256": "d6a143d134cb78c9c9ab19f5949d2d4ed8c020ca4bf276fed4c64c89a9a5940c"
+      "sha256": "40a60b9e1725d98cee5b0138452180305aa1e6aa8b2dca86e5f8c822b574b8fc"
     },
     {
       "path": "public/models/robots/g4-bai-10.glb",
-      "bytes": 125020,
-      "triangles": 12076,
-      "nonDegenerate": 12076,
-      "colorVertices": 7571,
-      "height": 2.5500971301445827,
+      "bytes": 128648,
+      "triangles": 12584,
+      "nonDegenerate": 12584,
+      "colorVertices": 7948,
+      "height": 2.550115752051,
       "bounds": {
         "min": [
-          -1.6517043396559643,
-          -0.00006715456941064346,
-          -0.8889301654140705
+          -1.651704426014966,
+          -0.00008577647582808101,
+          -0.9432634871642346
         ],
         "max": [
-          1.6517045123739678,
+          1.6517043396559643,
           2.550029975575172,
-          0.8888807468212676
+          0.9432130770807702
         ]
       },
-      "sha256": "5f61871c9b10545a088c2f46e9a448870a10588f7cfb932d20144692ee3d1af0"
+      "sha256": "39ea4578ad9940651aca78d13d987ceda2e1f82a0eca95b8daaa3d386c719830"
     },
     {
       "path": "public/models/robots/g4-bai-11.glb",
-      "bytes": 97980,
-      "triangles": 9196,
-      "nonDegenerate": 9196,
-      "colorVertices": 5808,
-      "height": 2.549999821061477,
+      "bytes": 105016,
+      "triangles": 9980,
+      "nonDegenerate": 9980,
+      "colorVertices": 6302,
+      "height": 2.5500294196817546,
       "bounds": {
         "min": [
-          -1.0091972105279847,
-          -1.6944463610002458e-9,
-          -1.2452219057960783
+          -1.0159931586647701,
+          -0.000029261940175835666,
+          -1.2752547891623183
         ],
         "max": [
-          1.0092495399464312,
-          2.549999819367031,
-          1.2451396029620372
+          1.0160119439115842,
+          2.5500001577415787,
+          1.2753014608247464
         ]
       },
-      "sha256": "9ff35464b14d0d97448f156a9b304499cb47a1ce41a43d11d7abd5c663d2a19e"
+      "sha256": "492674f9c07161a677c36bc4760e8c7fe82b212682cf188e18dc18caeabcb3ad"
     },
     {
       "path": "public/models/robots/g4-bai-12.glb",
-      "bytes": 92016,
-      "triangles": 8432,
-      "nonDegenerate": 8432,
-      "colorVertices": 5319,
-      "height": 2.5500000701744074,
+      "bytes": 92788,
+      "triangles": 8728,
+      "nonDegenerate": 8728,
+      "colorVertices": 5444,
+      "height": 2.550028010923317,
       "bounds": {
         "min": [
           -1.1178458024489544,
-          1.3511662899645671e-9,
-          -0.6679264281874577
+          -0.000027939397743516337,
+          -0.7105720282870888
         ],
         "max": [
           1.1178456676054225,
           2.5500000715255737,
-          0.6679784618574605
+          0.7105885895863999
         ]
       },
-      "sha256": "6bf4cdf78aaedfadb615d5e18a37d41b85d8e7f3ebd1d8d897898bf41dfc2c50"
+      "sha256": "4aafa9193a04ad2ded879663d01777a22f2b455340f6fda399a2c9ea49542416"
     },
     {
       "path": "public/models/robots/g4-bai-2.glb",
-      "bytes": 92300,
+      "bytes": 91900,
       "triangles": 8976,
       "nonDegenerate": 8976,
       "colorVertices": 5542,
@@ -876,242 +876,242 @@
           0.7176198865197466
         ]
       },
-      "sha256": "e60f6e674dc81d91db7039796471c92e6ac98ec7f283c2684e56586890076050"
+      "sha256": "80b97b540535d4e1acd0bfbfa83c6e9da6f4cb8a2b248bee457ccb44ce01cc6c"
     },
     {
       "path": "public/models/robots/g4-bai-3.glb",
-      "bytes": 112424,
-      "triangles": 10788,
-      "nonDegenerate": 10788,
-      "colorVertices": 6932,
-      "height": 2.549935241464195,
+      "bytes": 112916,
+      "triangles": 11040,
+      "nonDegenerate": 11040,
+      "colorVertices": 7042,
+      "height": 2.5499132821145682,
       "bounds": {
         "min": [
           -1.2139950893826494,
-          -8.89221496436221e-9,
-          -0.7759366779172127
+          0.000021950457411767932,
+          -0.823544203631016
         ],
         "max": [
           1.2139951621060163,
           2.54993523257198,
-          0.7759579574639941
+          0.823526075862952
         ]
       },
-      "sha256": "5edcf80dc7f28f6d70915dbcfd53dbc1a62f39c27e6f6d3554ef0586894c8606"
+      "sha256": "9942b316e8990e8ec45fd13c6845ed3329db121932b164047d2965b895b9e0cf"
     },
     {
       "path": "public/models/robots/g4-bai-4.glb",
-      "bytes": 83128,
-      "triangles": 7444,
-      "nonDegenerate": 7444,
-      "colorVertices": 4736,
-      "height": 2.5499752411471626,
+      "bytes": 80812,
+      "triangles": 7496,
+      "nonDegenerate": 7496,
+      "colorVertices": 4743,
+      "height": 2.54991877713595,
       "bounds": {
         "min": [
           -1.592063609607635,
           0.00003906775429629583,
-          -0.8500606241401554
+          -0.8972828435477138
         ],
         "max": [
           1.5920634651940873,
-          2.550014308901459,
-          0.8500603828832423
+          2.5499578448902462,
+          0.8972338893994318
         ]
       },
-      "sha256": "73048677c04d40e686e62fc4351ab6b93fb5891b4681bb3ea8df48bcfbfdb170"
+      "sha256": "67238417af704c9a9171542fc9150f91c664c442b24f2a0e0f0f19ffa95a02a2"
     },
     {
       "path": "public/models/robots/g4-bai-5.glb",
-      "bytes": 79612,
-      "triangles": 7160,
-      "nonDegenerate": 7160,
-      "colorVertices": 4566,
-      "height": 2.549948069025306,
+      "bytes": 84752,
+      "triangles": 7876,
+      "nonDegenerate": 7876,
+      "colorVertices": 5034,
+      "height": 2.5499480690253145,
       "bounds": {
         "min": [
           -1.0836151464563883,
-          -6.035318356190089e-8,
-          -0.5428848088256067
+          -6.035319211061818e-8,
+          -0.5811627564382356
         ],
         "max": [
           1.0836150169278085,
           2.5499480086721222,
-          0.5428591548571318
+          0.5811733663176586
         ]
       },
-      "sha256": "f0e9b27d993f57ad0c33111ffb05be2b76ca4a0a7eddb6cb26630074fded40e2"
+      "sha256": "2c64018c91cd96e4ce1bd9a0e9876d8d781123df0059cb83654de01378726edd"
     },
     {
       "path": "public/models/robots/g4-bai-6.glb",
-      "bytes": 75756,
-      "triangles": 6804,
-      "nonDegenerate": 6804,
-      "colorVertices": 4345,
+      "bytes": 75796,
+      "triangles": 6984,
+      "nonDegenerate": 6984,
+      "colorVertices": 4438,
       "height": 2.5500000892193455,
       "bounds": {
         "min": [
           -0.944642129205927,
           -1.1073446160025924e-8,
-          -0.7757745278246446
+          -0.8183217274032055
         ],
         "max": [
           0.9445664763728222,
           2.5500000781458994,
-          0.7757124502054208
+          0.8183053273712508
         ]
       },
-      "sha256": "a27dce7b8f8dc3460d60998e9d61941dd002827677c3cdba1fc2d1b4cc1c7f18"
+      "sha256": "e2fd932c539899f51f9370e858d8f28e6c4343970f02a6ca4662e9009e7ac74e"
     },
     {
       "path": "public/models/robots/g4-bai-7.glb",
-      "bytes": 66380,
-      "triangles": 5488,
-      "nonDegenerate": 5488,
-      "colorVertices": 3552,
-      "height": 2.550000190606081,
+      "bytes": 67356,
+      "triangles": 5740,
+      "nonDegenerate": 5740,
+      "colorVertices": 3663,
+      "height": 2.550011239369906,
       "bounds": {
         "min": [
           -1.0283950144126095,
-          -2.520319952736827e-9,
-          -0.5756000524252649
+          -0.000011051284145344176,
+          -0.6164490315748115
         ],
         "max": [
           1.0283950504697401,
           2.550000188085761,
-          0.5755661260834909
+          0.6164727681390629
         ]
       },
-      "sha256": "b454106dcf67a37458eb2b5ea3260c6e54151fe0d3cfc3509cac2ee6635b997f"
+      "sha256": "573841da43482bd712185707a9734d9167873daeea36a74a7db686fdc424a406"
     },
     {
       "path": "public/models/robots/g4-bai-8.glb",
-      "bytes": 107112,
-      "triangles": 10452,
-      "nonDegenerate": 10452,
-      "colorVertices": 6522,
-      "height": 2.549999748014267,
+      "bytes": 110192,
+      "triangles": 10844,
+      "nonDegenerate": 10844,
+      "colorVertices": 6729,
+      "height": 2.550027331679207,
       "bounds": {
         "min": [
-          -1.046984051447069,
-          -1.6083792075960446e-9,
-          -0.602794817584427
+          -1.0469575483195368,
+          -0.0000275852733188503,
+          -0.6411152546581346
         ],
         "max": [
           1.0469839979353424,
           2.549999746405888,
-          0.6028255845016539
+          0.6411281564901714
         ]
       },
-      "sha256": "57ac4f860a9d73daf7ec62199d54f625e32da803f3bd5cf3484729d9758f1815"
+      "sha256": "492c71493f45334e0ce8ef6ce24e3a9bb825e3662e772bb0f2c5b2198c0b0f4c"
     },
     {
       "path": "public/models/robots/g4-bai-9.glb",
-      "bytes": 89900,
-      "triangles": 8324,
-      "nonDegenerate": 8324,
-      "colorVertices": 5325,
-      "height": 2.550000198097421,
+      "bytes": 87912,
+      "triangles": 8376,
+      "nonDegenerate": 8376,
+      "colorVertices": 5318,
+      "height": 2.5500272142803744,
       "bounds": {
         "min": [
           -1.0517682505353878,
-          -1.5750449833262792e-9,
-          -0.5242141356169817
+          -0.00002701775799831413,
+          -0.5680823197066424
         ],
         "max": [
           1.0517681767306317,
           2.550000196522376,
-          0.5242206048048257
+          0.5680846248615506
         ]
       },
-      "sha256": "b8705c4c7c69d3b9a4a29cd15652d9b11f6952a0843f773bdc5127b2332f181d"
+      "sha256": "b8d4d3ca98bdced51d6146f37dd881e179f2f53daa3096c06ef94dc326685142"
     },
     {
       "path": "public/models/robots/g5-bai-1.glb",
-      "bytes": 83992,
-      "triangles": 7820,
-      "nonDegenerate": 7820,
-      "colorVertices": 4906,
-      "height": 2.5500000701744074,
+      "bytes": 85256,
+      "triangles": 8196,
+      "nonDegenerate": 8196,
+      "colorVertices": 5084,
+      "height": 2.5500280132301705,
       "bounds": {
         "min": [
           -1.0877813928801885,
-          1.3511662899645671e-9,
-          -0.6679601164758123
+          -0.000027941704596752548,
+          -0.710563640275105
         ],
         "max": [
           1.0877815102955992,
           2.5500000715255737,
-          0.6679527061503044
+          0.710571229127747
         ]
       },
-      "sha256": "b6a36e4ccb89e5403d61558f03ff7020228236a0aa6ad472e362f6609cc6714b"
+      "sha256": "96470585c3878ff594fd979eec44d77a3799b36fbc26c421a2528f67bd8604eb"
     },
     {
       "path": "public/models/robots/g5-bai-10.glb",
-      "bytes": 121788,
-      "triangles": 11636,
-      "nonDegenerate": 11636,
-      "colorVertices": 7295,
-      "height": 2.5500971301445827,
+      "bytes": 121216,
+      "triangles": 11844,
+      "nonDegenerate": 11844,
+      "colorVertices": 7387,
+      "height": 2.550115752051,
       "bounds": {
         "min": [
-          -1.6517043396559643,
-          -0.00006715456941064346,
-          -0.8888705377690551
+          -1.651704426014966,
+          -0.00008577647582808101,
+          -0.9453766127340553
         ],
         "max": [
-          1.6517045123739678,
+          1.6517043396559643,
           2.550029975575172,
-          0.8889091508068993
+          0.9453501888581365
         ]
       },
-      "sha256": "b04f84d89e7e5366736c4eafeef623964926da5ba8e91d9011df69c17f81fe63"
+      "sha256": "6efcf0182225f2f34eba7a3a9633519042397e6493149adcca4d1aac28477dd5"
     },
     {
       "path": "public/models/robots/g5-bai-11.glb",
-      "bytes": 86460,
-      "triangles": 7852,
-      "nonDegenerate": 7852,
-      "colorVertices": 4967,
-      "height": 2.550020610308927,
+      "bytes": 87588,
+      "triangles": 8192,
+      "nonDegenerate": 8192,
+      "colorVertices": 5119,
+      "height": 2.5500261405195612,
       "bounds": {
         "min": [
           -1.6959903434762396,
-          -0.000020525070067445306,
-          -0.8418617847305476
+          -0.000026055280701653416,
+          -0.8809250744920909
         ],
         "max": [
           1.6959904405530892,
           2.5500000852388593,
-          0.8418617008566904
+          0.8810351930774167
         ]
       },
-      "sha256": "3474cb1e8076913c01adde34ef069592094116ae196517daffea10ff4c244e15"
+      "sha256": "8672fec87594079549b3d38de25093ff8fd50430b88d1ad2302d30b1a3e2b2a9"
     },
     {
       "path": "public/models/robots/g5-bai-12.glb",
-      "bytes": 94264,
-      "triangles": 8468,
-      "nonDegenerate": 8468,
-      "colorVertices": 5413,
-      "height": 2.549999821061477,
+      "bytes": 93496,
+      "triangles": 8660,
+      "nonDegenerate": 8660,
+      "colorVertices": 5507,
+      "height": 2.5500292157277373,
       "bounds": {
         "min": [
-          -1.0319397203699037,
-          -1.6944463610002458e-9,
-          -1.2452219057960783
+          -1.0468784240324407,
+          -0.000029480335844614403,
+          -1.2920878115042016
         ],
         "max": [
-          1.031939595568943,
-          2.549999819367031,
-          1.2451396029620372
+          1.0468784287826054,
+          2.549999735391893,
+          1.2920214533301857
         ]
       },
-      "sha256": "0520962883bb0e889dbed4a3f9a89f00ca7c402c17b3603b5ff00e6c2009e755"
+      "sha256": "6a55c9ff5d8edb6c5e5d06534eae58a9c8690ceb722e08e327a0d43d0c563dbf"
     },
     {
       "path": "public/models/robots/g5-bai-2.glb",
-      "bytes": 87508,
+      "bytes": 87220,
       "triangles": 8312,
       "nonDegenerate": 8312,
       "colorVertices": 5126,
@@ -1128,154 +1128,154 @@
           0.7176198865197466
         ]
       },
-      "sha256": "8b4db091388686df662e04e74f4e395f36d7aed2a10e8dfbd7d447983cbf696a"
+      "sha256": "1977a2ff30812c278c9712804a0b8e96552f8c043d905c82e5c61636f695837d"
     },
     {
       "path": "public/models/robots/g5-bai-3.glb",
-      "bytes": 80388,
-      "triangles": 7016,
-      "nonDegenerate": 7016,
-      "colorVertices": 4507,
+      "bytes": 84812,
+      "triangles": 7732,
+      "nonDegenerate": 7732,
+      "colorVertices": 4981,
       "height": 2.5500000892193455,
       "bounds": {
         "min": [
           -0.9719441112511007,
           -1.1073446160025924e-8,
-          -0.7757745278246446
+          -0.8145608038695134
         ],
         "max": [
-          0.9719485085883548,
+          0.9719486393994998,
           2.5500000781458994,
-          0.7757424424256143
+          0.8145087727125043
         ]
       },
-      "sha256": "7fc44fd9a0b1ae8dddacfc04fea5d3e866dd7640f1bcf2af266a7e96f1769806"
+      "sha256": "1bcf30ef3fc3b2030c00d06a1837cfde937eec1a018bb05e39d76ed620cc6c1d"
     },
     {
       "path": "public/models/robots/g5-bai-4.glb",
-      "bytes": 86020,
-      "triangles": 7840,
-      "nonDegenerate": 7840,
-      "colorVertices": 5015,
-      "height": 2.549948069025306,
+      "bytes": 84492,
+      "triangles": 7984,
+      "nonDegenerate": 7984,
+      "colorVertices": 5070,
+      "height": 2.5499480690253145,
       "bounds": {
         "min": [
           -1.1806554141294114,
-          -6.035318356190089e-8,
-          -0.5428848088256067
+          -6.035319211061818e-8,
+          -0.584933860356788
         ],
         "max": [
           1.1806552810938626,
           2.5499480086721222,
-          0.5428870544069013
+          0.5849273382116449
         ]
       },
-      "sha256": "763aff09a574b1f559041a66860c6a89cc15ba42ed841804cc748507312a1a8e"
+      "sha256": "ab7270eab23d8df12601f05afd3c32c26aeb78dd556be8804a626de8fb3daa5c"
     },
     {
       "path": "public/models/robots/g5-bai-5.glb",
-      "bytes": 81168,
-      "triangles": 7288,
-      "nonDegenerate": 7288,
-      "colorVertices": 4576,
-      "height": 2.5500184867967306,
+      "bytes": 80088,
+      "triangles": 7664,
+      "nonDegenerate": 7664,
+      "colorVertices": 4760,
+      "height": 2.5500720184669774,
       "bounds": {
         "min": [
           -1.592063609607635,
           -0.000004177895271739729,
-          -0.8500136912291028
+          -0.8938307308082558
         ],
         "max": [
           1.5920634651940873,
-          2.550014308901459,
-          0.8500134499721896
+          2.5500678405717054,
+          0.893836794596415
         ]
       },
-      "sha256": "f2da64a5b3b916518959cf19dbba4c1660c2427115e7d776a0d3b347ae943b8f"
+      "sha256": "786a552572ad463d2bdb71e52a312db241055835ea8d7beeaf9e0ff66b251bf4"
     },
     {
       "path": "public/models/robots/g5-bai-6.glb",
-      "bytes": 89596,
-      "triangles": 8412,
-      "nonDegenerate": 8412,
-      "colorVertices": 5353,
-      "height": 2.550000198097421,
+      "bytes": 91936,
+      "triangles": 8716,
+      "nonDegenerate": 8716,
+      "colorVertices": 5531,
+      "height": 2.5500272142803744,
       "bounds": {
         "min": [
-          -1.0517682505353878,
-          -1.5750449833262792e-9,
-          -0.5242141356169817
+          -1.0516602898612355,
+          -0.00002701775799831413,
+          -0.5617403706013796
         ],
         "max": [
-          1.0517681767306317,
+          1.0516602160564794,
           2.550000196522376,
-          0.5242832690236889
+          0.5617550714152987
         ]
       },
-      "sha256": "783f7272183e33a8f0ae74a2826f33baea6e28fe2c7b17ee212cd4a6f44b832a"
+      "sha256": "12c2018a7272d0a59a3eff422a77428ef27a38f52e4c07d32a3397827abdcde2"
     },
     {
       "path": "public/models/robots/g5-bai-7.glb",
-      "bytes": 115856,
-      "triangles": 11420,
-      "nonDegenerate": 11420,
-      "colorVertices": 7117,
-      "height": 2.549999748014267,
+      "bytes": 113608,
+      "triangles": 11472,
+      "nonDegenerate": 11472,
+      "colorVertices": 7114,
+      "height": 2.5499756260516073,
       "bounds": {
         "min": [
           -1.0739681124876483,
-          -1.6083792075960446e-9,
-          -0.602794817584427
+          0.00002412035428045467,
+          -0.6475914259728509
         ],
         "max": [
           1.0739681490451574,
           2.549999746405888,
-          0.6028420499163266
+          0.6476371517993786
         ]
       },
-      "sha256": "36ece2c0d241e8bab6ae9c4706b8b77aaade3595ac88bf2540dab59247ad8fa6"
+      "sha256": "80b84a1cd786425a54183655f4b5f1d04b8ffd377fb9207d404632e171d95354"
     },
     {
       "path": "public/models/robots/g5-bai-8.glb",
-      "bytes": 70860,
-      "triangles": 5960,
-      "nonDegenerate": 5960,
-      "colorVertices": 3836,
-      "height": 2.5500087241208838,
+      "bytes": 73716,
+      "triangles": 6432,
+      "nonDegenerate": 6432,
+      "colorVertices": 4180,
+      "height": 2.549992947614819,
       "bounds": {
         "min": [
           -1.0152777457310833,
-          -0.000008536035122741481,
-          -0.5756044851190163
+          0.000007240470941693999,
+          -0.6148904119684505
         ],
         "max": [
           1.015330398533911,
           2.550000188085761,
-          0.5755466090954744
+          0.6149626901512372
         ]
       },
-      "sha256": "318847749bffe3b09f6eeb5e41e0794fe5a4ebb85b3456f8e268131efd485282"
+      "sha256": "7e81556b1b45e6e7571ea4b728d7015340e7a75d76085c603c8b5ed23f21dc98"
     },
     {
       "path": "public/models/robots/g5-bai-9.glb",
-      "bytes": 117264,
-      "triangles": 11548,
-      "nonDegenerate": 11548,
-      "colorVertices": 7406,
-      "height": 2.5500714118061842,
+      "bytes": 124024,
+      "triangles": 12456,
+      "nonDegenerate": 12456,
+      "colorVertices": 7957,
+      "height": 2.5500495110356325,
       "bounds": {
         "min": [
           -1.2261960147214381,
-          -8.89221496436221e-9,
-          -0.7759366779172127
+          0.000021891878336899318,
+          -0.8193031038047659
         ],
         "max": [
           1.2261961261849592,
           2.5500714029139693,
-          0.7759715141583945
+          0.8192671684456629
         ]
       },
-      "sha256": "08cd474a7fa15d8e4ef4c461abb98c33fbfe5f5346e611aded2dc596f2e70762"
+      "sha256": "29636697e3a5e1004c168e83747afd3c7c456637d2b815d0591a7b0643b9ef22"
     },
     {
       "path": "public/models/gates/zone-1.glb",

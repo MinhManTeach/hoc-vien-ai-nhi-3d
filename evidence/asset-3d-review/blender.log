@@ -1,0 +1,1141 @@
+/Users/daongan/.openmausbot/task-workspaces/995bc783-bd38-4123-bba1-b43286b6faf8/0974f1af-5901-4375-99b5-79ec544fdbfd/academy/scripts/blender/build_assets.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+21:12:39 | INFO: Starting glTF 2.0 export
+21:12:39 | INFO: Extracting primitive: Sphere
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Cube
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Joyful arch
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Cube.001
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Cube.004
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Cylinder.002
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Star badge
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Finished glTF 2.0 export in 0.02047586441040039 s
+
+ROBOT_DONE bai-1 box 322868
+/Users/daongan/.openmausbot/task-workspaces/995bc783-bd38-4123-bba1-b43286b6faf8/0974f1af-5901-4375-99b5-79ec544fdbfd/academy/scripts/blender/build_assets.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal
+21:12:39 | INFO: Starting glTF 2.0 export
+21:12:39 | INFO: Extracting primitive: Cylinder
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Cube.001
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Cube.019
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Cube
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Sphere
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Cube.018
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Extracting primitive: Cylinder.001
+21:12:39 | INFO: Primitives created: 1
+21:12:39 | INFO: Finished glTF 2.0 export in 0.018072843551635742 s
+
+ROBOT_DONE bai-2 tank 383388
+21:12:40 | INFO: Starting glTF 2.0 export
+21:12:40 | INFO: Extracting primitive: Sphere.012
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere.006
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Cylinder
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere.001
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere.005
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere.003
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere.002
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Finished glTF 2.0 export in 0.017322778701782227 s
+
+ROBOT_DONE bai-3 owl 299460
+21:12:40 | INFO: Starting glTF 2.0 export
+21:12:40 | INFO: Extracting primitive: Sphere
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Cube
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere.005
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Cube.001
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Curved arm.004
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere.004
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere.002
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Torus
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Finished glTF 2.0 export in 0.018062114715576172 s
+
+ROBOT_DONE bai-4 bulb 360736
+21:12:40 | INFO: Starting glTF 2.0 export
+21:12:40 | INFO: Extracting primitive: Cylinder
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Torus
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere.003
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Cylinder.001
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere.002
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Extracting primitive: Sphere.006
+21:12:40 | INFO: Primitives created: 1
+21:12:40 | INFO: Finished glTF 2.0 export in 0.015197992324829102 s
+
+ROBOT_DONE bai-5 bee 312912
+21:12:41 | INFO: Starting glTF 2.0 export
+21:12:41 | INFO: Extracting primitive: Wheel fork
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Sphere
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Sphere.001
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Torus
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cube
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cylinder.002
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cylinder
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Finished glTF 2.0 export in 0.014101982116699219 s
+
+ROBOT_DONE bai-6 mono 250048
+21:12:41 | INFO: Starting glTF 2.0 export
+21:12:41 | INFO: Extracting primitive: Sphere.005
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Sphere
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Joyful arch.002
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cylinder.001
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Sphere.001
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cube.001
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cube.002
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Torus
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Finished glTF 2.0 export in 0.016035079956054688 s
+
+ROBOT_DONE bai-7 sub 253700
+21:12:41 | INFO: Starting glTF 2.0 export
+21:12:41 | INFO: Extracting primitive: Sphere.010
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cone.001
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Sphere
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Sphere.008
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cat leg
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Sphere.007
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Star badge
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Finished glTF 2.0 export in 0.014538049697875977 s
+
+ROBOT_DONE bai-8 cat 234288
+21:12:41 | INFO: Starting glTF 2.0 export
+21:12:41 | INFO: Extracting primitive: Rabbit aerial
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cube.002
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Joyful arch.004
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cube
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cube.003
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Sphere.001
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Sphere.002
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Extracting primitive: Cylinder
+21:12:41 | INFO: Primitives created: 1
+21:12:41 | INFO: Finished glTF 2.0 export in 0.015024900436401367 s
+
+ROBOT_DONE bai-9 tv 197412
+21:12:42 | INFO: Starting glTF 2.0 export
+21:12:42 | INFO: Extracting primitive: Cylinder
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Articulated spider leg
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Torus
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.003
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Cylinder.001
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.014
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Star badge
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Finished glTF 2.0 export in 0.017713069915771484 s
+
+ROBOT_DONE bai-10 spider 363100
+21:12:42 | INFO: Starting glTF 2.0 export
+21:12:42 | INFO: Extracting primitive: Sphere
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.011
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Cube
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.003
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Cube.001
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.002
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Cylinder.001
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Star badge
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Finished glTF 2.0 export in 0.017449140548706055 s
+
+ROBOT_DONE bai-11 egg 295120
+21:12:42 | INFO: Starting glTF 2.0 export
+21:12:42 | INFO: Extracting primitive: Sphere.001
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Cube.008
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Cube.001
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.004
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Cube.007
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.005
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Cone
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Finished glTF 2.0 export in 0.017177820205688477 s
+
+ROBOT_DONE bai-12 dino 286660
+21:12:42 | INFO: Starting glTF 2.0 export
+21:12:42 | INFO: Extracting primitive: Sphere.012
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.006
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.001
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.005
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.003
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Extracting primitive: Sphere.002
+21:12:42 | INFO: Primitives created: 1
+21:12:42 | INFO: Finished glTF 2.0 export in 0.01491999626159668 s
+
+ROBOT_DONE g2-bai-1 owl 286152
+21:12:43 | INFO: Starting glTF 2.0 export
+21:12:43 | INFO: Extracting primitive: Rabbit aerial.002
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Cube.002
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Sphere.002
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Cube
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Cube.003
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Sphere.001
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Sphere.004
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Cylinder
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Finished glTF 2.0 export in 0.014183998107910156 s
+
+ROBOT_DONE g2-bai-2 tv 178320
+21:12:43 | INFO: Starting glTF 2.0 export
+21:12:43 | INFO: Extracting primitive: Cylinder
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Articulated spider leg.006
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Torus
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Sphere.003
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Sphere
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Cylinder.001
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Sphere.014
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Star badge
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Finished glTF 2.0 export in 0.018692731857299805 s
+
+ROBOT_DONE g2-bai-3 spider 395812
+21:12:43 | INFO: Starting glTF 2.0 export
+21:12:43 | INFO: Extracting primitive: Spectacle bridge.003
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Sphere
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Sphere.001
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Cylinder.005
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Sphere.002
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Cylinder.001
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Cube
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Extracting primitive: Torus
+21:12:43 | INFO: Primitives created: 1
+21:12:43 | INFO: Finished glTF 2.0 export in 0.02500605583190918 s
+
+ROBOT_DONE g2-bai-4 sub 281052
+21:12:44 | INFO: Starting glTF 2.0 export
+21:12:44 | INFO: Extracting primitive: Sphere
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Cube
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Joyful arch.006
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Cube.001
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Sphere.002
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Cube.005
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Star badge
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Finished glTF 2.0 export in 0.014448881149291992 s
+
+ROBOT_DONE g2-bai-5 egg 248488
+21:12:44 | INFO: Starting glTF 2.0 export
+21:12:44 | INFO: Extracting primitive: Wheel fork.001
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Sphere
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Sphere.003
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Torus
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Cube
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Sphere.002
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Cylinder
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Finished glTF 2.0 export in 0.014117956161499023 s
+
+ROBOT_DONE g2-bai-6 mono 231088
+21:12:44 | INFO: Starting glTF 2.0 export
+21:12:44 | INFO: Extracting primitive: Cylinder
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Cube.001
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Joyful arch.008
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Cube
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Sphere
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Sphere.002
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Cylinder.001
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Finished glTF 2.0 export in 0.017043113708496094 s
+
+ROBOT_DONE g2-bai-7 tank 395740
+21:12:44 | INFO: Starting glTF 2.0 export
+21:12:44 | INFO: Extracting primitive: Cylinder
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Cone.001
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Sphere
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Torus
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Cat leg.004
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Cylinder.001
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Sphere.009
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Extracting primitive: Star badge
+21:12:44 | INFO: Primitives created: 1
+21:12:44 | INFO: Finished glTF 2.0 export in 0.015108823776245117 s
+
+ROBOT_DONE g2-bai-8 cat 219000
+21:12:45 | INFO: Starting glTF 2.0 export
+21:12:45 | INFO: Extracting primitive: Spectacle bridge.004
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Sphere
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Sphere.001
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Sphere.004
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Cylinder.001
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Sphere.003
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Sphere.007
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Finished glTF 2.0 export in 0.014611959457397461 s
+
+ROBOT_DONE g2-bai-9 bee 273216
+21:12:45 | INFO: Starting glTF 2.0 export
+21:12:45 | INFO: Extracting primitive: Sphere.001
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Sphere
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Cube.008
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Cube.001
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Sphere.004
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Cube.007
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Sphere.005
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Cone
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Finished glTF 2.0 export in 0.016029834747314453 s
+
+ROBOT_DONE g2-bai-10 dino 272572
+21:12:45 | INFO: Starting glTF 2.0 export
+21:12:45 | INFO: Extracting primitive: Sphere
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Cube
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Joyful arch.010
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Cube.001
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Cube.004
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Sphere.003
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Extracting primitive: Star badge
+21:12:45 | INFO: Primitives created: 1
+21:12:45 | INFO: Finished glTF 2.0 export in 0.016148805618286133 s
+
+ROBOT_DONE g2-bai-11 box 308780
+21:12:46 | INFO: Starting glTF 2.0 export
+21:12:46 | INFO: Extracting primitive: Sphere
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Cube
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.005
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Cube.001
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Curved arm.018
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.004
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.002
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Torus
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Finished glTF 2.0 export in 0.01714301109313965 s
+
+ROBOT_DONE g2-bai-12 bulb 349800
+21:12:46 | INFO: Starting glTF 2.0 export
+21:12:46 | INFO: Extracting primitive: Cylinder
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Cube.002
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Torus
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Cube
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Cube.003
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Cylinder.001
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.001
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Cylinder.002
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Finished glTF 2.0 export in 0.015233993530273438 s
+
+ROBOT_DONE g3-bai-1 tv 196680
+21:12:46 | INFO: Starting glTF 2.0 export
+21:12:46 | INFO: Extracting primitive: Spectacle bridge.005
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Cylinder
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.001
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.003
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Cylinder.001
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.014
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Star badge
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Finished glTF 2.0 export in 0.018207073211669922 s
+
+ROBOT_DONE g3-bai-2 spider 389432
+21:12:46 | INFO: Starting glTF 2.0 export
+21:12:46 | INFO: Extracting primitive: Sphere.012
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.006
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.001
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.005
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.003
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Extracting primitive: Sphere.002
+21:12:46 | INFO: Primitives created: 1
+21:12:46 | INFO: Finished glTF 2.0 export in 0.015533924102783203 s
+
+ROBOT_DONE g3-bai-3 owl 290104
+21:12:47 | INFO: Starting glTF 2.0 export
+21:12:47 | INFO: Extracting primitive: Sphere
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Cube
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Sphere.004
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Cube.001
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Cube.004
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Sphere.003
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Star badge
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Finished glTF 2.0 export in 0.015218019485473633 s
+
+ROBOT_DONE g3-bai-4 box 284036
+21:12:47 | INFO: Starting glTF 2.0 export
+21:12:47 | INFO: Extracting primitive: Landing leg.004
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Sphere
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Joyful arch.012
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Sphere.004
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Sphere.002
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Sphere.003
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Sphere.007
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Finished glTF 2.0 export in 0.01455998420715332 s
+
+ROBOT_DONE g3-bai-5 bee 257820
+21:12:47 | INFO: Starting glTF 2.0 export
+21:12:47 | INFO: Extracting primitive: Cylinder
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Cone.001
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Sphere
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Torus
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Cat leg.008
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Cylinder.001
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Extracting primitive: Star badge
+21:12:47 | INFO: Primitives created: 1
+21:12:47 | INFO: Finished glTF 2.0 export in 0.01345205307006836 s
+
+ROBOT_DONE g3-bai-6 cat 220332
+21:12:48 | INFO: Starting glTF 2.0 export
+21:12:48 | INFO: Extracting primitive: Cylinder
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Cube.001
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Sphere.001
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Cube
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Sphere
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Cylinder.013
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Cylinder.001
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Finished glTF 2.0 export in 0.016215085983276367 s
+
+ROBOT_DONE g3-bai-7 tank 376488
+21:12:48 | INFO: Starting glTF 2.0 export
+21:12:48 | INFO: Extracting primitive: Sphere
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Cube
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Cube.006
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Cube.001
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Sphere.002
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Cube.005
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Star badge
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Finished glTF 2.0 export in 0.01642775535583496 s
+
+ROBOT_DONE g3-bai-8 egg 280800
+21:12:48 | INFO: Starting glTF 2.0 export
+21:12:48 | INFO: Extracting primitive: Sphere.001
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Sphere
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Joyful arch.014
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Cube.001
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Sphere.004
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Sphere.006
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Sphere.007
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Extracting primitive: Cone
+21:12:48 | INFO: Primitives created: 1
+21:12:48 | INFO: Finished glTF 2.0 export in 0.016501188278198242 s
+
+ROBOT_DONE g3-bai-9 dino 274220
+21:12:49 | INFO: Starting glTF 2.0 export
+21:12:49 | INFO: Extracting primitive: Sphere.009
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Sphere
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Sphere.003
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Sphere.005
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Sphere.002
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Cube
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Torus
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Finished glTF 2.0 export in 0.01607203483581543 s
+
+ROBOT_DONE g3-bai-10 sub 264836
+21:12:49 | INFO: Starting glTF 2.0 export
+21:12:49 | INFO: Extracting primitive: Wheel fork.002
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Sphere
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Torus.001
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Torus
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Cube
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Cylinder.002
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Cylinder
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Finished glTF 2.0 export in 0.013553142547607422 s
+
+ROBOT_DONE g3-bai-11 mono 221144
+21:12:49 | INFO: Starting glTF 2.0 export
+21:12:49 | INFO: Extracting primitive: Sphere
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Cube
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Sphere.003
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Cube.001
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Curved arm.028
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Cylinder.002
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Sphere.002
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Torus
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Finished glTF 2.0 export in 0.017082929611206055 s
+
+ROBOT_DONE g3-bai-12 bulb 356828
+21:12:49 | INFO: Starting glTF 2.0 export
+21:12:49 | INFO: Extracting primitive: Landing leg.006
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Sphere
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Joyful arch.016
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Sphere.002
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Cube.001
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Sphere.001
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Extracting primitive: Sphere.005
+21:12:49 | INFO: Primitives created: 1
+21:12:49 | INFO: Finished glTF 2.0 export in 0.014377117156982422 s
+
+ROBOT_DONE g4-bai-1 bee 242332
+21:12:50 | INFO: Starting glTF 2.0 export
+21:12:50 | INFO: Extracting primitive: Sphere.012
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere.006
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere.001
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere.005
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere.003
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere.002
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Finished glTF 2.0 export in 0.015371084213256836 s
+
+ROBOT_DONE g4-bai-2 owl 286156
+21:12:50 | INFO: Starting glTF 2.0 export
+21:12:50 | INFO: Extracting primitive: Cylinder
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Cube.001
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Joyful arch.018
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Cube
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere.002
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Cylinder.001
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Finished glTF 2.0 export in 0.01736927032470703 s
+
+ROBOT_DONE g4-bai-3 tank 358600
+21:12:50 | INFO: Starting glTF 2.0 export
+21:12:50 | INFO: Extracting primitive: Cylinder
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Torus
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere.002
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Cylinder.001
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Cube
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Torus.001
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Finished glTF 2.0 export in 0.014307022094726562 s
+
+ROBOT_DONE g4-bai-4 sub 245384
+21:12:50 | INFO: Starting glTF 2.0 export
+21:12:50 | INFO: Extracting primitive: Wheel fork.003
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Sphere.001
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Torus
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Cube
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Cylinder.002
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Extracting primitive: Cylinder
+21:12:50 | INFO: Primitives created: 1
+21:12:50 | INFO: Finished glTF 2.0 export in 0.014424800872802734 s
+
+ROBOT_DONE g4-bai-5 mono 259312
+21:12:51 | INFO: Starting glTF 2.0 export
+21:12:51 | INFO: Extracting primitive: Sphere.006
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cone.001
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Sphere
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cube.002
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cat leg.012
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cube.001
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Star badge
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Finished glTF 2.0 export in 0.014188051223754883 s
+
+ROBOT_DONE g4-bai-6 cat 229876
+21:12:51 | INFO: Starting glTF 2.0 export
+21:12:51 | INFO: Extracting primitive: Rabbit aerial.006
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cube.002
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Joyful arch.020
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cube
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cube.003
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Sphere.001
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Sphere.002
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cylinder
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Finished glTF 2.0 export in 0.01404428482055664 s
+
+ROBOT_DONE g4-bai-7 tv 192964
+21:12:51 | INFO: Starting glTF 2.0 export
+21:12:51 | INFO: Extracting primitive: Sphere
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cube
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Sphere.005
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cube.001
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Curved arm.034
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Sphere.004
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Sphere.002
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Torus
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Finished glTF 2.0 export in 0.018303871154785156 s
+
+ROBOT_DONE g4-bai-8 bulb 346256
+21:12:51 | INFO: Starting glTF 2.0 export
+21:12:51 | INFO: Extracting primitive: Sphere
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cube
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Torus
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cube.001
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cube.004
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Cylinder.002
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Extracting primitive: Star badge
+21:12:51 | INFO: Primitives created: 1
+21:12:51 | INFO: Finished glTF 2.0 export in 0.014663934707641602 s
+
+ROBOT_DONE g4-bai-9 box 273632
+21:12:52 | INFO: Starting glTF 2.0 export
+21:12:52 | INFO: Extracting primitive: Spectacle bridge.009
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Cylinder
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Sphere.001
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Sphere.004
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Sphere
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Cylinder.001
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Sphere.015
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Star badge
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Finished glTF 2.0 export in 0.018434762954711914 s
+
+ROBOT_DONE g4-bai-10 spider 405176
+21:12:52 | INFO: Starting glTF 2.0 export
+21:12:52 | INFO: Extracting primitive: Sphere.001
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Sphere
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Cube.008
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Cube.001
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Sphere.004
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Cube.007
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Sphere.005
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Extracting primitive: Cone
+21:12:52 | INFO: Primitives created: 1
+21:12:52 | INFO: Finished glTF 2.0 export in 0.027027130126953125 s
+
+ROBOT_DONE g4-bai-11 dino 323976
+21:12:53 | INFO: Starting glTF 2.0 export
+21:12:53 | INFO: Extracting primitive: Sphere
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Cube
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere.005
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Cube.001
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere.002
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere.004
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Cylinder
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Star badge
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Finished glTF 2.0 export in 0.01588892936706543 s
+
+ROBOT_DONE g4-bai-12 egg 282052
+21:12:53 | INFO: Starting glTF 2.0 export
+21:12:53 | INFO: Extracting primitive: Sphere
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Cube
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Joyful arch.022
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Cube.001
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere.002
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere.004
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Star badge
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Finished glTF 2.0 export in 0.014494180679321289 s
+
+ROBOT_DONE g5-bai-1 egg 262736
+21:12:53 | INFO: Starting glTF 2.0 export
+21:12:53 | INFO: Extracting primitive: Sphere.012
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere.006
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere.001
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere.005
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere.003
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere.002
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Finished glTF 2.0 export in 0.01497507095336914 s
+
+ROBOT_DONE g5-bai-2 owl 265516
+21:12:53 | INFO: Starting glTF 2.0 export
+21:12:53 | INFO: Extracting primitive: Spectacle bridge.010
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Cone.001
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Sphere.006
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Cat leg.016
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Cylinder.001
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Extracting primitive: Star badge
+21:12:53 | INFO: Primitives created: 1
+21:12:53 | INFO: Finished glTF 2.0 export in 0.01385498046875 s
+
+ROBOT_DONE g5-bai-3 cat 255852
+21:12:54 | INFO: Starting glTF 2.0 export
+21:12:54 | INFO: Extracting primitive: Wheel fork.004
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Sphere
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Cube.003
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Torus
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Cube
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Cube.002
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Cylinder
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Finished glTF 2.0 export in 0.01471090316772461 s
+
+ROBOT_DONE g5-bai-4 mono 261360
+21:12:54 | INFO: Starting glTF 2.0 export
+21:12:54 | INFO: Extracting primitive: Sphere.007
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Sphere
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Joyful arch.024
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Sphere.003
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Sphere.002
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Cube
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Torus
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Finished glTF 2.0 export in 0.014869928359985352 s
+
+ROBOT_DONE g5-bai-5 sub 246952
+21:12:54 | INFO: Starting glTF 2.0 export
+21:12:54 | INFO: Extracting primitive: Sphere
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Cube
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Sphere.004
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Cube.001
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Cube.004
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Sphere.003
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Star badge
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Finished glTF 2.0 export in 0.01543569564819336 s
+
+ROBOT_DONE g5-bai-6 box 284116
+21:12:54 | INFO: Starting glTF 2.0 export
+21:12:54 | INFO: Extracting primitive: Sphere
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Cube
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Torus.004
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Cube.001
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Curved arm.046
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Cylinder.002
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Sphere.002
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Extracting primitive: Torus
+21:12:54 | INFO: Primitives created: 1
+21:12:54 | INFO: Finished glTF 2.0 export in 0.017499923706054688 s
+
+ROBOT_DONE g5-bai-7 bulb 365548
+21:12:55 | INFO: Starting glTF 2.0 export
+21:12:55 | INFO: Extracting primitive: Spectacle bridge.011
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Cube.002
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Sphere
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Cube
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Cube.003
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Cylinder.001
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Sphere.002
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Cylinder.004
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Finished glTF 2.0 export in 0.014978170394897461 s
+
+ROBOT_DONE g5-bai-8 tv 217872
+21:12:55 | INFO: Starting glTF 2.0 export
+21:12:55 | INFO: Extracting primitive: Cylinder
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Cube.001
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Cube.019
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Cube
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Sphere
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Cube.018
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Cylinder.001
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Finished glTF 2.0 export in 0.01669001579284668 s
+
+ROBOT_DONE g5-bai-9 tank 403672
+21:12:55 | INFO: Starting glTF 2.0 export
+21:12:55 | INFO: Extracting primitive: Sphere.004
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Sphere.001
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Sphere.003
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Sphere.005
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Sphere
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Sphere.002
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Sphere.016
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Extracting primitive: Star badge
+21:12:55 | INFO: Primitives created: 1
+21:12:55 | INFO: Finished glTF 2.0 export in 0.017294883728027344 s
+
+ROBOT_DONE g5-bai-10 spider 375148
+21:12:56 | INFO: Starting glTF 2.0 export
+21:12:56 | INFO: Extracting primitive: Landing leg.008
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Sphere
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Joyful arch.026
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Sphere.004
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Sphere.002
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Sphere.003
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Sphere.007
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Finished glTF 2.0 export in 0.016339778900146484 s
+
+ROBOT_DONE g5-bai-11 bee 264376
+21:12:56 | INFO: Starting glTF 2.0 export
+21:12:56 | INFO: Extracting primitive: Sphere.001
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Sphere
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Torus
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Cube.001
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Sphere.004
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Cylinder.001
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Sphere.006
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Extracting primitive: Cone
+21:12:56 | INFO: Primitives created: 1
+21:12:56 | INFO: Finished glTF 2.0 export in 0.01617574691772461 s
+
+ROBOT_DONE g5-bai-12 dino 284360
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

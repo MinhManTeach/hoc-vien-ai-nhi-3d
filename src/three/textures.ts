@@ -48,17 +48,22 @@ export function makePlazaTileTexture(
   ctx.fillStyle = baseHex;
   ctx.fillRect(0, 0, 512, 512);
 
-  ctx.strokeStyle = gridHex;
-  ctx.lineWidth = 2;
-  for (let i = 0; i <= 512; i += 128) {
-    ctx.beginPath();
-    ctx.moveTo(i, 0);
-    ctx.lineTo(i, 512);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(0, i);
-    ctx.lineTo(512, i);
-    ctx.stroke();
+  // Staggered warm stone slabs, with quiet inset diamonds and mortar.
+  for (let row = 0; row < 8; row++) {
+    for (let col = -1; col < 5; col++) {
+      const x = col * 128 + (row % 2) * 64;
+      const y = row * 64;
+      ctx.fillStyle = ['#e4caaa', baseHex, '#f2dfc3', '#e9d0af'][(row * 3 + col + 5) % 4];
+      ctx.fillRect(x + 2, y + 2, 124, 60);
+      ctx.strokeStyle = gridHex;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x + 2, y + 2, 124, 60);
+      ctx.fillStyle = '#cdb594';
+      ctx.beginPath();
+      ctx.moveTo(x + 64, y + 26);ctx.lineTo(x + 70, y + 32);
+      ctx.lineTo(x + 64, y + 38);ctx.lineTo(x + 58, y + 32);
+      ctx.closePath();ctx.fill();
+    }
   }
 
   const tex = new THREE.CanvasTexture(canvas);

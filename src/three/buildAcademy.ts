@@ -190,7 +190,7 @@ export function buildAcademyWorld(
   scene.add(grass);
 
   // Central Plaza & Golden Border Ring
-  const tileTex = makePlazaTileTexture('#f3f5ed', '#dce5df');
+  const tileTex = makePlazaTileTexture('#efd8b8', '#c6ac8e');
   const plaza = new THREE.Mesh(
     new THREE.CircleGeometry(10.5, 48),
     new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.78 })
@@ -218,7 +218,7 @@ export function buildAcademyWorld(
   for (const zone of gradeConfig.zones) {
     const pad = new THREE.Mesh(
       new THREE.CircleGeometry(11.8, 48),
-      new THREE.MeshStandardMaterial({ color: zone.floorColor, roughness: 0.85 })
+      new THREE.MeshStandardMaterial({ color: zone.floorColor, map: makePlazaTileTexture('#f3e4cf', '#c6b69e'), roughness: 0.85 })
     );
     pad.rotation.x = -Math.PI / 2;
     pad.position.set(zone.center[0], 0.018, zone.center[2]);
@@ -286,10 +286,10 @@ export function buildAcademyWorld(
 
   // Cute Flowering Bushes beside archways & plazas
   const bushCoords: [number, number, number][] = [
-    [-4.2, 11.8, 1.0],
-    [4.2, 11.8, 1.0],
-    [-4.5, 2.5, 0.85],
-    [4.5, 2.5, 0.85],
+    [-9, 9, 0.35],
+    [9, 9, 0.35],
+    [-11.2, 2.5, 0.35],
+    [11.2, 2.5, 0.35],
     [-9.5, -1.8, 0.9],
     [-9.5, -9.2, 0.9],
     [9.5, -1.8, 0.9],
@@ -298,17 +298,17 @@ export function buildAcademyWorld(
     [4.0, -20.5, 0.95]
   ];
   for (const [bx, bz, bs] of bushCoords) {
-    placeScenery(scene,modelSlots,'bush',bx,bz,bs);
+    placeScenery(scene,modelSlots,'bush',bx,bz,Math.min(bs, .4));
   }
 
   // Cheerful Bunting Flags & Meadow Flower Patches
   const flowerCoords: [number, number][] = [
-    [-6, 8], [6, 8], [-7.5, 0], [7.5, 0],
+    [-10, 7], [10, 7], [-7.5, 0], [7.5, 0],
     [-14, -12], [-18, -15], [14, -12], [18, -15],
     [-4, -24], [4, -24]
   ];
   for (const [fx, fz] of flowerCoords) {
-    for(let j=0;j<3;j++)placeScenery(scene,modelSlots,j%2?'flower-purple':'flower-yellow',fx+j*.32-.32,fz+(j%2)*.3,.8);
+    for(let j=0;j<3;j++)placeScenery(scene,modelSlots,j%2?'flower-purple':'flower-yellow',fx+j*.32-.32,fz+(j%2)*.3,.28);
     if(Math.abs(fx)>10)placeScenery(scene,modelSlots,'rock',fx+.9,fz+.3,.7);
   }
 
