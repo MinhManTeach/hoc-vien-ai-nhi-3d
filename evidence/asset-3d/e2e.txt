@@ -1,0 +1,40 @@
+
+> h-c-vi-n-ai-nh--3d@0.0.0 test:e2e
+> playwright test
+
+[WebServer] (node:13120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 19 tests using 1 worker
+
+(node:13155) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [Máy tính] › tests/giao-dien.spec.ts:3:1 › Chọn đủ 5 lớp, bắt đầu và điều hướng học viện không lỗi (46.7s)
+  ✓   2 [Máy tính] › tests/giao-dien.spec.ts:42:1 › Không tràn ngang, chữ và nút chọn lớp đủ vùng chạm (4.2s)
+  ✓   3 [Máy tính] › tests/giao-dien.spec.ts:56:1 › Chọn lớp bằng bàn phím, giữ tiêu điểm trong màn chào (8.1s)
+  ✓   4 [Máy tính] › tests/glb.spec.ts:4:1 › 60 model GLB thật, 12 kiểu thân và meshopt tải được từ bản build (157ms)
+  ✓   5 [Máy tính] › tests/glb.spec.ts:10:1 › Robot tải dần theo vị trí, không tải cả 60 model khi vào trang (9.9s)
+  ✓   6 [Máy tính] › tests/glb.spec.ts:21:1 › GLB lỗi tải vẫn có robot dự phòng và mở được bài (12.1s)
+  ✓   7 [Máy tính] › tests/robots.spec.ts:5:1 › 60 robot khác nhau tải được và gắn đúng từng bài của 5 lớp (2.1m)
+(node:13534) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [Máy tính bảng] › tests/giao-dien.spec.ts:3:1 › Chọn đủ 5 lớp, bắt đầu và điều hướng học viện không lỗi (29.2s)
+  ✓   9 [Máy tính bảng] › tests/giao-dien.spec.ts:42:1 › Không tràn ngang, chữ và nút chọn lớp đủ vùng chạm (4.8s)
+  ✓  10 [Máy tính bảng] › tests/giao-dien.spec.ts:56:1 › Chọn lớp bằng bàn phím, giữ tiêu điểm trong màn chào (9.3s)
+(node:13571) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [Điện thoại] › tests/giao-dien.spec.ts:3:1 › Chọn đủ 5 lớp, bắt đầu và điều hướng học viện không lỗi (26.4s)
+  ✓  12 [Điện thoại] › tests/giao-dien.spec.ts:42:1 › Không tràn ngang, chữ và nút chọn lớp đủ vùng chạm (3.7s)
+  ✓  13 [Điện thoại] › tests/giao-dien.spec.ts:56:1 › Chọn lớp bằng bàn phím, giữ tiêu điểm trong màn chào (8.9s)
+(node:13849) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [Điện thoại nhỏ] › tests/giao-dien.spec.ts:3:1 › Chọn đủ 5 lớp, bắt đầu và điều hướng học viện không lỗi (25.1s)
+  ✓  15 [Điện thoại nhỏ] › tests/giao-dien.spec.ts:42:1 › Không tràn ngang, chữ và nút chọn lớp đủ vùng chạm (3.2s)
+  ✓  16 [Điện thoại nhỏ] › tests/giao-dien.spec.ts:56:1 › Chọn lớp bằng bàn phím, giữ tiêu điểm trong màn chào (9.1s)
+(node:13893) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  17 [Điện thoại ngang] › tests/giao-dien.spec.ts:3:1 › Chọn đủ 5 lớp, bắt đầu và điều hướng học viện không lỗi (29.3s)
+  ✓  18 [Điện thoại ngang] › tests/giao-dien.spec.ts:42:1 › Không tràn ngang, chữ và nút chọn lớp đủ vùng chạm (4.2s)
+  ✓  19 [Điện thoại ngang] › tests/giao-dien.spec.ts:56:1 › Chọn lớp bằng bàn phím, giữ tiêu điểm trong màn chào (10.1s)
+
+  19 passed (6.2m)

@@ -20,12 +20,12 @@ Vật liệu PBR có nhựa phủ bóng, nhựa mềm, kính, kim loại và cao
 - Robot ở xa dùng ảnh LOD của chính GLB đó, vì vậy vẫn khác dáng từ xa. Khi đến gần, GLB thay ảnh LOD. Nếu GLB lỗi, giữ ảnh đúng robot và tiếp tục mở bài học.
 - Tối đa 3 lượt tải model đồng thời, dùng cache và chung geometry/material. Cây, hoa, đá và hàng rào lặp lại được gom bằng InstancedMesh; mây không đổ bóng. Chỉ 12 trạm của lớp đang chọn tồn tại trong cảnh.
 - Chơi bình thường vẽ mỗi khung hình, cập nhật shadow khoảng 8 lần/giây. Khi hộp bài/màn chào che cảnh, nền 3D vẽ 5 lần/giây để nhường GPU cho giao diện; chuyển động/tương tác và tiến độ không đổi.
-- Đo tải local trong Browser Chromium trên máy hiện tại: xem `load-performance.json`. Thời gian là một lượt điều hướng vào bản production preview trên 127.0.0.1, không giả lập 3G/4G. Không suy ra tốc độ điện thoại từ phép đo này.
+- Đo tải local bản chốt trong Browser Chromium trên máy hiện tại: DOM **85,5 ms**, khung 3D đầu **515,9 ms**, phản hồi model cuối lượt đầu **577,2 ms**; 16 yêu cầu model, tổng 854.308 byte (gồm cảnh quan, cổng, Tít và 2 robot). Xem `load-performance.json`. Thời gian là một lượt điều hướng vào bản production preview trên 127.0.0.1, không giả lập 3G/4G. Không suy ra tốc độ điện thoại từ phép đo này.
 
 ## Kiểm chứng
 
-- `build.txt`: `npm run build`.
-- `e2e.txt`: `npm run test:e2e`. Bộ kiểm tra gồm 15 ca giao diện có sẵn, một ca ảnh/ánh xạ 60 bài, và ba ca mới: tải GLB thật có meshopt; tải dần theo vị trí; vẫn mở bài khi cố ý làm GLB lỗi.
+- `build.txt`: `npm run build` **ĐẠT** trên bản chốt.
+- `e2e.txt`: `npm run test:e2e` **19/19 ĐẠT** trên bản chốt. Bộ kiểm tra gồm 15 ca giao diện có sẵn, một ca ảnh/ánh xạ 60 bài, và ba ca mới: tải GLB thật có meshopt; tải dần theo vị trí; vẫn mở bài khi cố ý làm GLB lỗi.
 - `glb-audit.json`: giải nén và đọc lại 74 GLB; kiểm tra số lưới, normal, màu AO, kích thước hữu hạn, nền robot ở Y≈0, chiều cao robot 2,55, tam giác không suy biến và SHA-256. 60 robot có 60 hash khác nhau.
 - `portrait-manifest.json`: hash và dung lượng từng ảnh mới.
 - Dữ liệu cả 5 chương trình được đối chiếu nguyên văn với `c42a7cf`, không thay một ký tự. Bài thi, lưu tiến độ, bản đồ nhỏ và màn chọn lớp giữ nguyên.
